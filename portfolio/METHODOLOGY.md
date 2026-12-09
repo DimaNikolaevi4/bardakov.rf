@@ -14,9 +14,10 @@
 1. Подготовка окружения: Python 3 (stdlib: os, pathlib, shutil), папка
    назначения `E:\github\bardakov.rf\portfolio/достижения/`.
 2. Запуск сканера/копировальщика:
-   `py E:\github\local\bardakov_scan_copy.py`
+   `py E:\github\bardakov.rf\scripts\scan-awards.py`
    (скрипт: поиск изображений+PDF по ключевым словам, копирование в
-   папку достижений, отчёт в `E:\github/local/bardakov_docs_copied*.txt`).
+   папку достижений, отчёт в `E:\github\bardakov.rf\tmp\bardakov_docs_copied*.txt`;
+   каталог `tmp/` в `.gitignore`).
 3. Проверка отчёта о копиях; при необходимости уточнить фильтр ключевых
    слов под локали (кириллица — через юникод-экрани).
 4. Сверка результата: в папке достижений лежат документы; папка
