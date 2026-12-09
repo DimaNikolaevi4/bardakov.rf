@@ -50,3 +50,9 @@ public/
 tmp/
 playwright-report/
 test-results/
+
+# --- Портфолио: личные документы вне git (публичный репозиторий) ---
+# Сканы грамот/дипломов и исходник портфолио лежат только локально;
+# на сайт попадают через large-media/documents (см. docs/large-files-strategy.md).
+portfolio/достижения/
+portfolio/*.doc
