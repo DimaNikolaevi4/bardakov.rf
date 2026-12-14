@@ -75,6 +75,7 @@
   display: none;
   max-width: min(92%, 42rem);
   margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -196,30 +197,6 @@
   --rotator-accent: var(--highlight);
 }
 
-.section-rotator__card--1 .section-rotator__text {
-  font-size: clamp(0.75rem, 1vw, 0.875rem);
-}
-
-.section-rotator__card--2 .section-rotator__text {
-  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
-}
-
-.section-rotator__card--3 .section-rotator__text {
-  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
-}
-
-.section-rotator__card--4 .section-rotator__text {
-  font-size: clamp(0.9rem, 1.3vw, 1rem);
-}
-
-.section-rotator__card--5 .section-rotator__text {
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
-}
-
-.section-rotator__card--6 .section-rotator__text {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-}
-
 .section-rotator__card--2,
 .section-rotator__card--6 {
   --rotator-accent: var(--accent-hover);
@@ -324,19 +301,8 @@
   }
 
   .section-rotator__text {
+    font-size: 0.95rem;
     line-height: 1.35;
-  }
-
-  .section-rotator__card--1 .section-rotator__text,
-  .section-rotator__card--2 .section-rotator__text,
-  .section-rotator__card--3 .section-rotator__text,
-  .section-rotator__card--4 .section-rotator__text {
-    font-size: 0.78rem;
-  }
-
-  .section-rotator__card--5 .section-rotator__text,
-  .section-rotator__card--6 .section-rotator__text {
-    font-size: 0.82rem;
   }
 }
 
