@@ -28,6 +28,6 @@ waitForPort = 5000
 [[ports]]
 localPort = 5000
 externalPort = 80
-[deployment]
-deploymentTarget = "static"
-publicDir = "public"
+# Деплой с Replit отвязан 14.12.2026: сайт собирается и публикуется
+# на хостинге Beget скриптом deploy.sh (см. docs/DEPLOY.md).
+# Ветка gh-pages и GitHub Pages больше не используются.

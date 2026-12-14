@@ -1,6 +1,16 @@
 ﻿{
     "tasks":  [
                   {
+                      "id":  "home-page",
+                      "title":  "Наполнить главную страницу (шапку и подвал не трогать)",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "todo",
+                      "why":  "Задача назначена пользователем 14.12.2026. Делегировать по правилу 2: GigaChat и другие бесплатные секции; OpenCode API не использовать.",
+                      "link":  "src/content/index.njk",
+                      "source":  "owner"
+                  },
+                  {
                       "id":  "infra-deploy",
                       "title":  "Инфраструктура: выяснить и починить деплой на GitHub Pages, настроить сборку",
                       "when":  null,
