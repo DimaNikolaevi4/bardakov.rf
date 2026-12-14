@@ -17,7 +17,7 @@
     "check:links": "python3 scripts/check-links.py",
     "check:frontmatter": "node scripts/validate-frontmatter.js",
     "test": "npm run build && npm run lint:html && npm run check:links",
-    "deploy": "bash scripts/deploy.sh",
+    "deploy": "echo 'Деплой выполняется на сервере Beget — см. docs/DEPLOY.md'",
     "prepare": "husky"
   },
   "keywords": [

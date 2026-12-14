@@ -16,6 +16,6 @@
   },
   "images": {
     "$comment": "Шаблон URL для тяжёлых изображений (>3 MB). Полный список см. в migration-source/large-files-inventory.csv (категория large-image)",
-    "template": "https://сит.бардаков.рф/assets/images/{filename}"
+    "template": "https://сит.бардаков.рф/assets/img-large/{filename}"
   }
 }

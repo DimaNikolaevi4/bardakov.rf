@@ -4,7 +4,7 @@
 # ============================================================
 
 # --- Тяжелые медиафайлы (хранятся отдельно на хостинге через symlinks) ---
-# Доступ через https://сит.бардаков.рф/assets/{video,documents,images}/
+# Доступ через https://сит.бардаков.рф/assets/{video,documents,img-large}/
 # См. docs/large-files-strategy.md
 *.mp4
 *.mov
