@@ -169,25 +169,6 @@
   display: inline-flex;
 }
 
-.section-rotator__text {
-  display: none;
-  max-width: min(92%, 42rem);
-  margin: 0;
-  font-size: clamp(0.75rem, 1.3vw, 1rem);
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  text-align: center;
-}
-
-.section-rotator__card.is-center .section-rotator__text {
-  display: block;
-}
-
-.section-rotator__copy .eyebrow {
-  margin-bottom: 0;
-}
-
 .section-rotator__card::before {
   position: absolute;
   inset: 0 auto 0 0;
@@ -298,11 +279,6 @@
     --rotator-center-width: 76%;
     --rotator-right-left: 88%;
     --rotator-before-left: -12%;
-  }
-
-  .section-rotator__text {
-    font-size: 0.7rem;
-    line-height: 1.4;
   }
 }
 
