@@ -5,8 +5,8 @@
                       "title":  "Инфраструктура: выяснить и починить деплой на GitHub Pages, настроить сборку",
                       "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "workflow для Pages нет, надо понять как собирается dimanikolaevi4.github.io/bardakov.rf; без работающего деплойа правило 1 (сверка на сайте) бессмысленно. Согласовано 14.12.2026: первая задача - обсуждение plan.json и инфраструктурных вопросов",
+                      "status":  "done",
+                      "why":  "Выполнено 14.12.2026: SSH настроен (ключ), symlink assets/images -\u003e img-large переименован, deploy.sh + docs/DEPLOY.md созданы, первый деплой успешен, https://сит.бардаков.рф/ работает (200). Сборка на сервере Beget по образцу cit-calck.",
                       "link":  "",
                       "source":  "owner"
                   },
