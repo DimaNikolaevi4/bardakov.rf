@@ -169,6 +169,11 @@
   display: inline-flex;
 }
 
+.section-rotator__card.is-center .section-rotator__copy {
+  justify-content: flex-start;
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+
 .section-rotator__card::before {
   position: absolute;
   inset: 0 auto 0 0;
