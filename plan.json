@@ -1,44 +1,54 @@
-{
-  "tasks": [
-    {
-      "id": "rotator-review",
-      "title": "Ревью секции rotator: довести до финального вида",
-      "when": null,
-      "time": null,
-      "status": "backlog",
-      "why": "последняя активность репо - секция rotator, её надо закрыть",
-      "link": "docs/DESIGN.md",
-      "source": "agent"
-    },
-    {
-      "id": "old-inventory",
-      "title": "Пройтись по docs/old-inventory.md: что из старого контента переносим в статику",
-      "when": null,
-      "time": null,
-      "status": "backlog",
-      "why": "без отбора контента не спланировать этап миграции",
-      "link": "docs/old-inventory.md",
-      "source": "agent"
-    },
-    {
-      "id": "migration-stage",
-      "title": "Определить следующий этап переноса: выборка страниц под миграцию",
-      "when": null,
-      "time": null,
-      "status": "backlog",
-      "why": "начинать после ревью rotator и отбора контента",
-      "link": "docs/DESIGN.md",
-      "source": "agent"
-    },
-    {
-      "id": "portfolio-certificates",
-      "title": "Электронный вариант портфолио (главный результат) + грамоты по папкам: личные отдельно, студентов отдельно - красная зона",
-      "when": "2026-12-15",
-      "time": null,
-      "status": "todo",
-      "why": "главное - получить портфолио к 15.12; разложение грамот - рабочая часть задачи. 05.12.2026: portfolio folder created in repo, task done manually.",
-      "link": "",
-      "source": "owner"
-    }
-  ]
+﻿{
+    "tasks":  [
+                  {
+                      "id":  "infra-deploy",
+                      "title":  "Инфраструктура: выяснить и починить деплой на GitHub Pages, настроить сборку",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "todo",
+                      "why":  "workflow для Pages нет, надо понять как собирается dimanikolaevi4.github.io/bardakov.rf; без работающего деплойа правило 1 (сверка на сайте) бессмысленно. Согласовано 14.12.2026: первая задача - обсуждение plan.json и инфраструктурных вопросов",
+                      "link":  "",
+                      "source":  "owner"
+                  },
+                  {
+                      "id":  "rotator-review",
+                      "title":  "Ревью секции rotator: довести до финального вида",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "backlog",
+                      "why":  "последняя активность репо - секция rotator, её надо закрыть",
+                      "link":  "docs/DESIGN.md",
+                      "source":  "agent"
+                  },
+                  {
+                      "id":  "old-inventory",
+                      "title":  "Пройтись по docs/old-inventory.md: что из старого контента переносим в статику",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "backlog",
+                      "why":  "без отбора контента не спланировать этап миграции",
+                      "link":  "docs/old-inventory.md",
+                      "source":  "agent"
+                  },
+                  {
+                      "id":  "migration-stage",
+                      "title":  "Определить следующий этап переноса: выборка страниц под миграцию",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "backlog",
+                      "why":  "начинать после ревью rotator и отбора контента",
+                      "link":  "docs/DESIGN.md",
+                      "source":  "agent"
+                  },
+                  {
+                      "id":  "portfolio-certificates",
+                      "title":  "Электронный вариант портфолио (главный результат) + грамоты по папкам: личные отдельно, студентов отдельно - красная зона",
+                      "when":  "2026-12-15",
+                      "time":  null,
+                      "status":  "todo",
+                      "why":  "главное - получить портфолио к 15.12; разложение грамот - рабочая часть задачи. 05.12.2026: portfolio folder created in repo, task done manually.",
+                      "link":  "",
+                      "source":  "owner"
+                  }
+              ]
 }
