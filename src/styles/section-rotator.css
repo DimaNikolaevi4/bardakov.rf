@@ -141,6 +141,8 @@
   object-fit: cover;
   border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
   box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--accent) 20%, transparent);
+  /* Та же «живая» рамка, что у заглушки и у карусели на главной. */
+  animation: blob-morph 12s ease-in-out infinite;
 }
 
 .section-rotator__video {
@@ -325,6 +327,7 @@
     --rotator-duration: 0ms;
   }
 
+  .section-rotator__image,
   .section-rotator__image-placeholder {
     border-radius: var(--radius);
     animation: none;
