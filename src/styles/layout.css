@@ -278,6 +278,10 @@ select {
   padding-block: 0.75rem;
 }
 
+.page-scaffold__credo {
+  padding-block: clamp(1.25rem, 3.5vw, 2.5rem);
+}
+
 .page-scaffold__body-block {
   padding-block: clamp(1rem, 3vw, 2rem);
 }

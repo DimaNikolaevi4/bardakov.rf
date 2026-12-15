@@ -46,6 +46,17 @@
     </div>
   </section>
 
+  {% if page.url == "/" %}
+  {# Педагогическое кредо: текст между hero и ротором #}
+  <section class="page-scaffold__credo" data-page-block="credo">
+    <div class="container">
+      <p class="lead text-center mx-auto" style="max-width: 760px;">
+        Занимаясь педагогической деятельностью я понял, что в моей работе самое главное зажечь в глазах учащегося интерес, мотивировать его к обучению, в этом заключается смысл моего педагогического кредо. Именно на этих принципах строится моя работа.
+      </p>
+    </div>
+  </section>
+  {% endif %}
+
   {# Блок 3: Хлебные крошки (на главной не выводятся) #}
   {% if breadcrumbs or page.url != "/" %}
   <div class="page-scaffold__breadcrumbs" data-page-block="breadcrumbs">
