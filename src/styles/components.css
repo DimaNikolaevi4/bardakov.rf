@@ -1036,6 +1036,13 @@ a:hover { color: var(--accent-hover); }
   transition: width var(--t-base);
 }
 
+/* Зеркальный вариант: акцентная полоска справа (карточки 1 и 3 блока разделов) */
+.card--mirror::before {
+  left: auto;
+  right: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
 .card::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
