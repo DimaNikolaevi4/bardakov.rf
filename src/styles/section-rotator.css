@@ -148,6 +148,7 @@
 .section-rotator__video {
   background: #000;
   border-radius: 50%;
+  animation: none;
 }
 
 .section-rotator__arrow {
