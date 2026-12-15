@@ -40,6 +40,18 @@
       });
 
       this.render();
+
+      // Автозапуск могли заблокировать до первого действия пользователя —
+      // повторяем попытку один раз, когда он кликнет или нажмёт клавишу.
+      this.blockedVideo = null;
+      const unlock = () => {
+        if (!this.blockedVideo) return;
+        const video = this.blockedVideo;
+        this.blockedVideo = null;
+        video.play().catch(() => {});
+      };
+      document.addEventListener("pointerdown", unlock, { once: true });
+      document.addEventListener("keydown", unlock, { once: true });
     }
 
     render() {
@@ -96,6 +108,31 @@
       });
 
       this.stage.setAttribute("aria-busy", String(this.busy));
+      this.syncVideo();
+    }
+
+    // Видео в центральной карточке запускаем вручную: браузер игнорирует
+    // autoplay у элемента, который в момент разбора страницы был скрыт
+    // (у неактивных карточек .section-rotator__visual имеет display: none).
+    syncVideo() {
+      const center = this.cards[this.centerIndex];
+
+      this.cards.forEach((card) => {
+        card.querySelectorAll("video").forEach((video) => {
+          if (card !== center) {
+            video.pause();
+            return;
+          }
+
+          video.muted = true;
+          const playback = video.play();
+          if (playback && typeof playback.catch === "function") {
+            playback.catch(() => {
+              this.blockedVideo = video;
+            });
+          }
+        });
+      });
     }
 
     shift(direction) {
