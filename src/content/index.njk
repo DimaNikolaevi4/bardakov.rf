@@ -26,40 +26,6 @@ templateEngineOverride: njk
 
 <section class="section">
   <div class="container">
-    <h2 class="text-center mb-8">О преподавателе</h2>
-    <p class="lead text-center mx-auto" style="max-width: 720px;">
-      {{ contacts.person.position }} с более чем 20-летним опытом работы в системе среднего профессионального образования. 
-      Педагогическое кредо: «Образование — это не наполнение сосуда, а зажигание огня».
-    </p>
-
-    <div class="grid grid-2 gap-8 mt-8">
-      <div class="text-center">
-        <div class="eyebrow mb-2">Образование</div>
-        <p class="text-lg fw-semibold">Азово-Черноморская государственная агроинженерная академия</p>
-        <p class="text-sm text-muted">1999 год</p>
-      </div>
-      <div class="text-center">
-        <div class="eyebrow mb-2">Стаж работы</div>
-        <p class="text-lg fw-semibold">ГБПОУ РО «СИТ»</p>
-        <p class="text-sm text-muted">с 2017 года</p>
-      </div>
-    </div>
-
-    <div class="text-center mt-8">
-      {{ button({
-        "text": "Подробнее",
-        "href": "/obo-mne/",
-        "variant": "primary",
-        "icon_after": "bi-arrow-right"
-      }) }}
-    </div>
-  </div>
-</section>
-
-{{ section_divider({ "type": "wave" }) }}
-
-<section class="section">
-  <div class="container">
     <h2 class="text-center mb-8">Материалы и достижения</h2>
     <p class="lead text-center mx-auto" style="max-width: 720px;">
       Учебные пособия, методические разработки и профессиональные достижения.
@@ -88,26 +54,6 @@ templateEngineOverride: njk
         "description": "Профессиональные награды, сертификаты повышения квалификации.",
         "link": "/obo-mne/dostizheniya/",
         "icon": "bi-award"
-      }) }}
-    </div>
-  </div>
-</section>
-
-{{ section_divider({ "type": "wave" }) }}
-
-<section class="section section-sm">
-  <div class="container">
-    <h2 class="text-center mb-8">Приглашение к сотрудничеству</h2>
-    <p class="lead text-center mx-auto" style="max-width: 720px;">
-      Готов делиться опытом с коллегами, участвовать в методических объединениях и профессиональных конкурсах.
-    </p>
-
-    <div class="text-center mt-6">
-      {{ button({
-        "text": "Связаться",
-        "href": "/obo-mne/kontakty/",
-        "variant": "primary",
-        "icon": "bi-envelope"
       }) }}
     </div>
   </div>
