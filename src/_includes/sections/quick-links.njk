@@ -2,7 +2,7 @@
 {% from "components/card.njk" import card %}
 <section class="section">
   <div class="container">
-    <div class="quick-links">
+    <div class="quick-links sections-grid">
       {{ card({
         "category": "Раздел",
         "title": "Обо мне",
@@ -25,14 +25,6 @@
         "description": "Учебные материалы по дисциплинам: КИП, КСК, электромонтёр, ПМ.02. Лекции и практические работы.",
         "link": "/obuchenie/",
         "icon": "bi-book"
-      }) }}
-
-      {{ card({
-        "category": "Раздел",
-        "title": "Абитуриенту",
-        "description": "Профессии и специальности ГБПОУ РО «СИТ». Документация для поступления.",
-        "link": "/abiturientu/",
-        "icon": "bi-mortarboard"
       }) }}
     </div>
   </div>
