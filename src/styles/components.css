@@ -1036,11 +1036,20 @@ a:hover { color: var(--accent-hover); }
   transition: width var(--t-base);
 }
 
-/* Зеркальный вариант: акцентная полоска справа (карточки 1 и 3 блока разделов) */
-.card--mirror::before {
-  left: auto;
+/* Карточки блока разделов на главной: акцентная полоска сверху вместо боковой */
+.quick-links .card::before {
+  left: 0;
   right: 0;
-  border-radius: 0 var(--radius) var(--radius) 0;
+  top: 0;
+  bottom: auto;
+  width: auto;
+  height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.quick-links .card:hover::before {
+  width: auto;
+  height: 6px;
 }
 
 .card::after {
