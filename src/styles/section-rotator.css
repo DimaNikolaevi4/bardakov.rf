@@ -143,6 +143,10 @@
   box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
+.section-rotator__video {
+  background: #000;
+}
+
 .section-rotator__arrow {
   position: absolute;
   top: 50%;
