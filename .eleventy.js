@@ -2,6 +2,36 @@
 // Обновлено: 2026-10-09 (Этап 2.2)
 
 import eleventyPluginRss from "@11ty/eleventy-plugin-rss";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+// Хеши ассетов для сброса кеша: браузер держит JS/CSS до 7 дней,
+// поэтому после деплоя ссылки в HTML получают ?v=<хеш файла>.
+const assetHashes = new Map();
+
+function assetVersion(urlPath) {
+  if (assetHashes.has(urlPath)) return assetHashes.get(urlPath);
+
+  const source = urlPath
+    .replace(/^\/assets\/css\//, "src/styles/")
+    .replace(/^\/assets\//, "src/assets/");
+
+  let hash = "";
+  try {
+    const file = path.join(process.cwd(), source);
+    hash = crypto
+      .createHash("sha256")
+      .update(fs.readFileSync(file))
+      .digest("hex")
+      .slice(0, 8);
+  } catch {
+    hash = "";
+  }
+
+  assetHashes.set(urlPath, hash);
+  return hash;
+}
 
 export default function (eleventyConfig) {
   // === Passthrough copies (файлы копируются в public/ без обработки) ===
@@ -31,6 +61,21 @@ export default function (eleventyConfig) {
   });
 
   // === Кастомные фильтры ===
+
+  // Версионирование локальных ассетов по содержимому файла.
+  // Добавляет ?v=<hash> к href/src/poster вида /assets/..., чтобы после
+  // деплоя браузер не показывал старые JS/CSS из своего кеша.
+  eleventyConfig.addTransform("assetVersion", function (content, outputPath) {
+    if (!outputPath || !String(outputPath).endsWith(".html")) return content;
+
+    return content.replace(
+      /\b(href|src|poster)="(\/assets\/[^"?#]+)"/g,
+      (match, attribute, urlPath) => {
+        const version = assetVersion(urlPath);
+        return version ? `${attribute}="${urlPath}?v=${version}"` : match;
+      },
+    );
+  });
 
   // slugify: "Привет мир" → "privet-mir" (с поддержкой кириллицы)
   eleventyConfig.addFilter("slugify", (str) => {
