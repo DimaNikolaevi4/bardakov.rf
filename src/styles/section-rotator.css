@@ -147,6 +147,7 @@
 
 .section-rotator__video {
   background: #000;
+  border-radius: 50%;
 }
 
 .section-rotator__arrow {
