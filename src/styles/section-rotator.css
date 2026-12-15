@@ -133,6 +133,16 @@
   opacity: 0.72;
 }
 
+.section-rotator__image {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
 .section-rotator__arrow {
   position: absolute;
   top: 50%;
