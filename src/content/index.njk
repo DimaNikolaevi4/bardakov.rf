@@ -158,6 +158,12 @@ templateEngineOverride: njk
 
 {{ section_divider({ "type": "wave" }) }}
 
+{# === ЭКСПЕРИМЕНТ: идеи блоков от моделей (правило 2) ===
+   Блоки лежат в src/_includes/sections/idea-*.njk.
+   Это черновики-эксперименты: показываем, чтобы владелец выбрал идеи.
+   Стили — src/styles/idea-*.css, подключение — base.njk. #}
+{% include "sections/idea-muse.njk" %}
+
 {# === КРАТКИЕ КОНТАКТЫ === #}
 <section class="section section-sm">
   <div class="container container-md">
