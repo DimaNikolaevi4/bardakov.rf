@@ -48,7 +48,12 @@
         if (!this.blockedVideo) return;
         const video = this.blockedVideo;
         this.blockedVideo = null;
-        video.play().catch(() => {});
+        video
+          .play()
+          .then(() => {
+            video.controls = false;
+          })
+          .catch(() => {});
       };
       document.addEventListener("pointerdown", unlock, { once: true });
       document.addEventListener("keydown", unlock, { once: true });
@@ -126,10 +131,18 @@
 
           video.muted = true;
           const playback = video.play();
-          if (playback && typeof playback.catch === "function") {
-            playback.catch(() => {
-              this.blockedVideo = video;
-            });
+
+          // Автозапуск заблокирован настройками браузера — показываем
+          // нативные элементы управления, чтобы видео можно было включить.
+          const showControls = () => {
+            video.controls = true;
+            this.blockedVideo = video;
+          };
+
+          if (playback && typeof playback.then === "function") {
+            playback.then(() => {
+              video.controls = false;
+            }).catch(showControls);
           }
         });
       });
