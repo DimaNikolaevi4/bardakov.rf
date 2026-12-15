@@ -1,0 +1,309 @@
+/* Живая карта. Мост между прошлым и будущим. Интерактивная визуализация вех. */
+
+.idea-beam {
+  --beam-radius: var(--radius-md);
+  --beam-gap: var(--space-4);
+}
+
+/* === Раскладка === */
+.idea-beam {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--space-10) 0;
+}
+
+.idea-beam__inner {
+  display: grid;
+  gap: var(--beam-gap);
+  row-gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* === Заголовок === */
+.idea-beam__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-align: center;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* === Карточка событий === */
+.idea-beam__events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* === Карточка вехи === */
+.idea-beam__event {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  gap: var(--space-3);
+  background: color-mix(in srgb, var(--bg-primary) 96%, var(--bg-subtle) 4%);
+  border: 1px solid var(--border);
+  border-radius: var(--beam-radius);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+/* триггер для high-contrast */
+[data-theme="high-contrast"] .idea-beam__event {
+  border: 2px solid var(--text-primary);
+  background: var(--bg-primary);
+  border-radius: 0px;
+  animation: none;
+  opacity: 1;
+  box-shadow: none;
+  padding: var(--space-4);
+}
+
+/* ховер (hover и focus) */
+.idea-beam__event:hover,
+.idea-beam__event:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+[data-theme="dark"] .idea-beam__event:hover,
+[data-theme="dark"] .idea-beam__event:focus {
+  box-shadow: var(--shadow-hover);
+}
+[data-theme="high-contrast"] .idea-beam__event:hover,
+[data-theme="high-contrast"] .idea-beam__event:focus {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+/* интерактив и клавиатура */
+.idea-beam__event:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+/* === Год в центре === */
+.idea-beam__event-year {
+  font-family: var(--font-mono);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  color: var(--accent);
+  align-self: flex-start;
+}
+[data-theme="high-contrast"] .idea-beam__event-year {
+  color: var(--text-primary);
+}
+/* мобильный: большой год */
+@media (max-width: 391px) {
+  .idea-beam__event-year {
+    font-size: var(--text-4xl);
+  }
+}
+
+/* === Заголовок события === */
+.idea-beam__event-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+[data-theme="high-contrast"] .idea-beam__event-title {
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+/* === Текст факта === */
+.idea-beam__event-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: var(--leading-normal);
+}
+[data-theme="high-contrast"] .idea-beam__event-text {
+  color: var(--text-secondary);
+}
+
+/* === Теги событий === */
+.idea-beam__event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  align-items: center;
+  list-style: none;
+  margin: 0;
+}
+
+/* === Тег === */
+.idea-beam__tag {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-2);
+  padding-block: calc((var(--target) - var(--text-sm)) / 2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  background: color-mix(in srgb, var(--bg-primary) 93%, var(--accent-soft) 7%);
+  border: 1px solid var(--border);
+  border-radius: var(--space-10);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+[data-theme="dark"] .idea-beam__tag {
+  background: color-mix(in srgb, var(--bg-secondary) 97%, var(--accent-soft) 3%);
+}
+[data-theme="high-contrast"] .idea-beam__tag {
+  background: transparent;
+  border: 2px solid var(--text-secondary);
+  color: var(--text-secondary);
+  font-weight: var(--weight-semibold);
+  padding: var(--space-1) var(--space-2);
+}
+
+/* ховер */
+.idea-beam__tag:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+[data-theme="high-contrast"] .idea-beam__tag:hover {
+  background: transparent;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* === Цитата с кредо === */
+.idea-beam__quote {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: color-mix(in srgb, var(--bg-primary) 92%, var(--bg-soft) 8%);
+  border-left: 4px solid var(--highlight);
+  border-radius: 0 0 var(--beam-radius) var(--beam-radius);
+  font-family: var(--font-heading);
+  line-height: var(--leading-snug);
+}
+[data-theme="dark"] .idea-beam__quote {
+  background: color-mix(in srgb, var(--bg-primary) 90%, var(--accent-soft) 10%);
+}
+[data-theme="high-contrast"] .idea-beam__quote {
+  background: var(--bg-primary);
+  border-left: 4px solid var(--highlight);
+  border-radius: 0px;
+  padding: var(--space-4);
+}
+
+/* текст цитаты */
+.idea-beam__quote-text {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  margin: 0;
+  hyphens: auto;
+}
+[data-theme="high-contrast"] .idea-beam__quote-text {
+  color: var(--text-primary);
+}
+
+/* подпись цитаты */
+.idea-beam__quote-sign {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  margin: 0;
+}
+[data-theme="high-contrast"] .idea-beam__quote-sign {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  opacity: 1;
+}
+/* деcoration */
+.idea-beam__quote-sign span {
+  font-size: calc(var(--text-xl) * 1.5);
+  margin-inline-end: var(--space-1);
+}
+
+/* === Footer с хобби === */
+.idea-beam__footer {
+  display: flex;
+  gap: var(--space-5);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-6);
+  align-items: flex-start;
+}
+@media (max-width: 768px) {
+  .idea-beam__footer {
+    align-items: stretch;
+  }
+}
+
+/* текстовая часть footer-а */
+.idea-beam__footer-text {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: var(--leading-normal);
+  flex: 1;
+}
+
+/* тема high-contrast */
+[data-theme="high-contrast"] .idea-beam__footer {
+  border-top: 2px solid var(--text-secondary);
+  padding-top: var(--space-4);
+}
+[data-theme="high-contrast"] .idea-beam__footer-text {
+  color: var(--text-secondary);
+}
+
+/* === Строки стилей для адаптивных элементов === */
+/* Адаптив года */
+@media (max-width: 391px) {
+  .idea-beam__event-year {
+    font-size: var(--text-4xl);
+  }
+  .idea-beam__event-title {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .idea-beam__title {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (min-width: 1160px) {
+  .idea-beam__events {
+    column-count: 1;
+    width: 100%;
+  }
+}
+
+/* === Анимация появления === */
+@keyframes idea-beam-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--space-4)) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* === Стеклянный эффект glow (light) === */
+/* намёк на contrast, только для light-темы */
+@media (prefers-color-scheme: light) {
+  /* Предложение: изменение стиля границы тегов */
+  .idea-beam__tag {
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--accent-soft) 50%, transparent);
+  }
+}
