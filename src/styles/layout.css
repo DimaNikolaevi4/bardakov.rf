@@ -144,6 +144,12 @@ select {
 .page-showcase__copy {
   max-width: 56rem;
   min-width: 0;
+  /* Стабильная высота hero: все три слайда влезают в min-height,
+     блок не прыгает при переключении; при нехватке — растёт (не обрезает) */
+  min-height: 36rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .page-showcase h1 {
@@ -251,6 +257,7 @@ select {
 
   .page-showcase--featured .page-showcase__copy {
     margin-inline: auto;
+    min-height: 26rem;
     text-align: center;
   }
 

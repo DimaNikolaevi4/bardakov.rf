@@ -57,6 +57,11 @@
   </section>
   {% endif %}
 
+  {% if page.url == "/" %}
+  {# === РАЗДЕЛЫ САЙТА — сразу над ротором === #}
+  {% include "sections/quick-links.njk" %}
+  {% endif %}
+
   {# Блок 3: Хлебные крошки (на главной не выводятся) #}
   {% if breadcrumbs or page.url != "/" %}
   <div class="page-scaffold__breadcrumbs" data-page-block="breadcrumbs">
