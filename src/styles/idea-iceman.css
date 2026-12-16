@@ -22,7 +22,7 @@
 
 /* Header */
 .idea-iceman__header {
-  max-width: 52rem;
+  width: 100%;
 }
 
 .idea-iceman__eyebrow {
@@ -51,14 +51,12 @@
   font-size: clamp(var(--text-base), 1.6vw, var(--text-lg));
   line-height: var(--leading-normal);
   color: var(--text-secondary);
-  max-width: 42rem;
 }
 
 /* Видеопрезентация конкурса (файл на хостинге: large-media/video) */
 .idea-iceman__video {
   display: block;
   width: 100%;
-  max-width: 52rem;
   margin-top: var(--space-6);
   background-color: #000;
   border: 1px solid var(--border);
