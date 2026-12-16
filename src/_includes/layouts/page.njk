@@ -91,7 +91,16 @@
     </div>
   </section>
 
-  {# Блок 5: Основная часть тела страницы #}
+  {# Блок 5: Основная часть тела страницы.
+     На главной контент выводится без обёрток body-block/container/slot —
+     секции («Материалы и достижения», idea-iceman, idea-subq) самостоятельные. #}
+  {% if page.url == "/" %}
+    {% if pageBlocks.middle %}
+      {{ pageBlocks.middle | safe }}
+    {% elif showLegacyContent %}
+      {{ content | safe }}
+    {% endif %}
+  {% else %}
   <section class="page-scaffold__body-block page-scaffold__body-block--middle" data-page-block="body-middle" aria-label="Средний блок тела">
     <div class="container">
       <div class="page-scaffold__slot{% if not pageBlocks.middle %} page-scaffold__slot--empty{% endif %}">
@@ -103,6 +112,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   {# Блок 6: Нижняя часть тела страницы (на главной не выводится) #}
   {% if page.url != "/" %}

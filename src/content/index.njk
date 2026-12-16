@@ -18,11 +18,9 @@ templateEngineOverride: njk
 
 {% from "components/button.njk" import button %}
 {% from "components/card.njk" import card %}
-{% from "components/section-divider.njk" import section_divider %}
+{# Секции главной выводятся самостоятельно (без section-divider) #}
 
 {# === ПЕРЕНЕСЕНО НАД РОТОР (см. page.njk) === #}
-
-{{ section_divider({ "type": "wave" }) }}
 
 <section class="section section--panel">
   <div class="container">
@@ -58,8 +56,6 @@ templateEngineOverride: njk
     </div>
   </div>
 </section>
-
-{{ section_divider({ "type": "wave" }) }}
 
 {# === ЭКСПЕРИМЕНТ: идеи блоков от моделей (правило 2) ===
    Блоки лежат в src/_includes/sections/idea-*.njk.
