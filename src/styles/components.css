@@ -1472,7 +1472,7 @@ a:hover { color: var(--accent-hover); }
   object-position: center;
 }
 
-.site-footer .footer-resource-icon img[src$="government.svg"] {
+.site-footer .footer-resource-icon img[src*="government.svg"] {
   filter: brightness(0);
 }
 
@@ -1608,8 +1608,8 @@ a:hover { color: var(--accent-hover); }
   background: #000;
 }
 
-[data-theme="dark"] .site-footer .footer-resource-icon img[src$="government.svg"],
-[data-theme="high-contrast"] .site-footer .footer-resource-icon img[src$="government.svg"] {
+[data-theme="dark"] .site-footer .footer-resource-icon img[src*="government.svg"],
+[data-theme="high-contrast"] .site-footer .footer-resource-icon img[src*="government.svg"] {
   filter: none;
 }
 
