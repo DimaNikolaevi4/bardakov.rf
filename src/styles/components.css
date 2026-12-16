@@ -1052,6 +1052,15 @@ a:hover { color: var(--accent-hover); }
   height: 6px;
 }
 
+/* Карточки «Материалы и достижения» (section--panel): в 1-й и 3-й карточке
+   акцентная полоска справа вместо левой. */
+.section--panel .grid > .card:nth-child(1)::before,
+.section--panel .grid > .card:nth-child(3)::before {
+  left: auto;
+  right: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
 .card::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),
