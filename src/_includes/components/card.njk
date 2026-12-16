@@ -50,6 +50,31 @@
     </span>
     {% endif %}
   </div>
+  {% if params.visual %}
+  {# «Живая рамка» (blob) справа от текста — как в карточках ротора.
+     params.visual = { "type": "placeholder" | "image" | "video",
+                       "src": "...", "alt": "...", "poster": "...",
+                       "icon": "bi-...", "label": "..." } #}
+  <div class="card__visual">
+    {% if params.visual.type == "video" %}
+    <video class="card__visual-media card__visual-media--video"
+           src="{{ params.visual.src }}"
+           {% if params.visual.poster %}poster="{{ params.visual.poster }}"{% endif %}
+           controls muted playsinline preload="metadata"></video>
+    {% elif params.visual.type == "image" %}
+    <img class="card__visual-media"
+         src="{{ params.visual.src }}"
+         alt="{{ params.visual.alt or '' }}"
+         loading="lazy"
+         decoding="async">
+    {% else %}
+    <div class="card__visual-placeholder">
+      {% if params.visual.icon %}<i class="bi {{ params.visual.icon }}" aria-hidden="true"></i>{% endif %}
+      <span>{{ params.visual.label or params.title }}</span>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
 {% if params.static %}
 </div>
 {% else %}

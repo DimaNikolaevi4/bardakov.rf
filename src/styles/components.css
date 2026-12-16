@@ -1061,6 +1061,81 @@ a:hover { color: var(--accent-hover); }
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
+/* === Карточки «Материалы и достижения»: горизонтальная раскладка
+       «текст слева — живая рамка (blob) справа», как в карточках ротора. === */
+.grid--feature > .card {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.grid--feature > .card .card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.card__visual {
+  flex: 0 0 clamp(200px, 36%, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Единая «живая рамка» для картинки, видео и заглушки:
+   та же blob-геометрия и морфинг, что у ротора и hero-карусели. */
+.card__visual-media,
+.card__visual-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  box-shadow: 0 1.25rem 3.75rem color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: blob-morph 12s ease-in-out infinite;
+}
+
+.card__visual-media--video {
+  background: #000;
+}
+
+/* Заглушка (скелет): подставите фото/видео — замените type на image/video */
+.card__visual-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 0.75rem);
+  padding: 1rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 42%),
+    linear-gradient(145deg, var(--bg-primary), var(--bg-secondary));
+  color: var(--text-secondary);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.card__visual-placeholder i {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  opacity: 0.72;
+}
+
+/* На узких экранах — вертикально: текст сверху, живая рамка снизу */
+@media (max-width: 768px) {
+  .grid--feature > .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .card__visual {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
 .card::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%),

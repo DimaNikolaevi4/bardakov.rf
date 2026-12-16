@@ -29,13 +29,14 @@ templateEngineOverride: njk
       Учебные пособия, методические разработки и профессиональные достижения.
     </p>
 
-    <div class="grid gap-6 mt-8">
+    <div class="grid grid--feature gap-6 mt-8">
       {{ card({
         "category": "Учебные материалы",
         "title": "КИП и автоматика",
         "description": "Методические указания, практические работы и лекции по контрольно-измерительным приборам.",
         "icon": "bi-tools",
-        "static": true
+        "static": true,
+        "visual": { "type": "placeholder", "icon": "bi-tools", "label": "КИП и автоматика" }
       }) }}
 
       {{ card({
@@ -43,7 +44,8 @@ templateEngineOverride: njk
         "title": "КСК",
         "description": "Компьютерные системы и комплексы: архитектура, наладка, обслуживание.",
         "icon": "bi-laptop",
-        "static": true
+        "static": true,
+        "visual": { "type": "placeholder", "icon": "bi-laptop", "label": "Компьютерные системы" }
       }) }}
 
       {{ card({
@@ -51,7 +53,8 @@ templateEngineOverride: njk
         "title": "Грамоты и сертификаты",
         "description": "Профессиональные награды, сертификаты повышения квалификации.",
         "icon": "bi-award",
-        "static": true
+        "static": true,
+        "visual": { "type": "placeholder", "icon": "bi-award", "label": "Награды и сертификаты" }
       }) }}
     </div>
   </div>
