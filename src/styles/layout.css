@@ -463,6 +463,19 @@ select {
   padding-block: var(--space-12);
 }
 
+/* Панели главной: «Материалы и достижения» (section--panel), idea-iceman
+   и idea-subq. Каждая секция в своей рамке с закруглением (токены сайта)
+   и с видимым разрывом между панелями. Ширина — в пределах контейнера,
+   чтобы содержимое панелей выравнивалось с содержимым обычных секций. */
+.section--panel,
+.idea-iceman,
+.idea-subq {
+  width: min(100% - var(--space-6), var(--container));
+  margin: var(--space-6) auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
 /* === 10. СКРЫТИЕ СКРОЛЛА (для модальных окон) === */
 
 body.no-scroll {

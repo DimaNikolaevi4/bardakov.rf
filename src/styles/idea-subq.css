@@ -72,7 +72,7 @@
 /* === Тема high-contrast === */
 
 [data-theme="high-contrast"] .idea-subq {
-  border-block-width: 2px;
+  border-width: 2px;
 }
 
 [data-theme="high-contrast"] .idea-subq__stats {
