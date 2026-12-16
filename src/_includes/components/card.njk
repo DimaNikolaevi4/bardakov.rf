@@ -16,9 +16,13 @@
    }) }}
 #}
 {% macro card(params) %}
+{% if params.static %}
+<div class="card{% if params.modifier %} card--{{ params.modifier }}{% endif %}">
+{% else %}
 <a href="{{ params.link }}"
    class="card{% if params.modifier %} card--{{ params.modifier }}{% endif %}"
    {% if params.external %}target="_blank" rel="noopener"{% endif %}>
+{% endif %}
   {% if params.image %}
   <div class="card__image">
     <img src="{{ params.image }}"
@@ -46,7 +50,11 @@
     </span>
     {% endif %}
   </div>
+{% if params.static %}
+</div>
+{% else %}
 </a>
+{% endif %}
 {% endmacro %}
 
 {# Если карточка вызывается через include без макроса — выводим переданные параметры #}
