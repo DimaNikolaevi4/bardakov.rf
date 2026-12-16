@@ -13,47 +13,6 @@
   overflow: hidden;
 }
 
-/* === Шапка === */
-
-.idea-subq__header {
-  max-width: 46rem;
-}
-
-.idea-subq__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  margin-bottom: var(--space-4);
-  background-color: var(--accent-soft);
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.idea-subq__badge svg {
-  flex-shrink: 0;
-}
-
-.idea-subq__title {
-  font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-tight);
-  color: var(--text-primary);
-  margin-bottom: var(--space-3);
-}
-
-.idea-subq__lead {
-  font-size: clamp(var(--text-base), 1.4vw, var(--text-lg));
-  line-height: var(--leading-normal);
-  color: var(--text-secondary);
-  max-width: 60ch;
-}
-
 /* === Счётчики (щиток) === */
 
 .idea-subq__stats {
@@ -120,10 +79,6 @@
   border-width: 2px;
   box-shadow: none;
   background-color: var(--bg-primary);
-}
-
-[data-theme="high-contrast"] .idea-subq__badge {
-  border-color: var(--border);
 }
 
 [data-theme="high-contrast"] .idea-subq__stat,
