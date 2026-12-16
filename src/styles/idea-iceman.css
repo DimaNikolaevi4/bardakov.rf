@@ -13,13 +13,6 @@
   overflow-x: clip;
 }
 
-.idea-iceman .container {
-  width: 100%;
-  max-width: var(--container);
-  margin-inline: auto;
-  padding-inline: var(--space-4);
-}
-
 /* Header */
 .idea-iceman__header {
   width: 100%;
