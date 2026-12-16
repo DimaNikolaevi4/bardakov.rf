@@ -40,12 +40,26 @@
   border-block-start: 0;
 }
 
+/* Единый паттерн «число + единица»: число — моноширинным крупно,
+   единица — основной гарнитурой сайта мельче (подпись к числу).
+   Так заголовки всех трёх карточек однострочные и подписи выровнены. */
 .idea-subq__stat-num {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3em;
   font-family: var(--font-mono);
   font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
   color: var(--accent);
+}
+
+.idea-subq__stat-unit {
+  font-family: var(--font-main);
+  font-size: 0.62em;
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
 }
 
 .idea-subq__stat-label {

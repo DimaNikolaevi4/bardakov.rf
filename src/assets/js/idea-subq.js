@@ -44,7 +44,16 @@
       var years = fullYears(since, now);
       if (years === null) return;
       var units = (node.getAttribute('data-subq-units') || 'год,года,лет').split(',');
-      node.textContent = years + ' ' + pluralRu(years, units);
+      var valNode = node.querySelector('.idea-subq__stat-val');
+      var unitNode = node.querySelector('.idea-subq__stat-unit');
+      if (valNode && unitNode) {
+        // Раздельная разметка «число + единица»: обновляем узлы по отдельности,
+        // не затирая вложенную разметку.
+        valNode.textContent = String(years);
+        unitNode.textContent = pluralRu(years, units);
+      } else {
+        node.textContent = years + ' ' + pluralRu(years, units);
+      }
     });
   }
 
