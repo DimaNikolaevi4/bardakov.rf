@@ -1074,6 +1074,14 @@ a:hover { color: var(--accent-hover); }
   min-width: 0;
 }
 
+/* Карточки 1 и 3 — отзеркалены по горизонтали: живая рамка слева, текст справа.
+   Жёлтые полоски при этом НЕ трогаем: их положение задаётся отдельными
+   правилами ::before (1 и 3 — справа, 2 — слева) и от flex-direction не зависит. */
+.grid--feature > .card:nth-child(1),
+.grid--feature > .card:nth-child(3) {
+  flex-direction: row-reverse;
+}
+
 .card__visual {
   flex: 0 0 clamp(200px, 36%, 340px);
   display: flex;
@@ -1122,9 +1130,12 @@ a:hover { color: var(--accent-hover); }
   opacity: 0.72;
 }
 
-/* На узких экранах — вертикально: текст сверху, живая рамка снизу */
+/* На узких экранах — вертикально: текст сверху, живая рамка снизу
+   (включая отзеркаленные карточки 1 и 3 — зеркало здесь отключаем) */
 @media (max-width: 768px) {
-  .grid--feature > .card {
+  .grid--feature > .card,
+  .grid--feature > .card:nth-child(1),
+  .grid--feature > .card:nth-child(3) {
     flex-direction: column;
     align-items: stretch;
   }
