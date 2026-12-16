@@ -2297,7 +2297,13 @@ a:hover { color: var(--accent-hover); }
   margin: 0;
   padding: 0;
 }
-.main-nav-item { min-width: 0; }
+.main-nav-item {
+  min-width: 0;
+  /* Глобальное li { margin-bottom } добавляло высоту всем пунктам, кроме
+     последнего, и он один выезжал ниже на 4px. Горизонтальному меню отступ
+     не нужен. */
+  margin: 0;
+}
 .main-nav a.main-nav-link {
   display: inline-flex;
   align-items: center;
