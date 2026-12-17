@@ -478,6 +478,14 @@ select {
   border-radius: var(--radius);
 }
 
+/* Заголовок «Обо мне» над ротором на главной (page.njk, блок about-heading) */
+.page-scaffold__about-heading {
+  margin-top: var(--space-8);
+}
+.page-scaffold__about-heading h2 {
+  margin-bottom: var(--space-5);
+}
+
 /* === 10. СКРЫТИЕ СКРОЛЛА (для модальных окон) === */
 
 body.no-scroll {

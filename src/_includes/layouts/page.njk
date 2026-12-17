@@ -78,6 +78,15 @@
   </div>
   {% endif %}
 
+  {% if page.url == "/" %}
+  {# Заголовок секции «Обо мне» — сразу перед ротором #}
+  <section class="page-scaffold__about-heading" data-page-block="about-heading">
+    <div class="container">
+      <h2 class="text-center">Обо мне</h2>
+    </div>
+  </section>
+  {% endif %}
+
   {# Блок 4: Верхняя часть тела страницы #}
   <section class="page-scaffold__body-block{% if page.url == '/' %} page-scaffold__body-block--rotator{% endif %}" data-page-block="body-upper" aria-label="Верхний блок тела">
     <div class="container">
