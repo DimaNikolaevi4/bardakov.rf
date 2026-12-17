@@ -39,10 +39,12 @@
     {% if params.category %}
     <span class="card__category">{{ params.category }}</span>
     {% endif %}
+    {% if params.title %}
     <h3 class="card__title">
       {% if params.icon %}<i class="bi {{ params.icon }}" aria-hidden="true"></i> {% endif %}
       {{ params.title }}
     </h3>
+    {% endif %}
     {% if params.description %}
     <p class="card__description">{{ params.description }}</p>
     {% endif %}
