@@ -213,12 +213,11 @@
 
   --card-glow:      rgba(79, 130, 252, 0.31);
 
-  /* Фон hero: тёмно-синее свечение справа внизу, собранное из палитры
-     темы (bg-primary + 24% accent) — без новых hex, «синхронно с
-     другими цветами сайта». Контраст текста на to: белый 14.3:1 (AAA),
-     muted 5.1:1 (AA), secondary 5.8:1 (AA). */
-  --showcase-from:  var(--bg-primary);
-  --showcase-to:    color-mix(in srgb, var(--bg-primary) 76%, var(--accent) 24%);
+  /* Фон hero в тёмной теме — ровный тёмно-синий цвет основы сайта
+     (bg-secondary). Раньше здесь было цветовое свечение color-mix —
+     оценено владельцем как несинхронное с палитрой, убрано. */
+  --showcase-from:  var(--bg-secondary);
+  --showcase-to:    var(--bg-secondary);
 }
 
 /* === High-contrast тема (для слабовидящих) === */
