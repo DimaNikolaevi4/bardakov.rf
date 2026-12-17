@@ -23,6 +23,10 @@
   --highlight:      #CA8A04;
   --highlight-hover:#B45309;
   --highlight-soft: rgba(254, 249, 231, 0.6);
+  /* Тёмный текст/иконки на жёлтом --highlight: светлая 6.1:1,
+     тёмная (highlight #FACC15) 10:1, HC 13:1 — во всех темах AA/AAA.
+     Белый на #FACC15 давал 1.17:1 (провал). */
+  --on-highlight:   #0F172A;
 
   --border:         #D4CFC7;
   --border-strong:  #B8B0A5;

@@ -106,11 +106,11 @@ a:hover { color: var(--accent-hover); }
 .skip-link {
   position: absolute; top: -100%; left: 16px;
   z-index: 999; padding: 12px 20px;
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--color-on-accent);
   font-weight: 600; border-radius: var(--radius-sm);
   transition: top var(--t-fast);
 }
-.skip-link:focus { top: 16px; color: #fff; }
+.skip-link:focus { top: 16px; color: var(--color-on-accent); }
 
 /* ============================================================
    3. HEADER
@@ -394,7 +394,7 @@ a:hover { color: var(--accent-hover); }
     color var(--t-fast);
 }
 .btn-primary {
-  background: var(--accent); color: #fff;
+  background: var(--accent); color: var(--color-on-accent);
   box-shadow: 0 10px 24px -10px var(--accent-ring);
 }
 /* .btn-primary:hover/:active — moved to UNIFIED INTERACTIONS block at EOF */
@@ -1193,7 +1193,7 @@ a:hover { color: var(--accent-hover); }
 .card:hover .card-icon {
   transform: scale(1.08) rotate(-5deg);
   background: linear-gradient(135deg, var(--highlight), var(--highlight-hover));
-  color: #fff;
+  color: var(--on-highlight);
   border-color: transparent;
   box-shadow: 0 8px 16px -4px var(--highlight-soft);
 }
@@ -2240,7 +2240,7 @@ a:hover { color: var(--accent-hover); }
   width: 44px;
   height: 44px;
   background-color: var(--accent);
-  color: #fff;
+  color: var(--color-on-accent);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow);
   opacity: 0;
