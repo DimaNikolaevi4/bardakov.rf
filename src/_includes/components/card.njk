@@ -46,6 +46,12 @@
     {% if params.description %}
     <p class="card__description">{{ params.description }}</p>
     {% endif %}
+    {% if params.richDescription %}
+    {# HTML-описание из нескольких абзацев (первое предложение может быть <strong>) #}
+    <div class="card__description card__description--rich">
+      {{ params.richDescription | safe }}
+    </div>
+    {% endif %}
     {% if params.link %}
     <span class="card__link">
       Подробнее

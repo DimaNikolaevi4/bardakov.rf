@@ -1079,6 +1079,14 @@ a:hover { color: var(--accent-hover); }
   margin-bottom: 0.75rem;
 }
 
+/* Многоабзацное описание (card__description--rich) */
+.card__description--rich p {
+  margin-bottom: 12px;
+}
+.card__description--rich p:last-child {
+  margin-bottom: 0;
+}
+
 /* Карточки 1 и 3 — отзеркалены по горизонтали: живая рамка слева, текст справа.
    Жёлтые полоски при этом НЕ трогаем: их положение задаётся отдельными
    правилами ::before (1 и 3 — справа, 2 — слева) и от flex-direction не зависит. */
