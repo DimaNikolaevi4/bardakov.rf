@@ -33,6 +33,9 @@
   </div>
   {% endif %}
   <div class="card__body">
+    {% if params.eyebrow %}
+    <span class="eyebrow visible card__eyebrow">{{ params.eyebrow }}</span>
+    {% endif %}
     {% if params.category %}
     <span class="card__category">{{ params.category }}</span>
     {% endif %}
