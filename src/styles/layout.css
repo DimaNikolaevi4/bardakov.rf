@@ -114,9 +114,12 @@ select {
   overflow-y: visible;
   padding-block: clamp(3rem, 7vw, 5.75rem);
   color: var(--text-primary);
+  /* Фон собирается из токенов --showcase-from/--showcase-to (tokens.css):
+     светлая тема — прежний вид (bg-subtle → bg-primary), тёмная —
+     синхронизированное тёмно-синее свечение из палитры темы. */
   background:
     radial-gradient(ellipse at 82% 26%, var(--highlight-soft), transparent 38%),
-    linear-gradient(125deg, var(--bg-subtle), var(--bg-primary) 72%);
+    linear-gradient(125deg, var(--showcase-from), var(--showcase-to) 72%);
   border-block: 1px solid var(--border);
 }
 

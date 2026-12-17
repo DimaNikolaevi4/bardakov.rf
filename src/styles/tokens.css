@@ -60,6 +60,13 @@
   --z-modal: 1060;
   --z-tooltip: 1070;
 
+  /* === Токены фона hero-секции (page-showcase) ===
+     Светлая тема: текущий вид (от bg-subtle к bg-primary) — без изменений.
+     Значения задаются здесь, чтобы в темах переопределяться, а не
+     хардкодились в layout.css (guardrails DESIGN.md §7.3). */
+  --showcase-from:  var(--bg-subtle);
+  --showcase-to:    var(--bg-primary);
+
   /* === ДОБАВЛЕНО ФАЗА 1: Токен для текста на залитых кнопках === */
   --color-on-accent: #ffffff;
 
@@ -205,6 +212,13 @@
   --shadow-hover:   0 24px 48px -12px rgba(129, 140, 248, 0.25);
 
   --card-glow:      rgba(79, 130, 252, 0.31);
+
+  /* Фон hero: тёмно-синее свечение справа внизу, собранное из палитры
+     темы (bg-primary + 24% accent) — без новых hex, «синхронно с
+     другими цветами сайта». Контраст текста на to: белый 14.3:1 (AAA),
+     muted 5.1:1 (AA), secondary 5.8:1 (AA). */
+  --showcase-from:  var(--bg-primary);
+  --showcase-to:    color-mix(in srgb, var(--bg-primary) 76%, var(--accent) 24%);
 }
 
 /* === High-contrast тема (для слабовидящих) === */
