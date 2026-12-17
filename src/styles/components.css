@@ -3345,3 +3345,56 @@ body.menu-open { overflow: hidden; }
   }
 }
 
+/* ============================================================
+ * РАСШИРЕНИЕ КЛИК-ЗОН (DESIGN.md §7.7: цель ≥44×44)
+ * Зона расширяется прозрачным position: absolute ::after —
+ * layout (flex-gap, отступы, поток grid) и визуальный размер
+ * элементов НЕ меняются, клик-зона становится ≥44×44.
+ * ============================================================ */
+
+/* Иконки шапки и кнопки темы: на узких экранах визуально
+   27–38px (медиазапросы ниже), зона — 44×44. */
+.header-icon-btn,
+.theme-btn {
+  position: relative;
+}
+
+.header-icon-btn::after,
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* Точки карусели: визуально 8×8 (unified-блок), зона 24×24 —
+   минимум WCAG 2.5.8. Центр точки защищён: зона соседней точки
+   начинается в 8px от центра, радиус точки — 4px. */
+.home-carousel__dot {
+  position: relative;
+}
+
+.home-carousel__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+/* Стрелки карусели: на ≤700px визуально 40px (2.5rem), зона 44×44. */
+.home-carousel--showcase .home-carousel__arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+

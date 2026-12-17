@@ -80,9 +80,9 @@
 
   {% if page.url == "/" %}
   {# Заголовок секции «Обо мне» — сразу перед ротором #}
-  <section class="page-scaffold__about-heading" data-page-block="about-heading">
+  <section class="page-scaffold__about-heading" data-page-block="about-heading" aria-labelledby="about-heading">
     <div class="container">
-      <h2 class="text-center">Обо мне</h2>
+      <h2 class="text-center" id="about-heading">Обо мне</h2>
     </div>
   </section>
   {% endif %}

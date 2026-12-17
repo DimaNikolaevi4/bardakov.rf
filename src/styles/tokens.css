@@ -171,10 +171,17 @@
 
   --text-primary:   #F8FAFC;
   --text-secondary: #94A3B8;
-  --text-muted:     #64748B;
+  /* Был #64748B — контраст 4.13:1 к bg-primary и 3.07:1 к bg-subtle:
+     подписи 12–14px (футер, «Маршрут опыта») не добирали WCAG AA (4.5).
+     #8B98AC: 6.72:1 к bg-primary, 5.01:1 к bg-subtle — AA. */
+  --text-muted:     #8B98AC;
 
   --accent:         #818CF8;
   --accent-hover:   #A5B4FC;
+  /* Белый текст на светло-фиолетовом accent = 2.98:1 (провал AA):
+     кнопки «Обо мне»/«Найти», skip-link, scroll-top. Тёмный текст
+     на #818CF8 = 7.66:1 — AAA. */
+  --color-on-accent: #050A1F;
   --accent-soft:    rgba(129, 140, 248, 0.15);
   --accent-ring:    rgba(129, 140, 248, 0.40);
   /* Логотип в тёмной теме — светло-фиолетовый (#818CF8), соответствует
@@ -206,6 +213,9 @@
   --text-muted:     #DDDDDD;
   --accent:         #00FFFF;
   --accent-hover:   #66FFFF;
+  /* Чёрный текст на светлых accent/highlight HC-темы (белый на #00FFFF
+     давал 1.4:1 — провал). skip-link, кнопки, aria-pressed. */
+  --color-on-accent: #000000;
   --accent-soft:    transparent;
   --accent-ring:    #FFFF00;
   --logo-color:     var(--highlight);
