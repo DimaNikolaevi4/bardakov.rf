@@ -56,7 +56,8 @@ body::after {
   pointer-events: none;
   background-size: 2000px 2000px;
   background-repeat: repeat;
-  opacity: 1;
+  /* P0 ui-watermark: приглушаем «грязь» под строками на десктопе */
+  opacity: 0.7;
   transition: opacity var(--t-base);
 
   /* Светлая тема: 11 формул, разнесены на 2000x2000, расстояние ~500-700px */
@@ -71,6 +72,14 @@ body::after {
 [data-theme="high-contrast"] body::before,
 [data-theme="high-contrast"] body::after {
   display: none;
+}
+
+/* P0 ui-watermark: на узких экранах текст занимает всю ширину — формулы
+   идут прямо через строки. Полностью отключаем паттерн (как в HC-теме). */
+@media (max-width: 767px) {
+  body::after {
+    display: none;
+  }
 }
 
 img, svg, video { display: block; max-width: 100%; height: auto; }
@@ -316,6 +325,10 @@ a:hover { color: var(--accent-hover); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
+  /* P0 ui-eyebrow-fit: в flex-column-родителе (page-showcase__copy и др.)
+     inline-flex растягивался stretch до ширины контейнера (~592px при
+     тексте ~300px) — пилюля выглядела баннером. fit-content = по содержимому. */
+  width: fit-content;
   padding: 6px 14px; margin-bottom: 22px;
   font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--accent);

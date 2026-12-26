@@ -151,7 +151,7 @@
 .section-rotator__video {
   /* Видео — горизонтальное 16:9, ему пропорцию фото не навязываем. */
   aspect-ratio: auto;
-  background: #000;
+  background: var(--media-plate);
 }
 
 .section-rotator__arrow {

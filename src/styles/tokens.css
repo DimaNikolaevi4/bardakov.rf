@@ -9,10 +9,16 @@
   --bg-primary:     #FFFFF5;
   --bg-secondary:   #E5E1DC;
   --bg-subtle:      #FEF9E7;
+  /* P0 ui-video-poster: тёмная плашка под видео (poster/непрошедшее
+     видео). Было сырым #000 в idea-iceman/section-rotator. */
+  --media-plate:    #0F172A;
 
   --text-primary:   #0F172A;
   --text-secondary: #475569;
-  --text-muted:     #78716C;
+  /* P0 ui-muted-contrast: #78716C давал 3.69:1 на --bg-secondary (провал
+     AA). #66605A: 4.77:1 на bg-secondary, 5.88 на bg-subtle, 6.17 на
+     bg-primary — все пары ≥4.5 при 12–13px. */
+  --text-muted:     #66605A;
 
   --accent:         #4338CA;
   --accent-hover:   #3730A3;
@@ -179,6 +185,7 @@
   --bg-primary:     #050A1F;
   --bg-secondary:   #0F172A;
   --bg-subtle:      #1E293B;
+  --media-plate:    #000000;
 
   --text-primary:   #F8FAFC;
   --text-secondary: #94A3B8;
@@ -225,6 +232,7 @@
   --bg-primary:     #000000;
   --bg-secondary:   #000000;
   --bg-subtle:      #0A0A0A;
+  --media-plate:    #000000;
   --text-primary:   #FFFF00;
   --text-secondary: #FFFFFF;
   --text-muted:     #DDDDDD;

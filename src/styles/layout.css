@@ -271,6 +271,12 @@ select {
     text-align: center;
   }
 
+  /* P0 ui-eyebrow-fit: fit-content в flex-родителе прижимает пилюлю влево —
+     в центрированном hero выравниваем по центру. */
+  .page-showcase--featured .page-showcase__copy .eyebrow {
+    align-self: center;
+  }
+
   .page-showcase--featured h1,
   .page-showcase--featured .page-showcase__description {
     margin-inline: auto;

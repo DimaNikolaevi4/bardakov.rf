@@ -51,7 +51,7 @@
   display: block;
   width: 100%;
   margin-top: var(--space-6);
-  background-color: #000;
+  background-color: var(--media-plate);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);

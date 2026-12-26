@@ -71,7 +71,7 @@
     <video class="card__visual-media card__visual-media--video"
            src="{{ params.visual.src }}"
            {% if params.visual.poster %}poster="{{ params.visual.poster }}"{% endif %}
-           muted playsinline preload="metadata"></video>
+           muted playsinline preload="none"></video>
     {% elif params.visual.type == "image" %}
     <img class="card__visual-media"
          src="{{ params.visual.src }}"
