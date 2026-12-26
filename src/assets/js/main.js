@@ -161,6 +161,17 @@
       }
     });
 
+    // P1 ux-search-hotkey: клавиша «/» открывает поиск (аудит 26.12.2026, п.9)
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (searchModal.classList.contains('is-open')) return;
+      var ae = document.activeElement;
+      var tag = ae ? ae.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+      e.preventDefault();
+      openSearchModal();
+    });
+
     // Фокус-трап внутри модала
     searchModal.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;

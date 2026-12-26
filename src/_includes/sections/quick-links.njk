@@ -1,7 +1,10 @@
 {# quick-links.njk — блок «Разделы сайта» (перемещён над ротор на главной) #}
 {% from "components/card.njk" import card %}
-<section class="section" aria-label="Разделы сайта">
+{# P1 a11y-sections-h2: скрытый h2 перед карточками с h3 — устраняет
+   скачок h1 → h3 в иерархии заголовков (аудит 26.12.2026, п.1) #}
+<section class="section" aria-labelledby="quick-links-heading">
   <div class="container">
+    <h2 class="sr-only" id="quick-links-heading">Разделы сайта</h2>
     <div class="quick-links sections-grid">
       {{ card({
         "category": "Раздел",

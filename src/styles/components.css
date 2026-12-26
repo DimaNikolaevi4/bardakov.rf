@@ -1481,7 +1481,9 @@ a:hover { color: var(--accent-hover); }
   display: inline-flex;
   align-items: flex-start;
   gap: 8px;
-  min-height: 32px;
+  /* P1 ui-footer-targets (аудит 26.12, п.7): 32px → 44px —
+     удобная цель для тача (WCAG 2.5.5 AAA). */
+  min-height: 44px;
   color: var(--text-secondary);
   line-height: 1.45;
   text-decoration: none;
@@ -1646,6 +1648,15 @@ a:hover { color: var(--accent-hover); }
 }
 
 .site-footer .footer-bottom-links a:hover { color: var(--accent); }
+
+/* P1 ui-footer-targets (аудит 26.12, п.7): ссылки нижней строки подвала
+   были высотой строки текста (~18px) — ниже минимума WCAG 2.5.8 (24px). */
+.site-footer .footer-license-note a,
+.site-footer .footer-bottom-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 
 .third-party-notices__intro {
   max-width: 58rem;
@@ -3409,5 +3420,20 @@ body.menu-open { overflow: hidden; }
   width: 44px;
   height: 44px;
   transform: translate(-50%, -50%);
+}
+
+/* ============================================================
+   P1 ui-disabled-states (аудит 26.12.2026, п.5): disabled-состояние
+   кнопок карусели. Разметки button[disabled] пока нет — стили
+   готовят компонент; aria-disabled у карточек ротора оформлен
+   в section-rotator.css. Правила в конце файла: перебивают
+   !important-правила showcase-версии (opacity: 1 !important). */
+.home-carousel__arrow:disabled,
+.home-carousel__toggle:disabled,
+.home-carousel__dot:disabled {
+  /* !important — перебивает opacity: 1 !important showcase-версии карусели */
+  opacity: 0.4 !important;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
