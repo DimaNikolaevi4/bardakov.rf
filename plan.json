@@ -76,7 +76,7 @@
                       "when":  null,
                       "time":  null,
                       "status":  "todo",
-                      "why":  "Аудит 26.12.2026: 4 mp4 без poster; карточные ролики до загрузки кадра — чёрные кляксы в овалах (light), большой prepodavatel-goda-2025.mp4 — чёрный прямоугольник с нативными controls вне дизайн-системы. Отчёт п.5",
+                      "why":  "Аудит 26.12.2026: 4 mp4 без poster; карточные ролики до загрузки кадра — чёрные кляксы в овалах (light), большой prepodavatel-goda-2025.mp4 — чёрный прямоугольник с нативными controls вне дизайн-системы. Отчёт п.5. Лицензии: новых зависимостей нет; poster — собственные ассеты, извлечение кадра — системный ffmpeg (НЕ npm-пакет), кастомный плеер (если будет) — только vanilla JS, без Plyr/Video.js.",
                       "link":  "src/_includes/sections/idea-iceman.njk",
                       "source":  "audit"
                   },
@@ -146,7 +146,7 @@
                       "when":  null,
                       "time":  null,
                       "status":  "backlog",
-                      "why":  "Аудит 26.12.2026: первая загрузка >15с, 63 запроса, 4 mp4 на странице. Отчёт п.8",
+                      "why":  "Аудит 26.12.2026: первая загрузка >15с, 63 запроса, 4 mp4 на странице. Отчёт п.8. Лицензии: AVIF/WebP — уже объявленные sharp/@11ty/eleventy-img; перекодирование mp4 — только системный ffmpeg, ffmpeg-static через npm недопустим (GPL-3.0 + правка third-party-notices).",
                       "link":  "docs/large-files-strategy.md",
                       "source":  "audit"
                   },
@@ -156,7 +156,7 @@
                       "when":  null,
                       "time":  null,
                       "status":  "backlog",
-                      "why":  "Аудит 26.12.2026: количественных метрик a11y/SEO нет; прогнать после P0-фиксов, чтобы не мерить известные баги дважды. Отчёт п.8",
+                      "why":  "Аудит 26.12.2026: количественных метрик a11y/SEO нет; прогнать после P0-фиксов, чтобы не мерить известные баги дважды. Отчёт п.8. Лицензии: запуск через npx/DevTools без установки; если всё же в devDependencies — обязательно добавить в src/_data/thirdPartyNotices.js (Lighthouse — Apache-2.0, свободная).",
                       "link":  "audit/current-site/ui-ux-audit-2026-12-26.md",
                       "source":  "audit"
                   },

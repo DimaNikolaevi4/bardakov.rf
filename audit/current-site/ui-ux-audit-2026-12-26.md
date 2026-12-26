@@ -95,6 +95,12 @@
 6. «Добавить 3–4 CTA в hero» — спорно, hero уже перегружен баннером-eyebrow и цитатой; не брать без решения владельца.
 7. Таблица контрастов и цвета тем — не соответствуют `tokens.css`.
 
+## 11. Лицензионная проверка задач аудита
+
+Политика проекта: только библиотеки со свободной лицензией (страница `/third-party-notices/`, генератор `src/_data/thirdPartyNotices.js` падает сборкой при необъявленной npm-зависимости; допустимые лицензии: MIT, OFL-1.1, BSD-2-Clause, Apache-2.0, BlueOak-1.0.0).
+
+Проверка задач аудита (26.12.2026): новых npm-зависимостей не требует ни одна задача. CSS/разметка/vanilla JS — `ui-eyebrow-fit`, `ui-watermark`, `ui-muted-contrast`, `ui-footer-targets`, `ui-focus-ring`, `ui-disabled-states`, `a11y-sections-h2`, `ux-breadcrumbs`, `ux-search-hotkey`. Poster-кадры (`ui-video-poster`) — собственные ассеты, извлечение кадра системным ffmpeg (не npm), обработка уже объявленными `sharp`/`@11ty/eleventy-img`; кастомный плеер (опция) — только vanilla JS. `perf-media` — нативные preload/lazy + существующие sharp/eleventy-img; перекодирование mp4 только системным ffmpeg (`ffmpeg-static` через npm недопустим: GPL-3.0). `perf-lighthouse` — запуск через npx/DevTools без установки; при добавлении в devDependencies обязателен апдейт `thirdPartyNotices.js` (Apache-2.0). Противоречий политике нет.
+
 ## Итоговая оценка (своя)
 
 | Критерий | Балл |
