@@ -65,8 +65,8 @@
                       "title":  "P0: пилюля .eyebrow по ширине содержимого (сейчас растянута на контейнер)",
                       "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "UI/UX-аудит 26.12.2026: .eyebrow (inline-flex) в flex-column-родителе растягивается stretch до ~592px при тексте ~300px; видно на hero и всех showcase-секциях в light/dark на 360-1280px. Fix: width:fit-content / align-self:center. Отчёт: audit/current-site/ui-ux-audit-2026-12-26.md п.2",
+                      "status":  "done",
+                      "why":  "Выполнено 26.12.2026: width:fit-content в .eyebrow + align-self:center в центрированной витрине (media <840px). Замер на живом: 585px -> 337px (по содержимому), 360px — по центру. UI/UX-аудит 26.12.2026: .eyebrow (inline-flex) в flex-column-родителе растягивается stretch до ~592px при тексте ~300px; видно на hero и всех showcase-секциях в light/dark на 360-1280px. Fix: width:fit-content / align-self:center. Отчёт: audit/current-site/ui-ux-audit-2026-12-26.md п.2",
                       "link":  "src/styles/components.css",
                       "source":  "audit"
                   },
@@ -75,8 +75,8 @@
                       "title":  "P0: poster-кадры для всех видео главной, уход от чёрных областей, оформление большого ролика",
                       "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "Аудит 26.12.2026: 4 mp4 без poster; карточные ролики до загрузки кадра — чёрные кляксы в овалах (light), большой prepodavatel-goda-2025.mp4 — чёрный прямоугольник с нативными controls вне дизайн-системы. Отчёт п.5. Лицензии: новых зависимостей нет; poster — собственные ассеты, извлечение кадра — системный ffmpeg (НЕ npm-пакет), кастомный плеер (если будет) — только vanilla JS, без Plyr/Video.js.",
+                      "status":  "done",
+                      "why":  "Выполнено 26.12.2026: 4 постера (students-competitions, hobby-multfilm, prepodavatel, prepodavatel-goda-2025) извлечены кадром из видео (захват кадра через браузер, без npm/ffmpeg-static), подключены в index.njk/idea-iceman.njk/section-rotator.njk; preload=none у карточных видео; фон видео — токен --media-plate (был сырой #000). Итого 4/4 видео с poster, чёрных областей нет. Аудит 26.12.2026: 4 mp4 без poster; карточные ролики до загрузки кадра — чёрные кляксы в овалах (light), большой prepodavatel-goda-2025.mp4 — чёрный прямоугольник с нативными controls вне дизайн-системы. Отчёт п.5. Лицензии: новых зависимостей нет; poster — собственные ассеты, извлечение кадра — системный ffmpeg (НЕ npm-пакет), кастомный плеер (если будет) — только vanilla JS, без Plyr/Video.js.",
                       "link":  "src/_includes/sections/idea-iceman.njk",
                       "source":  "audit"
                   },
@@ -85,8 +85,8 @@
                       "title":  "P0: декоративные формулы-водяные знаки не поверх текста",
                       "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "Аудит 26.12.2026: P=U·I, F=B·I·L, U=I·R пересекают абзацы и заголовки, на 360px идут через текст. Увести за контент / снизить плотность / отключать <768px. Отчёт п.3",
+                      "status":  "done",
+                      "why":  "Выполнено 26.12.2026: на <768px body::after display:none (формулы шли прямо через строки), на десктопе opacity 0.7. Проверено на живом: 360px — display:none, 1280px — opacity 0.7. Аудит 26.12.2026: P=U·I, F=B·I·L, U=I·R пересекают абзацы и заголовки, на 360px идут через текст. Увести за контент / снизить плотность / отключать <768px. Отчёт п.3",
                       "link":  "src/styles/layout.css",
                       "source":  "audit"
                   },
@@ -95,8 +95,8 @@
                       "title":  "P0: контраст приглушённого текста на серых поверхностях светлой темы до ≥4.5:1",
                       "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "Аудит 26.12.2026: --text-muted #78716C на --bg-secondary #E5E1DC ≈3.7:1 при 12-13px (подписи «Раздел», cite, статистика) — провал WCAG AA. Ввести усиленный muted для цветных поверхностей. Отчёт п.4",
+                      "status":  "done",
+                      "why":  "Выполнено 26.12.2026: --text-muted light #78716C -> #66605A; замер на живом: 4.77:1 на --bg-secondary, 5.88 на bg-subtle, 6.17 на bg-primary — все пары AA. Аудит 26.12.2026: --text-muted #78716C на --bg-secondary #E5E1DC ≈3.7:1 при 12-13px (подписи «Раздел», cite, статистика) — провал WCAG AA. Ввести усиленный muted для цветных поверхностей. Отчёт п.4",
                       "link":  "src/styles/tokens.css",
                       "source":  "audit"
                   },
