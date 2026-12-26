@@ -208,6 +208,8 @@
 | `0cf7ade` | plan.json: 4 P0 → done |
 | `efcd2fa` | P1/P3: h2 разделов, цели футера, disabled, hotkey «/», крошки (11 файлов) |
 | `4f3da95` | plan.json: 6 задач → done |
+| `223e913` | этот отчёт (`audit/current-site/fix-report-2026-12-26.md`) |
+| `a53dec5` | plan.json: portfolio-certificates → backlog (снята с активного плана) |
 
 Деплой после каждой партии: `ssh … deploy.sh` → «[INFO] Деплой завершён!», symlink'и `assets/{video,documents,img-large}` не тронуты, объём 2.3G/5G.
 
@@ -226,11 +228,11 @@
 | ux-search-hotkey | «/» | нет | **открывает; в полях не мешает** |
 | ux-breadcrumbs | цепочка глубокой страницы | 2 уровня | **3 уровня** (8 страниц) |
 
-### 3.3 Состояние `plan.json` после работы
+### 3.3 Состояние `plan.json` после работы (актуально на коммит `a53dec5`)
 
 - **done — 11:** `infra-deploy` + 10 задач аудита (все P0, P1, P3 из этого отчёта);
-- **todo — 2:** `home-page` (наполнение главной, правило «по блокам»), `portfolio-certificates`;
-- **backlog — 5:** `rotator-review`, `old-inventory`, `migration-stage`, `perf-media` (P2), `perf-lighthouse` (P2).
+- **todo — 1:** `home-page` (наполнение главной, правило «по блокам»);
+- **backlog — 6:** `rotator-review`, `old-inventory`, `migration-stage`, `perf-media` (P2), `perf-lighthouse` (P2), `portfolio-certificates` (26.12.2026 снята с активного плана).
 
 ### 3.4 Артефакты проверок (в git не входят, `tmp/` в .gitignore)
 
