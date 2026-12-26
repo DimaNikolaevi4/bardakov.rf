@@ -53,10 +53,10 @@
                   {
                       "id":  "portfolio-certificates",
                       "title":  "Электронный вариант портфолио (главный результат) + грамоты по папкам: личные отдельно, студентов отдельно - красная зона",
-                      "when":  "2026-12-15",
+                      "when":  null,
                       "time":  null,
-                      "status":  "todo",
-                      "why":  "главное - получить портфолио к 15.12; разложение грамот - рабочая часть задачи. 05.12.2026: portfolio folder created in repo, task done manually.",
+                      "status":  "backlog",
+                      "why":  "главное - получить портфолио к 15.12; разложение грамот - рабочая часть задачи. 05.12.2026: portfolio folder created in repo, task done manually. | 26.12.2026: снята с активного плана, не актуальна.",
                       "link":  "",
                       "source":  "owner"
                   },
