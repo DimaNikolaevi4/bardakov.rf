@@ -187,6 +187,23 @@
     });
   }
 
+  // Автозапуск видео в карточках: если браузер заблокировал play(),
+  // показываем нативные controls — иначе видео недоступно (как в роторе).
+  function initCardVideoFallback() {
+    if (!('HTMLVideoElement' in window)) return;
+    document.querySelectorAll('.card video[autoplay]').forEach(function (video) {
+      video.muted = true;
+      var playback = video.play();
+      if (playback && typeof playback.then === 'function') {
+        playback.then(function () {
+          video.controls = false;
+        }).catch(function () {
+          video.controls = true;
+        });
+      }
+    });
+  }
+
   // Init
   function init() {
     initStickyHeader();
@@ -195,6 +212,7 @@
     initScrollTop();
     initActiveNav();
     initSearchModal();
+    initCardVideoFallback();
   }
 
   if (document.readyState === 'loading') {

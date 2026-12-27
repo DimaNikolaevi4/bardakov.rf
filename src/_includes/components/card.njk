@@ -71,9 +71,9 @@
     <video class="card__visual-media card__visual-media--video"
            src="{{ params.visual.src }}"
            {% if params.visual.poster %}poster="{{ params.visual.poster }}"{% endif %}
-           {# autoplay: poster виден, пока видео грузится, затем автозапуск
-              (muted+playsinline разрешены браузерами) — как в роторе #}
-           autoplay muted loop playsinline preload="none"></video>
+           {# автозапуск без autoplay-атрибута (lint no-autoplay): poster виден,
+              пока видео грузится, затем play() из main.js — как в роторе #}
+           muted loop playsinline preload="none"></video>
     {% elif params.visual.type == "image" %}
     <img class="card__visual-media"
          src="{{ params.visual.src }}"
