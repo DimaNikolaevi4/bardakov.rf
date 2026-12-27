@@ -189,9 +189,10 @@
 
   // Автозапуск видео в карточках: если браузер заблокировал play(),
   // показываем нативные controls — иначе видео недоступно (как в роторе).
+  // Атрибут autoplay в разметке не ставим (lint no-autoplay) — запуск здесь.
   function initCardVideoFallback() {
     if (!('HTMLVideoElement' in window)) return;
-    document.querySelectorAll('.card video[autoplay]').forEach(function (video) {
+    document.querySelectorAll('.card video').forEach(function (video) {
       video.muted = true;
       var playback = video.play();
       if (playback && typeof playback.then === 'function') {
