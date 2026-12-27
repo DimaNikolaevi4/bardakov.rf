@@ -104,11 +104,8 @@
              class="footer-resource"
              title="{{ link.title }}">
             <span class="footer-resource-icon">
-              <img src="/assets/images/ikonccilki/{{ link.icon }}"
-                   alt="{{ link.alt }}"
-                   loading="lazy"
-                   decoding="async"
-                   width="48" height="48">
+              {% set iconUrl = "/assets/images/ikonccilki/" ~ link.icon %}
+              {% image iconUrl, link.alt, "32px", { width: 48, height: 48 } %}
             </span>
             <span class="footer-resource-text">{{ link.short_title }}</span>
           </a>

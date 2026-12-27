@@ -75,11 +75,7 @@
               пока видео грузится, затем play() из main.js — как в роторе #}
            muted loop playsinline preload="none"></video>
     {% elif params.visual.type == "image" %}
-    <img class="card__visual-media"
-         src="{{ params.visual.src }}"
-         alt="{{ params.visual.alt or '' }}"
-         loading="lazy"
-         decoding="async">
+    {% image params.visual.src, params.visual.alt or '', '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw', { class: "card__visual-media" } %}
     {% else %}
     <div class="card__visual-placeholder">
       {% if params.visual.icon %}<i class="bi {{ params.visual.icon }}" aria-hidden="true"></i>{% endif %}

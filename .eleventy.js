@@ -5,6 +5,7 @@ import eleventyPluginRss from "@11ty/eleventy-plugin-rss";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import Image from "@11ty/eleventy-img";
 
 // Хеши ассетов для сброса кеша: браузер держит JS/CSS до 7 дней,
 // поэтому после деплоя ссылки в HTML получают ?v=<хеш файла>.
@@ -75,6 +76,143 @@ export default function (eleventyConfig) {
         return version ? `${attribute}="${urlPath}?v=${version}"` : match;
       },
     );
+  });
+
+  // === Изображения: AVIF/WebP через @11ty/eleventy-img (задача perf-media) ===
+  // {% image src alt sizes class loading %} → <picture> с AVIF, WebP и <img>-fallback
+  // на оригинал.
+  //
+  // Шорткод СИНХРОННЫЙ, генерация выполняется заранее в хуке eleventy.before.
+  // Причина: асинхронный шорткод в Nunjucks молча теряет вывод, если вызов
+  // находится внутри {% if %} или {% macro %} — include с async-шорткодом внутри
+  // {% if %} отрендерился пустым без единой ошибки (проверено экспериментально
+  // 26.12.2026). Синхронный шорткод работает в любом контексте.
+  //
+  // Файлы генерируются при сборке в public/assets/images/ (в git не попадают,
+  // на сервере пересобираются sharp'ом при каждом деплое). Имена содержат хэш
+  // исходника — при обновлении картинки меняется URL, и 30-дневный кэш Beget
+  // не отдаёт устаревшую версию.
+  // widths подобраны под реальные размеры отображения (см. sizes).
+  const IMAGE_TARGETS = {
+    "/assets/images/home-slider/profile.jpeg": [480, 800, 1200],
+    "/assets/images/home-slider/education.jpg": [480, 800, 1200],
+    "/assets/images/home-slider/teaching.jpg": [480, 800, 1200],
+    "/assets/images/teacher-of-year-2025.png": [400, 800, 1053],
+    "/assets/images/ikonccilki/logo_min_rost.png": [64, 96, 128],
+    "/assets/images/ikonccilki/pr-rf.webp": [64, 128],
+    "/assets/images/ikonccilki/min-pr.webp": [64, 128],
+    "/assets/images/ikonccilki/cropped-logo_rosobrnadzor-2.png": [64, 128],
+    "/assets/images/ikonccilki/prok-rf.webp": [64, 128],
+    "/assets/images/ikonccilki/min-tr.webp": [64, 128],
+    "/assets/images/ikonccilki/MCHS.webp": [64, 128],
+    "/assets/images/ikonccilki/rtn.webp": [64, 128],
+    "/assets/images/ikonccilki/MNVO.webp": [64, 128],
+  };
+
+  // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before
+  const imageVariants = new Map();
+
+  function imageSourcePath(src) {
+    return path.join(
+      process.cwd(),
+      src.replace(/^\//, "").replace(/^assets\//, "src/assets/"),
+    );
+  }
+
+  const imageSourceHashes = new Map();
+  function imageSourceHash(filePath) {
+    if (!imageSourceHashes.has(filePath)) {
+      imageSourceHashes.set(
+        filePath,
+        crypto
+          .createHash("sha256")
+          .update(fs.readFileSync(filePath))
+          .digest("hex")
+          .slice(0, 8),
+      );
+    }
+    return imageSourceHashes.get(filePath);
+  }
+
+  const escapeAttr = (value) =>
+    String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  // Предгенерация AVIF/WebP до рендеринга шаблонов
+  eleventyConfig.on("eleventy.before", async () => {
+    imageVariants.clear();
+    for (const [src, widths] of Object.entries(IMAGE_TARGETS)) {
+      const input = imageSourcePath(src);
+      if (!fs.existsSync(input)) {
+        console.warn("[image] Исходник не найден:", src);
+        continue;
+      }
+      try {
+        const metadata = await Image(input, {
+          formats: ["avif", "webp"],
+          widths,
+          outputDir: path.join(process.cwd(), "public", "assets", "images"),
+          urlPath: "/assets/images/",
+          filenameFormat: (id, imgSrc, width, format) => {
+            const base = path.basename(imgSrc, path.extname(imgSrc));
+            // Подпапка относительно src/assets/images/ (home-slider/, ikonccilki/),
+            // для файлов в корне — пустая строка. Иначе path.dirname().pop()
+            // дал бы "images" и URL превратился бы в /assets/images/images/...
+            const normalized = imgSrc.replace(/\\/g, "/");
+            const marker = "/assets/images/";
+            const idx = normalized.lastIndexOf(marker);
+            const relDir =
+              idx >= 0
+                ? normalized
+                    .slice(idx + marker.length)
+                    .split("/")
+                    .slice(0, -1)
+                    .join("/")
+                : "";
+            const dirPart = relDir ? `${relDir}/` : "";
+            const hash = imageSourceHash(imgSrc);
+            return `${dirPart}${base}-${width}w-${hash}.${format}`;
+          },
+          cacheOptions: { duration: "7d" },
+        });
+        imageVariants.set(src, {
+          avif: metadata.avif || [],
+          webp: metadata.webp || [],
+        });
+      } catch (err) {
+        console.error("[image] Ошибка генерации:", src, "→", err.message);
+      }
+    }
+  });
+
+  function buildImageTag(src, alt, sizes, options, variants) {
+    const loading = options.loading || "lazy";
+    const cls = options.class ? ` class="${escapeAttr(options.class)}"` : "";
+    const fetchpriority = options.fetchpriority
+      ? ` fetchpriority="${escapeAttr(options.fetchpriority)}"`
+      : "";
+    const widthAttr = options.width ? ` width="${options.width}"` : "";
+    const heightAttr = options.height ? ` height="${options.height}"` : "";
+    const imgTag = `<img src="${src}" alt="${escapeAttr(alt)}" loading="${loading}" decoding="async"${fetchpriority}${cls}${widthAttr}${heightAttr}>`;
+
+    if (!variants) {
+      // SVG или картинка вне IMAGE_TARGETS — отдаём оригинал как есть
+      return imgTag;
+    }
+
+    const srcset = (entries) =>
+      entries.map((entry) => `${entry.url} ${entry.width}w`).join(", ");
+    const avif = variants.avif;
+    const webp = variants.webp;
+
+    return `<picture>${avif.length ? `<source type="image/avif" srcset="${srcset(avif)}" sizes="${escapeAttr(sizes)}">` : ""}${webp.length ? `<source type="image/webp" srcset="${srcset(webp)}" sizes="${escapeAttr(sizes)}">` : ""}${imgTag}</picture>`;
+  }
+
+  eleventyConfig.addShortcode("image", function (src, alt, sizes, options = {}) {
+    return buildImageTag(src, alt, sizes, options, imageVariants.get(src));
   });
 
   // slugify: "Привет мир" → "privet-mir" (с поддержкой кириллицы)

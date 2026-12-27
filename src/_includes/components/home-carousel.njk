@@ -25,13 +25,7 @@
       aria-hidden="false"
       data-slide="0"
     >
-      <img
-        class="home-carousel__image"
-        src="/assets/images/home-slider/profile.jpeg"
-        alt="Дмитрий Николаевич Бардаков в своём кабинете"
-        fetchpriority="high"
-        decoding="async"
-      >
+      {% image "/assets/images/home-slider/profile.jpeg", "Дмитрий Николаевич Бардаков в своём кабинете", "100vw", { class: "home-carousel__image", fetchpriority: "high", loading: "eager" } %}
     </article>
 
     {# Слайд 2: Воспитание #}
@@ -42,13 +36,7 @@
       aria-hidden="true"
       data-slide="1"
     >
-      <img
-        class="home-carousel__image"
-        src="/assets/images/home-slider/education.jpg"
-        alt="Студенты за совместной работой в аудитории"
-        loading="lazy"
-        decoding="async"
-      >
+      {% image "/assets/images/home-slider/education.jpg", "Студенты за совместной работой в аудитории", "100vw", { class: "home-carousel__image", loading: "lazy" } %}
     </article>
 
     {# Слайд 3: Обучение #}
@@ -59,13 +47,7 @@
       aria-hidden="true"
       data-slide="2"
     >
-      <img
-        class="home-carousel__image"
-        src="/assets/images/home-slider/teaching.jpg"
-        alt="Преподаватель показывает студентам учебный электрический стенд"
-        loading="lazy"
-        decoding="async"
-      >
+      {% image "/assets/images/home-slider/teaching.jpg", "Преподаватель показывает студентам учебный электрический стенд", "100vw", { class: "home-carousel__image", loading: "lazy" } %}
     </article>
   </div>
 
