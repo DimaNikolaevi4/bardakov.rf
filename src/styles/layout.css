@@ -100,6 +100,12 @@ select {
   padding-block: 0;
 }
 
+/* Внутренние страницы начинаются с витрины .page-showcase: внешний
+   padding-top у .site-main не нужен (96px пустой полосы над витриной). */
+.site-main:has(.page-showcase) {
+  padding-top: 0;
+}
+
 /* Общая витрина для главной, разделов, материалов и контактов. */
 .page-showcase {
   position: relative;
@@ -155,11 +161,31 @@ select {
   max-width: 56rem;
   min-width: 0;
   /* Стабильная высота hero: все три слайда влезают в min-height,
-     блок не прыгает при переключении; при нехватке — растёт (не обрезает) */
-  min-height: 36rem;
+     блок не прыгает при переключении; при нехватке — растёт (не обрезает).
+     Только для витрины с визуалом (.page-showcase--featured, главная):
+     на внутренних страницах min-height давал сотни пикселей пустоты. */
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.page-showcase--featured .page-showcase__copy {
+  min-height: 36rem;
+}
+
+/* Компактная витрина внутренних страниц: без пустой высоты hero-карусели
+   и с умеренными вертикальными отступами. */
+.page-showcase:not(.page-showcase--featured) {
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-showcase:not(.page-showcase--featured) .page-showcase__copy {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.page-showcase:not(.page-showcase--featured) .page-showcase__description {
+  margin-bottom: 0;
 }
 
 .page-showcase h1 {
