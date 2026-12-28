@@ -190,9 +190,15 @@
   // Автозапуск видео в карточках: если браузер заблокировал play(),
   // показываем нативные controls — иначе видео недоступно (как в роторе).
   // Атрибут autoplay в разметке не ставим (lint no-autoplay) — запуск здесь.
+  // Лениво: play() только когда карточка во viewport, вне — пауза.
+  // Иначе students-competitions.mp4 (4,75 МБ) грузится при первой загрузке
+  // страницы, хотя карточка далеко внизу (замечание Lighthouse 28.12.2026).
   function initCardVideoFallback() {
     if (!('HTMLVideoElement' in window)) return;
-    document.querySelectorAll('.card video').forEach(function (video) {
+    var videos = document.querySelectorAll('.card video');
+    if (!videos.length) return;
+
+    function tryPlay(video) {
       video.muted = true;
       var playback = video.play();
       if (playback && typeof playback.then === 'function') {
@@ -202,7 +208,22 @@
           video.controls = true;
         });
       }
-    });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            tryPlay(entry.target);
+          } else {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(function (video) { observer.observe(video); });
+    } else {
+      videos.forEach(tryPlay);
+    }
   }
 
   // Init

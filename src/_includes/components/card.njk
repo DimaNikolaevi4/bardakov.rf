@@ -79,7 +79,7 @@
               трафик почти не растёт — заранее грузится только заголовок. #}
            muted loop playsinline preload="metadata"></video>
     {% elif params.visual.type == "image" %}
-    {% image params.visual.src, params.visual.alt or '', '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw', { class: "card__visual-media" } %}
+    {% image params.visual.src, params.visual.alt or '', '(min-width: 1024px) 350px, (min-width: 768px) 300px, 92vw', { class: "card__visual-media" } %}
     {% else %}
     <div class="card__visual-placeholder">
       {% if params.visual.icon %}<i class="bi {{ params.visual.icon }}" aria-hidden="true"></i>{% endif %}

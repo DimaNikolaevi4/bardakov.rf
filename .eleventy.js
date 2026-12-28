@@ -110,6 +110,11 @@ export default function (eleventyConfig) {
     "/assets/images/ikonccilki/MCHS.webp": [64, 128],
     "/assets/images/ikonccilki/rtn.webp": [64, 128],
     "/assets/images/ikonccilki/MNVO.webp": [64, 128],
+    "/assets/images/rotator/rodilsya.jpg": [320, 480, 640],
+    "/assets/images/rotator/uchilsya.jpg": [320, 480, 640],
+    "/assets/images/rotator/zhenilsya.jpg": [320, 480, 640],
+    "/assets/images/rotator/nachal-rabotat.jpg": [320, 480, 640],
+    "/assets/images/rotator/prepodavatel.jpg": [320, 480, 640],
   };
 
   // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before
