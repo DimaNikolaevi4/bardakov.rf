@@ -72,8 +72,12 @@
            src="{{ params.visual.src }}"
            {% if params.visual.poster %}poster="{{ params.visual.poster }}"{% endif %}
            {# автозапуск без autoplay-атрибута (lint no-autoplay): poster виден,
-              пока видео грузится, затем play() из main.js — как в роторе #}
-           muted loop playsinline preload="none"></video>
+              пока видео грузится, затем play() из main.js — как в роторе.
+              preload="metadata", а не "none": при "none" браузер не держит
+              начало файла, и loop-перезапуск висел ~8 с на последнем кадре
+              (замер 28.12.2026); "metadata" даёт цикл за ~0.15 с, при этом
+              трафик почти не растёт — заранее грузится только заголовок. #}
+           muted loop playsinline preload="metadata"></video>
     {% elif params.visual.type == "image" %}
     {% image params.visual.src, params.visual.alt or '', '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw', { class: "card__visual-media" } %}
     {% else %}
