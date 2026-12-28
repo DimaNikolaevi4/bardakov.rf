@@ -1,31 +1,97 @@
 ---
 title: "Обо мне"
-description: "Биография, методическая работа, достижения, хобби и контакты преподавателя Бардакова Дмитрия Николаевича."
+description: "Бардаков Дмитрий Николаевич — преподаватель технических дисциплин ГБПОУ РО «СИТ»: биография, методическая работа, достижения, хобби и контакты."
 layout: page.njk
 permalink: /obo-mne/index.html
 date: 2026-10-09
 section: obo-mne
 order: 1
+eyebrow: "Обо мне"
+heroTitle: "Бардаков Дмитрий Николаевич"
+heroDescription: "Преподаватель технических дисциплин ГБПОУ РО «СИТ» (Сальский индустриальный техникум), высшая категория. Более 25 лет в профессии: от электрика и главного энергетика — до преподавателя."
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Обо мне" }
-  ]) }}
-
-  <h1>Обо мне</h1>
-  <p class="lead">
-    Бардаков Дмитрий Николаевич — преподаватель технических дисциплин
-    ГБПОУ РО «СИТ» (Сальский индустриальный техникум).
-  </p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">
-      📝 Контент раздела будет добавлен на <strong>Этапе 5.1</strong> (Наполнение контентом)
-    </p>
+<section class="about-section" aria-labelledby="about-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="about-intro-title">Преподаватель с инженерным опытом</h2>
+      <p class="lead">
+        Я пришёл в педагогику из реального производства: работал электриком, мастером
+        ремонтно-энергетического участка, главным энергетиком и инженером-проектировщиком.
+        С 3 февраля 2017 года преподаю технические дисциплины в Сальском индустриальном техникуме.
+      </p>
+      <p>
+        Этот практический опыт определяет и мой подход к занятиям. Студентам важно не просто
+        запомнить схему или определение, а понимать, как это работает на реальном объекте —
+        в цехе, в щитовой, на монтаже. Поэтому на уроках и практических работах мы разбираем
+        настоящие инженерные задачи, а вместе со студентами выходим за рамки программы:
+        делаем проекты, сайты и даже мультфильмы с помощью нейросетей.
+      </p>
+      <p>
+        В этом разделе собраны сведения обо мне и моей работе: биография, методические
+        материалы, достижения преподавателя и студентов, творческие проекты и контакты.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/home-slider/profile.jpeg", "Бардаков Дмитрий Николаевич в своём кабинете", "(min-width: 960px) 340px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Бардаков Дмитрий Николаевич, преподаватель ГБПОУ РО «СИТ»</figcaption>
+    </figure>
   </div>
-</div>
+
+  <ul class="about-facts" aria-label="Коротко о преподавателе">
+    <li class="about-fact">
+      <span class="about-fact__value">25+ лет</span>
+      <span class="about-fact__label">профессионального пути в энергетике и образовании</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">с 2017 года</span>
+      <span class="about-fact__label">преподаю технические дисциплины в ГБПОУ РО «СИТ»</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">высшая категория</span>
+      <span class="about-fact__label">преподаватель технических дисциплин</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">I место</span>
+      <span class="about-fact__label">областной конкурс «Педагогический работник года — 2025»</span>
+    </li>
+  </ul>
+</section>
+
+<section class="about-section" aria-labelledby="about-sections-title">
+  <h2 id="about-sections-title" class="about-section__title">Разделы</h2>
+  <div class="about-hub">
+    <a class="about-hub__card" href="/obo-mne/biografiya/">
+      <span class="about-hub__icon" aria-hidden="true"><i class="bi bi-person-vcard"></i></span>
+      <h3>Биография</h3>
+      <p>Образование, карьерный путь и жизненные события — от Потсдама и Зернограда до Сальского индустриального техникума.</p>
+      <span class="about-hub__more">Подробнее <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="about-hub__card" href="/obo-mne/metodicheskaya-rabota/">
+      <span class="about-hub__icon" aria-hidden="true"><i class="bi bi-journal-text"></i></span>
+      <h3>Методическая работа</h3>
+      <p>Рабочие программы, календарно-тематические планы, методические указания и оценочные средства. Все документы — по годам, со ссылками на Яндекс.Диск.</p>
+      <span class="about-hub__more">Смотреть документы <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="about-hub__card" href="/obo-mne/dostizheniya/">
+      <span class="about-hub__icon" aria-hidden="true"><i class="bi bi-award"></i></span>
+      <h3>Достижения</h3>
+      <p>Сертификаты, дипломы, грамоты и благодарности: мои профессиональные награды и успехи моих студентов.</p>
+      <span class="about-hub__more">Открыть галерею <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="about-hub__card" href="/obo-mne/khobbi/">
+      <span class="about-hub__icon" aria-hidden="true"><i class="bi bi-palette"></i></span>
+      <h3>Хобби и творчество</h3>
+      <p>«Нейро Мульт Студия» — мультфильмы со студентами на нейросетях, и книга Roni Terram «Полудница».</p>
+      <span class="about-hub__more">Заглянуть в мастерскую <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="about-hub__card" href="/obo-mne/kontakty/">
+      <span class="about-hub__icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+      <h3>Контакты</h3>
+      <p>Электронная почта, адрес техникума, режим работы и мой канал в мессенджере MAX.</p>
+      <span class="about-hub__more">Связаться <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</section>

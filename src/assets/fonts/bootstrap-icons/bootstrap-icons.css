@@ -3,14 +3,15 @@
  * Copyright 2019-2024 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
  *
- * Оставлены только иконки, используемые на сайте (29 из 2000+); исходный шрифт весил 134 КБ.
+ * Оставлены только иконки, используемые на сайте (38 из 2000+); исходный шрифт весил 134 КБ.
  * Новую иконку добавлять сюда и пересобирать шрифт: pyftsubset bootstrap-icons.woff2 --unicodes=... --flavor=woff2
+ * Полный исходный шрифт и CSS — в истории git (коммит 5e88647 и ранее).
  */
 
 @font-face {
   font-display: swap;
   font-family: "bootstrap-icons";
-  src: url("/assets/fonts/bootstrap-icons/bootstrap-icons.woff2?v=a452c418") format("woff2");
+  src: url("/assets/fonts/bootstrap-icons/bootstrap-icons.woff2?v=cd1e329e") format("woff2");
 }
 
 .bi::before,
@@ -30,7 +31,6 @@
 
 .bi-arrow-right::before { content: "\f138"; }
 .bi-book::before { content: "\f194"; }
-.bi-chat::before { content: "\f268"; }
 .bi-chevron-right::before { content: "\f285"; }
 .bi-circle-half::before { content: "\f288"; }
 .bi-clock-fill::before { content: "\f291"; }
@@ -57,3 +57,13 @@
 .bi-send::before { content: "\f6c0"; }
 .bi-sun::before { content: "\f5a2"; }
 .bi-thermometer-half::before { content: "\f5cd"; }
+.bi-award::before { content: "\f154"; }
+.bi-palette::before { content: "\f4b1"; }
+.bi-journal-text::before { content: "\f444"; }
+.bi-folder2-open::before { content: "\f3d8"; }
+.bi-box-arrow-up-right::before { content: "\f1c5"; }
+.bi-images::before { content: "\f42b"; }
+.bi-film::before { content: "\f3c3"; }
+.bi-briefcase::before { content: "\f1cc"; }
+.bi-calendar-event::before { content: "\f1e8"; }
+.bi-info-circle::before { content: "\f431"; }

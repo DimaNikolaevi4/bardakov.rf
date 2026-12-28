@@ -135,6 +135,10 @@ export default function (eleventyConfig) {
     "/assets/images/rotator/zhenilsya.jpg": [320, 480, 640],
     "/assets/images/rotator/nachal-rabotat.jpg": [320, 480, 640],
     "/assets/images/rotator/prepodavatel.jpg": [320, 480, 640],
+    // Раздел «Обо мне» (28.12.2026): портреты и иллюстрации страниц
+    "/assets/images/obo-mne/teacher-at-work.jpg": [320, 480, 640],
+    "/assets/images/obo-mne/methodical.jpg": [320, 480, 640],
+    "/assets/images/obo-mne/neuro-mult-studio.jpg": [360, 540, 720],
   };
 
   // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before

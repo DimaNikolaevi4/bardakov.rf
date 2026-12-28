@@ -1,0 +1,90 @@
+---
+title: "Достижения"
+description: "Достижения преподавателя ГБПОУ РО «СИТ» Бардакова Д. Н. и его студентов: сертификаты, дипломы, грамоты, благодарности и фотографии."
+layout: page.njk
+permalink: /obo-mne/dostizheniya/index.html
+date: 2026-10-09
+section: obo-mne
+order: 4
+eyebrow: "Обо мне • Достижения"
+heroTitle: "Достижения"
+heroDescription: "Сертификаты, дипломы, грамоты и благодарности — профессиональные награды преподавателя и успехи студентов. Галерея пополняется новыми документами."
+breadcrumbs:
+  - title: "Главная"
+    url: "/"
+  - title: "Обо мне"
+    url: "/obo-mne/"
+  - title: "Достижения"
+showLegacyContent: true
+templateEngineOverride: njk
+---
+
+<section class="about-section" aria-labelledby="dost-intro-title">
+  <div class="about-prose">
+    <h2 id="dost-intro-title">О достижениях и наградах</h2>
+    <p class="lead">
+      За каждым сертификатом и грамотой стоит конкретная работа: освоенная программа,
+      проведённый семинар, подготовленный студент, доведённый до результата проект.
+    </p>
+    <p>
+      Профессиональное развитие преподавателя не заканчивается вместе с дипломом.
+      Курсы повышения квалификации, семинары, вебинары, мастер-классы и конкурсы
+      профессионального мастерства помогают оставаться в курсе современных технологий
+      и образовательных практик — и приносить это на занятия.
+    </p>
+    <p>
+      Особая гордость — достижения студентов. Их победы на олимпиадах, конкурсах
+      профессионального мастерства и чемпионатах движения «Профессионалы» (ранее
+      WorldSkills и Абилимпикс) — лучшая оценка работы наставника. В 2025 году
+      я занял I место в областном конкурсе «Педагогический работник года» в номинации
+      «Преподаватель года», а также был отмечен благодарственным письмом министерства
+      образования Ростовской области.
+    </p>
+  </div>
+
+  <ul class="about-facts about-facts--three" aria-label="Ключевые результаты">
+    <li class="about-fact">
+      <span class="about-fact__value">I место</span>
+      <span class="about-fact__label">областной конкурс «Педагогический работник года — 2025»</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">75%+</span>
+      <span class="about-fact__label">выпускников сдают демоэкзамены на «хорошо» и «отлично»</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">35</span>
+      <span class="about-fact__label">сертификатов, грамот, дипломов и фотографий в галерее</span>
+    </li>
+  </ul>
+</section>
+
+<section class="about-section" aria-labelledby="dost-gallery-title">
+  <h2 id="dost-gallery-title" class="about-section__title">
+    <i class="bi bi-images" aria-hidden="true"></i> Галерея достижений
+  </h2>
+  <p class="about-section__lead">
+    Нажмите на изображение, чтобы открыть его в полном размере в новой вкладке.
+  </p>
+  <div class="gallery-grid">
+    {% for item in obo_mne_gallery %}
+    <a class="gallery-item" href="{{ item.src }}" target="_blank" rel="noopener" aria-label="{{ item.caption }} — изображение {{ loop.index }} из {{ obo_mne_gallery | length }}, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="{{ item.src }}" alt="{{ item.caption }} — изображение {{ loop.index }} из {{ obo_mne_gallery | length }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">{{ item.caption }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="about-note">
+    <i class="bi bi-info-circle" aria-hidden="true"></i>
+    Галерея будет пополняться новыми сертификатами, грамотами и фотографиями.
+  </p>
+</section>
+
+<section class="about-section" aria-labelledby="dost-quote-title">
+  <h2 id="dost-quote-title" class="sr-only">Цитата</h2>
+  <blockquote class="about-quote about-quote--secondary">
+    <p>Всякое настоящее образование добывается только путём самообразования.</p>
+    <cite>Николай Рубакин</cite>
+  </blockquote>
+</section>

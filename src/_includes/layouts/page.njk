@@ -87,10 +87,13 @@
   </section>
   {% endif %}
 
-  {# Блок 4: Верхняя часть тела страницы #}
+  {# Блок 4: Верхняя часть тела страницы.
+     На внутренних страницах без pageBlocks.upper блок не выводится —
+     пустые «слоты»-заглушки в готовом разделе не нужны. #}
+  {% if page.url == "/" or pageBlocks.upper %}
   <section class="page-scaffold__body-block{% if page.url == '/' %} page-scaffold__body-block--rotator{% endif %}" data-page-block="body-upper" aria-label="Верхний блок тела">
     <div class="container">
-      <div class="page-scaffold__slot{% if not pageBlocks.upper and page.url != '/' %} page-scaffold__slot--empty{% endif %}">
+      <div class="page-scaffold__slot">
         {% if pageBlocks.upper %}
           {{ pageBlocks.upper | safe }}
         {% elif page.url == "/" %}
@@ -99,6 +102,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   {# Блок 5: Основная часть тела страницы.
      На главной контент выводится без обёрток body-block/container/slot —
@@ -112,7 +116,7 @@
   {% else %}
   <section class="page-scaffold__body-block page-scaffold__body-block--middle" data-page-block="body-middle" aria-label="Средний блок тела">
     <div class="container">
-      <div class="page-scaffold__slot{% if not pageBlocks.middle %} page-scaffold__slot--empty{% endif %}">
+      <div class="page-scaffold__slot{% if not pageBlocks.middle and not showLegacyContent %} page-scaffold__slot--empty{% endif %}">
         {% if pageBlocks.middle %}
           {{ pageBlocks.middle | safe }}
         {% elif showLegacyContent %}
@@ -123,12 +127,13 @@
   </section>
   {% endif %}
 
-  {# Блок 6: Нижняя часть тела страницы (на главной не выводится) #}
-  {% if page.url != "/" %}
+  {# Блок 6: Нижняя часть тела страницы (на главной не выводится).
+     Пустой блок без pageBlocks.lower не рендерим. #}
+  {% if page.url != "/" and pageBlocks.lower %}
   <section class="page-scaffold__body-block" data-page-block="body-lower" aria-label="Нижний блок тела">
     <div class="container">
-      <div class="page-scaffold__slot{% if not pageBlocks.lower %} page-scaffold__slot--empty{% endif %}">
-        {% if pageBlocks.lower %}{{ pageBlocks.lower | safe }}{% endif %}
+      <div class="page-scaffold__slot">
+        {{ pageBlocks.lower | safe }}
       </div>
     </div>
   </section>

@@ -1,62 +1,97 @@
 ---
 title: "Контакты"
-description: "Контактные данные преподавателя Бардакова Дмитрия Николаевича."
+description: "Контактные данные преподавателя ГБПОУ РО «СИТ» Бардакова Дмитрия Николаевича: электронная почта, адрес, режим работы, канал в MAX."
 layout: page.njk
 permalink: /obo-mne/kontakty/index.html
 date: 2026-10-09
 section: obo-mne
-order: 5
+order: 7
+eyebrow: "Обо мне • Контакты"
+heroTitle: "Контакты"
+heroDescription: "Открыт для диалога с коллегами, студентами и их родителями. Если есть вопросы, предложения или хотите обсудить образовательные возможности — свяжитесь удобным способом."
 breadcrumbs:
   - title: "Главная"
     url: "/"
   - title: "Обо мне"
     url: "/obo-mne/"
   - title: "Контакты"
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container container-md">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Обо мне", "url": "/obo-mne/" },
-    { "title": "Контакты" }
-  ]) }}
-
-  <h1>Контакты</h1>
-
-  <div class="grid grid-2">
-    <div>
-      <h2 class="mb-2">
-        <i class="bi bi-person-badge-fill" aria-hidden="true"></i>
-        Преподаватель
+<section class="about-section" aria-labelledby="contacts-info-title">
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h2 id="contacts-info-title" class="contact-card__title">
+        <i class="bi bi-person-badge-fill" aria-hidden="true"></i> Преподаватель
       </h2>
-      <p>{{ contacts.person.full_name }}</p>
-      <p style="color: var(--color-text-muted);">{{ contacts.person.position }}</p>
-      <p style="color: var(--color-text-muted);">{{ contacts.person.organization }}</p>
-
-      <h2 class="mt-6 mb-2">
-        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-        Адрес
-      </h2>
-      <p>{{ contacts.person.region }}, г. {{ contacts.person.city }}, {{ contacts.person.country }}</p>
+      <dl class="contact-list">
+        <div class="contact-list__row">
+          <dt>ФИО</dt>
+          <dd>{{ contacts.person.full_name }}</dd>
+        </div>
+        <div class="contact-list__row">
+          <dt>Должность</dt>
+          <dd>{{ contacts.person.position }}</dd>
+        </div>
+        <div class="contact-list__row">
+          <dt>Место работы</dt>
+          <dd>{{ contacts.person.organization_full }} ({{ contacts.person.organization_short }})</dd>
+        </div>
+        <div class="contact-list__row">
+          <dt>Адрес</dt>
+          <dd>{{ contacts.person.address }}<br>{{ contacts.person.address_building }}</dd>
+        </div>
+      </dl>
     </div>
 
-    <div>
-      <h2 class="mb-2">
-        <i class="bi bi-envelope-fill" aria-hidden="true"></i>
-        Электронная почта
+    <div class="contact-card">
+      <h2 class="contact-card__title">
+        <i class="bi bi-envelope-fill" aria-hidden="true"></i> Связаться
       </h2>
-      <p>
-        <a href="mailto:{{ contacts.contacts.email }}">{{ contacts.contacts.email_display }}</a>
-      </p>
-
-      <h2 class="mt-6 mb-2">
-        <i class="bi bi-clock-fill" aria-hidden="true"></i>
-        Режим работы
-      </h2>
-      <p>{{ contacts.contacts.work_hours }}</p>
+      <ul class="contact-links">
+        <li>
+          <a class="contact-link" href="mailto:{{ contacts.contacts.email }}">
+            <span class="contact-link__icon" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+            <span class="contact-link__text">
+              <strong>{{ contacts.contacts.email_display }}</strong>
+              <small>Электронная почта</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://max.ru/channel_administrator" target="_blank" rel="noopener">
+            <span class="contact-link__icon" aria-hidden="true">{% include "components/icon-max.njk" %}</span>
+            <span class="contact-link__text">
+              <strong>Канал в MAX</strong>
+              <small>Новости и материалы · откроется в новой вкладке</small>
+            </span>
+          </a>
+        </li>
+        <li>
+          <div class="contact-link contact-link--static">
+            <span class="contact-link__icon" aria-hidden="true"><i class="bi bi-clock-fill"></i></span>
+            <span class="contact-link__text">
+              <strong>{{ contacts.contacts.work_hours }}</strong>
+              <small>Режим работы</small>
+            </span>
+          </div>
+        </li>
+      </ul>
     </div>
   </div>
-</div>
+
+  <p class="about-note">
+    <i class="bi bi-info-circle" aria-hidden="true"></i>
+    Личные данные обрабатываются в соответствии с
+    <a href="/privacy/">политикой в отношении обработки персональных данных</a>.
+  </p>
+</section>
+
+<section class="about-section" aria-labelledby="contacts-quote-title">
+  <h2 id="contacts-quote-title" class="sr-only">Цитата</h2>
+  <blockquote class="about-quote about-quote--secondary">
+    <p>Уважать всякого человека, как самого себя, и поступать с ним так, как мы желаем, чтобы с нами поступали, — вот самое верное средство жить хорошо.</p>
+    <cite>Конфуций</cite>
+  </blockquote>
+</section>

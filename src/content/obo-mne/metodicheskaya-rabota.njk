@@ -1,0 +1,102 @@
+---
+title: "Методическая работа"
+description: "Методическая работа преподавателя ГБПОУ РО «СИТ» Бардакова Д. Н.: рабочие программы, КТП, методические указания и оценочные средства на Яндекс.Диске."
+layout: page.njk
+permalink: /obo-mne/metodicheskaya-rabota/index.html
+date: 2026-10-09
+section: obo-mne
+order: 3
+eyebrow: "Обо мне • Методическая работа"
+heroTitle: "Методическая работа"
+heroDescription: "Рабочие программы, календарно-тематические планы, методические указания и оценочные средства по профессиям и специальностям, с которыми я работаю. Документы собраны по годам и открываются на Яндекс.Диске."
+breadcrumbs:
+  - title: "Главная"
+    url: "/"
+  - title: "Обо мне"
+    url: "/obo-mne/"
+  - title: "Методическая работа"
+showLegacyContent: true
+templateEngineOverride: njk
+---
+
+<section class="about-section" aria-labelledby="method-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="method-intro-title">Как устроена моя методическая работа</h2>
+      <p class="lead">
+        Методическая работа для меня — это не папка документов «для отчёта», а рабочий
+        инструмент преподавателя: по этим программам и планам строятся занятия, практикумы
+        и промежуточная аттестация.
+      </p>
+      <p>
+        В соответствии с ФГОС СПО методическое обеспечение должно привести студента
+        к конкретным результатам — профессиональным и общим компетенциям, знаниям и умениям.
+        Поэтому для каждой профессии и специальности я готовлю свой комплект: рабочую программу
+        дисциплины или профессионального модуля, календарно-тематический план, методические
+        указания к практическим и лабораторным работам, комплекты оценочных средств.
+      </p>
+      <p>
+        В подборке — материалы по профессии <strong>15.01.31</strong> «Мастер контрольно-измерительных
+        приборов и автоматики», профессии <strong>13.01.10</strong> «Электромонтёр по ремонту
+        и обслуживанию электрооборудования», специальностям <strong>15.02.14</strong> «Оснащение
+        средствами автоматизации технологических процессов и производств» и <strong>15.02.07</strong>
+        «Автоматизация технологических процессов и производств». Документы обновляются каждый
+        учебный год и группируются по годам разработки.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/obo-mne/methodical.jpg", "Бардаков Дмитрий Николаевич проверяет методические материалы", "(min-width: 960px) 320px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Работа с методическими материалами</figcaption>
+    </figure>
+  </div>
+  <div class="about-prose">
+    <blockquote class="about-quote">
+      <p>Сколько бы ни создавали правильных представлений о том, что нужно делать, но если вы не воспитываете привычки преодолевать длительные трудности, я имею право сказать, что вы ничего не воспитали.</p>
+      <cite>А. С. Макаренко</cite>
+    </blockquote>
+    <p class="about-note">
+      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+      Все файлы открываются на Яндекс.Диске в новой вкладке. Если ссылка не работает —
+      напишите мне через <a href="/obo-mne/kontakty/">раздел «Контакты»</a>.
+    </p>
+  </div>
+</section>
+
+{% for year in obo_mne_docs %}
+<section class="about-docs" aria-labelledby="docs-{{ year.year }}">
+  <div class="about-docs__head">
+    <h2 id="docs-{{ year.year }}">{{ year.heading }}</h2>
+    <span class="about-docs__badge"><i class="bi bi-folder2-open" aria-hidden="true"></i> Яндекс.Диск</span>
+  </div>
+  <p class="about-docs__note">{{ year.note }}</p>
+
+  {% if year.folder %}
+  <a class="doc-card doc-card--folder" href="{{ year.folder.url }}" target="_blank" rel="noopener">
+    <span class="doc-card__icon" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+    <span class="doc-card__body">
+      <span class="doc-card__title">{{ year.folder.title }}</span>
+      <span class="doc-card__meta">{{ year.folder.meta }}</span>
+    </span>
+    <i class="bi bi-box-arrow-up-right doc-card__external" aria-hidden="true"></i>
+    <span class="sr-only">(откроется в новой вкладке)</span>
+  </a>
+  {% endif %}
+
+  {% for group in year.groups %}
+  <div class="doc-group">
+    <h3 class="doc-group__title">{{ group.title }}</h3>
+    <div class="doc-grid">
+      {% for item in group.items %}
+      <a class="doc-card" href="{{ item.url }}" target="_blank" rel="noopener">
+        <span class="doc-card__tag">{{ item.tag }}</span>
+        <span class="doc-card__title">{{ item.title }}</span>
+        <span class="doc-card__meta">{{ item.meta }}</span>
+        <span class="doc-card__external" aria-hidden="true"><i class="bi bi-box-arrow-up-right"></i></span>
+        <span class="sr-only">(откроется в новой вкладке)</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
