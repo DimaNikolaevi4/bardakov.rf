@@ -152,7 +152,8 @@ run_deploy() {
         -name "*.html" -o -name "*.css" -o -name "*.js" -o -name "*.mjs" -o \
         -name "*.json" -o -name "*.xml" -o -name "*.txt" -o -name "*.svg" -o \
         -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.webp" -o \
-        -name "*.ico" -o -name "*.woff" -o -name "*.woff2" -o -name "*.wasm" \) \
+        -name "*.avif" -o -name "*.ico" -o -name "*.woff" -o -name "*.woff2" -o \
+        -name "*.wasm" -o -name ".htaccess" \) \
         -exec chmod 644 {} \;
     # find по умолчанию НЕ следует за symlink'ами — цели large-media не затрагиваются
     find "$PUBLIC_HTML" -type d -exec chmod 755 {} \;

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import Image from "@11ty/eleventy-img";
+import sharp from "sharp";
 
 // Хеши ассетов для сброса кеша: браузер держит JS/CSS до 7 дней,
 // поэтому после деплоя ссылки в HTML получают ?v=<хеш файла>.
@@ -46,6 +47,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon-48.png": "favicon-48.png" });
   eleventyConfig.addPassthroughCopy({ "src/assets/apple-touch-icon-180.png": "apple-touch-icon.png" });
   eleventyConfig.addPassthroughCopy({ "src/content/sitemap.xml": "sitemap.xml" });
+  // .htaccess: MIME-тип и кэш для AVIF (Beget не знает .avif по умолчанию)
+  eleventyConfig.addPassthroughCopy({ "src/content/htaccess": ".htaccess" });
   eleventyConfig.addPassthroughCopy({ "src/content/yandex_*.html": "./" });
 
   // Исключить служебные файлы из обработки как шаблоны
@@ -111,6 +114,9 @@ export default function (eleventyConfig) {
 
   // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before
   const imageVariants = new Map();
+  // src → { width, height } исходника: атрибуты width/height у <img>,
+  // чтобы браузер знал пропорции до загрузки (Lighthouse unsized-images, CLS).
+  const imageDimensions = new Map();
 
   function imageSourcePath(src) {
     return path.join(
@@ -144,6 +150,7 @@ export default function (eleventyConfig) {
   // Предгенерация AVIF/WebP до рендеринга шаблонов
   eleventyConfig.on("eleventy.before", async () => {
     imageVariants.clear();
+    imageDimensions.clear();
     for (const [src, widths] of Object.entries(IMAGE_TARGETS)) {
       const input = imageSourcePath(src);
       if (!fs.existsSync(input)) {
@@ -151,6 +158,8 @@ export default function (eleventyConfig) {
         continue;
       }
       try {
+        const { width, height } = await sharp(input).metadata();
+        if (width && height) imageDimensions.set(src, { width, height });
         const metadata = await Image(input, {
           formats: ["avif", "webp"],
           widths,
@@ -194,8 +203,11 @@ export default function (eleventyConfig) {
     const fetchpriority = options.fetchpriority
       ? ` fetchpriority="${escapeAttr(options.fetchpriority)}"`
       : "";
-    const widthAttr = options.width ? ` width="${options.width}"` : "";
-    const heightAttr = options.height ? ` height="${options.height}"` : "";
+    const dims = imageDimensions.get(src);
+    const width = options.width || dims?.width;
+    const height = options.height || dims?.height;
+    const widthAttr = width ? ` width="${width}"` : "";
+    const heightAttr = height ? ` height="${height}"` : "";
     const imgTag = `<img src="${src}" alt="${escapeAttr(alt)}" loading="${loading}" decoding="async"${fetchpriority}${cls}${widthAttr}${heightAttr}>`;
 
     if (!variants) {

@@ -81,8 +81,15 @@
                     : "is-hidden";
         const isVisible = accessiblePositions.has(position);
         const label = card.querySelector("[data-rotator-eyebrow]")?.textContent.trim();
+        // В aria-label включаем видимый текст карточки целиком (WCAG 2.5.3
+        // Label in Name, Lighthouse label-content-name-mismatch): имя должно
+        // содержать видимую надпись, а не только короткий заголовок.
+        const text = card
+          .querySelector(".section-rotator__text")
+          ?.textContent.replace(/\s+/g, " ")
+          .trim();
         const cardName = label
-          ? `Карточка ${card.dataset.rotatorCard}: ${label}`
+          ? `Карточка ${card.dataset.rotatorCard}: ${label}${text ? `. ${text}` : ""}`
           : `Карточка ${card.dataset.rotatorCard}`;
 
         card.classList.remove(...positionClasses);

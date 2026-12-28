@@ -10,7 +10,7 @@
 
       {# Бренд === #}
       <div class="footer-brand">
-        <a href="/" class="footer-logo" aria-label="На главную">
+        <a href="/" class="footer-logo" aria-label="На главную — {{ site.footer_text }}">
           <div class="footer-logo-text">
             <span class="footer-logo-org">{{ site.footer_text }}</span>
           </div>
@@ -47,7 +47,7 @@
         <div class="footer-corp-card">
           <div class="footer-corp-header">
             <i class="bi bi-person-badge-fill" aria-hidden="true"></i>
-            <h4 class="footer-corp-title">{{ contacts.person.full_name }}</h4>
+            <h3 class="footer-corp-title">{{ contacts.person.full_name }}</h3>
           </div>
           <p class="footer-corp-address">
             <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
