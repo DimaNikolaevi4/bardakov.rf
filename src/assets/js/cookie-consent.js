@@ -86,24 +86,35 @@
 
   // Баннер фиксирован внизу: сдвигаем кнопку «Наверх», чтобы она
   // не пряталась под баннером (CSS: body.has-cookie-banner .scroll-top).
-  function syncBannerOffset() {
-    const visible = !banner.hidden;
-    document.body.classList.toggle("has-cookie-banner", visible);
-    if (visible) {
-      document.documentElement.style.setProperty("--cookie-banner-height", banner.offsetHeight + "px");
-    } else {
+  // Высоту баннера снимает ResizeObserver — без синхронного чтения
+  // offsetHeight (оно давало forced reflow на весь документ).
+  function syncBannerState() {
+    document.body.classList.toggle("has-cookie-banner", !banner.hidden);
+    if (banner.hidden) {
       document.documentElement.style.removeProperty("--cookie-banner-height");
     }
   }
 
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(function (entries) {
+      if (banner.hidden) return;
+      const entry = entries[0];
+      const height = entry.borderBoxSize
+        ? entry.borderBoxSize[0].blockSize
+        : entry.contentRect.height;
+      document.documentElement.style.setProperty("--cookie-banner-height", Math.round(height) + "px");
+    });
+    observer.observe(banner);
+  }
+
   function showBanner() {
     banner.hidden = false;
-    syncBannerOffset();
+    syncBannerState();
   }
 
   function hideBanner() {
     banner.hidden = true;
-    syncBannerOffset();
+    syncBannerState();
   }
 
   function onChoice(choice) {
@@ -114,9 +125,6 @@
 
   if (acceptBtn) acceptBtn.addEventListener("click", function () { onChoice("accepted"); });
   if (rejectBtn) rejectBtn.addEventListener("click", function () { onChoice("rejected"); });
-  window.addEventListener("resize", function () {
-    if (!banner.hidden) syncBannerOffset();
-  }, { passive: true });
 
   const consent = readConsent();
   if (consent) {
