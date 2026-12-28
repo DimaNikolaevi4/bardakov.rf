@@ -83,6 +83,15 @@ body::after {
 }
 
 img, svg, video { display: block; max-width: 100%; height: auto; }
+/* Иконка MAX (inline SVG, components/icon-max.njk): размер и выравнивание как у
+   шрифтовых .bi, цвет наследуется через fill="currentColor". */
+.icon-max {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
 button, input, textarea, select { font: inherit; color: inherit; }
 
 a { color: var(--accent); text-decoration: none; transition: color var(--t-fast); }
