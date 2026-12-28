@@ -1,0 +1,239 @@
+[
+  {
+    "month": "Сентябрь",
+    "items": [
+      {
+        "title": "День знаний",
+        "slug": "den-znaniy",
+        "url": "/assets/documents/razgovor/den-znaniy.pdf",
+        "size": "9,6 МБ"
+      },
+      {
+        "title": "Мы — Россия. Возможности — будущее",
+        "slug": "my-rossiya-vozmozhnosti-budushchee",
+        "url": "/assets/documents/razgovor/my-rossiya-vozmozhnosti-budushchee.pdf",
+        "size": "507 КБ"
+      },
+      {
+        "title": "Там, где Россия",
+        "slug": "tam-gde-rossiya",
+        "url": "/assets/documents/razgovor/tam-gde-rossiya.pdf",
+        "size": "1,2 МБ"
+      },
+      {
+        "title": "Наша страна — Россия",
+        "slug": "nasha-strana-rossiya",
+        "url": "/assets/documents/razgovor/nasha-strana-rossiya.pdf",
+        "size": "417 КБ"
+      },
+      {
+        "title": "165-летие со дня рождения К. Э. Циолковского",
+        "slug": "165-letie-ciolkovskogo",
+        "url": "/assets/documents/razgovor/165-letie-ciolkovskogo.pdf",
+        "size": "903 КБ"
+      },
+      {
+        "title": "День пожилых людей",
+        "slug": "den-pozhilyh-lyudey",
+        "url": "/assets/documents/razgovor/den-pozhilyh-lyudey.pdf",
+        "size": "694 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Октябрь",
+    "items": [
+      {
+        "title": "День учителя",
+        "slug": "den-uchitelya",
+        "url": "/assets/documents/razgovor/den-uchitelya.pdf",
+        "size": "219 КБ"
+      },
+      {
+        "title": "День отца",
+        "slug": "den-otca",
+        "url": "/assets/documents/razgovor/den-otca.pdf",
+        "size": "289 КБ"
+      },
+      {
+        "title": "День музыки",
+        "slug": "den-muzyki",
+        "url": "/assets/documents/razgovor/den-muzyki.pdf",
+        "size": "257 КБ"
+      },
+      {
+        "title": "Атомный урок",
+        "slug": "atomnyy-urok",
+        "url": "/assets/documents/razgovor/atomnyy-urok.pdf",
+        "size": "7,2 МБ"
+      }
+    ]
+  },
+  {
+    "month": "Ноябрь",
+    "items": [
+      {
+        "title": "День народного единства",
+        "slug": "den-narodnogo-edinstva",
+        "url": "/assets/documents/razgovor/den-narodnogo-edinstva.pdf",
+        "size": "271 КБ"
+      },
+      {
+        "title": "Мы разные, мы вместе",
+        "slug": "my-raznye-my-vmeste",
+        "url": "/assets/documents/razgovor/my-raznye-my-vmeste.pdf",
+        "size": "444 КБ"
+      },
+      {
+        "title": "День матери",
+        "slug": "den-materi",
+        "url": "/assets/documents/razgovor/den-materi.pdf",
+        "size": "347 КБ"
+      },
+      {
+        "title": "Символы России",
+        "slug": "simvoly-rossii",
+        "url": "/assets/documents/razgovor/simvoly-rossii.pdf",
+        "size": "666 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Декабрь",
+    "items": [
+      {
+        "title": "Волонтёры России",
+        "slug": "volontyory-rossii",
+        "url": "/assets/documents/razgovor/volontyory-rossii.pdf",
+        "size": "334 КБ"
+      },
+      {
+        "title": "День Конституции",
+        "slug": "den-konstitucii",
+        "url": "/assets/documents/razgovor/den-konstitucii.pdf",
+        "size": "272 КБ"
+      },
+      {
+        "title": "День героев Отечества",
+        "slug": "den-geroev-otechestva",
+        "url": "/assets/documents/razgovor/den-geroev-otechestva.pdf",
+        "size": "277 КБ"
+      },
+      {
+        "title": "Новый год. Мечты",
+        "slug": "novyy-god-mechty",
+        "url": "/assets/documents/razgovor/novyy-god-mechty.pdf",
+        "size": "365 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Январь",
+    "items": [
+      {
+        "title": "Рождество",
+        "slug": "rozhdestvo",
+        "url": "/assets/documents/razgovor/rozhdestvo.pdf",
+        "size": "827 КБ"
+      },
+      {
+        "title": "Прорыв блокады Ленинграда",
+        "slug": "proryv-blokady-leningrada",
+        "url": "/assets/documents/razgovor/proryv-blokady-leningrada.pdf",
+        "size": "275 КБ"
+      },
+      {
+        "title": "Кибербезопасность",
+        "slug": "kiberbezopasnost",
+        "url": "/assets/documents/razgovor/kiberbezopasnost.pdf",
+        "size": "903 КБ"
+      },
+      {
+        "title": "Движение первых",
+        "slug": "dvizhenie-pervyh",
+        "url": "/assets/documents/razgovor/dvizhenie-pervyh.pdf",
+        "size": "164 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Февраль",
+    "items": [
+      {
+        "title": "День российской науки",
+        "slug": "den-rossiyskoy-nauki",
+        "url": "/assets/documents/razgovor/den-rossiyskoy-nauki.pdf",
+        "size": "290 КБ"
+      },
+      {
+        "title": "Россия в мире",
+        "slug": "rossiya-v-mire",
+        "url": "/assets/documents/razgovor/rossiya-v-mire.pdf",
+        "size": "465 КБ"
+      },
+      {
+        "title": "День защитника Отечества",
+        "slug": "den-zashchitnika-otechestva",
+        "url": "/assets/documents/razgovor/den-zashchitnika-otechestva.pdf",
+        "size": "261 КБ"
+      },
+      {
+        "title": "Традиционные семейные ценности",
+        "slug": "tradicionnye-semeynye-cennosti",
+        "url": "/assets/documents/razgovor/tradicionnye-semeynye-cennosti.pdf",
+        "size": "332 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Март",
+    "items": [
+      {
+        "title": "День воссоединения Крыма с Россией",
+        "slug": "den-vossoedineniya-kryma-s-rossiey",
+        "url": "/assets/documents/razgovor/den-vossoedineniya-kryma-s-rossiey.pdf",
+        "size": "1,2 МБ"
+      },
+      {
+        "title": "День театра",
+        "slug": "den-teatra",
+        "url": "/assets/documents/razgovor/den-teatra.pdf",
+        "size": "941 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Апрель",
+    "items": [
+      {
+        "title": "День Земли",
+        "slug": "den-zemli",
+        "url": "/assets/documents/razgovor/den-zemli.pdf",
+        "size": "1,4 МБ"
+      },
+      {
+        "title": "День космонавтики",
+        "slug": "den-kosmonavtiki",
+        "url": "/assets/documents/razgovor/den-kosmonavtiki.pdf",
+        "size": "5,6 МБ"
+      },
+      {
+        "title": "День памяти",
+        "slug": "den-pamyati",
+        "url": "/assets/documents/razgovor/den-pamyati.pdf",
+        "size": "999 КБ"
+      }
+    ]
+  },
+  {
+    "month": "Май",
+    "items": [
+      {
+        "title": "День труда",
+        "slug": "den-truda",
+        "url": "/assets/documents/razgovor/den-truda.pdf",
+        "size": "1,3 МБ"
+      }
+    ]
+  }
+]

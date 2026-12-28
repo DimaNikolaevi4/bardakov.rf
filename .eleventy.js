@@ -139,6 +139,9 @@ export default function (eleventyConfig) {
     "/assets/images/obo-mne/teacher-at-work.jpg": [320, 480, 640],
     "/assets/images/obo-mne/methodical.jpg": [320, 480, 640],
     "/assets/images/obo-mne/neuro-mult-studio.jpg": [360, 540, 720],
+    // Раздел «Воспитание» (28.12.2026): иллюстрации страниц
+    "/assets/images/vospitanie/class.jpg": [320, 480, 720],
+    "/assets/images/vospitanie/parents.jpg": [320, 480, 640],
   };
 
   // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before

@@ -1,31 +1,104 @@
 ---
 title: "Воспитание"
-description: "Материалы для родителей и студентов. «Разговоры о важном». Советы и рекомендации."
+description: "Воспитательная работа в ГБПОУ РО «СИТ»: классное руководство, общественная работа студентов, материалы для родителей, разговоры о важном и документы."
 layout: page.njk
 permalink: /vospitanie/index.html
 date: 2026-10-09
 section: vospitanie
 order: 1
+eyebrow: "Воспитание"
+heroTitle: "Воспитание"
+heroDescription: "Классное руководство, общественная работа студентов и материалы для родителей: разговоры о важном, советы психологов и документы техникума."
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
+<section class="about-section" aria-labelledby="vosp-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="vosp-intro-title">Классное руководство — это про людей</h2>
+      <p class="lead">
+        Воспитание в техникуме не сводится к списку правил. Это ежедневный разговор о том,
+        как поступить честно, помочь рядом, не пройти мимо чужой беды и найти своё место
+        в профессии.
+      </p>
+      <p>
+        Приоритетным направлением в воспитательной работе считаю духовно-нравственное
+        воспитание студентов. Оно помогает вырасти честными, добрыми, трудолюбивыми людьми,
+        которые найдут своё место в жизни и применят полученные знания и умения на благо
+        семьи и страны.
+      </p>
+      <p>
+        Духовность не появляется сама собой — она формируется постепенно, с детства.
+        Поэтому на внеурочных занятиях, классных часах и в общественной работе мы разбираем
+        жизненные ситуации, говорим о нормах поведения и их последствиях, учимся
+        взаимопониманию. В работе использую коммуникативные, исследовательские и игровые
+        технологии: через игру, анализ ситуаций и творчество помогаю студентам познать себя
+        и окружающий мир.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/vospitanie/class.jpg", "Студенты смотрят учебный фильм на классном часе", "(min-width: 960px) 340px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Классный час: смотрим и обсуждаем вместе</figcaption>
+    </figure>
+  </div>
 
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Воспитание" }
-  ]) }}
+  <blockquote class="about-quote">
+    <p>Воспитывает всё: люди, вещи, явления, но прежде всего и дольше всего — люди. Из них на первом месте — родители и педагоги.</p>
+    <cite>А. С. Макаренко</cite>
+  </blockquote>
+</section>
 
-  <h1>Воспитание</h1>
-  <p class="lead">
-    Материалы для родителей и студентов. «Разговоры о важном».
-    Советы и рекомендации.
-  </p>
+<section class="about-section" aria-labelledby="vosp-sections-title">
+  <h2 id="vosp-sections-title" class="about-section__title">Разделы</h2>
+  <div class="info-cards">
+    <a class="info-card" href="/vospitanie/dlya-roditelej/">
+      <span class="info-card__label">Родителям</span>
+      <span class="info-card__title">Для родителей</span>
+      <p class="info-card__excerpt">Как говорить с подростком о важном, помогать в стрессе и на экзаменах, профилактика зависимостей и правовая ответственность.</p>
+      <span class="info-card__more">Открыть материалы <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/vospitanie/razgovory-o-vazhnom/">
+      <span class="info-card__label">Занятия</span>
+      <span class="info-card__title">Разговоры о важном</span>
+      <p class="info-card__excerpt">Сценарии внеурочных занятий по месяцам учебного года — от Дня знаний до Дня труда. 32 материала в PDF.</p>
+      <span class="info-card__more">Смотреть сценарии <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/vospitanie/prakticheskie-sovety-studentam/">
+      <span class="info-card__label">Студентам</span>
+      <span class="info-card__title">Практические советы студентам</span>
+      <p class="info-card__excerpt">Как справиться с предэкзаменационным стрессом: физические упражнения, дыхание и приёмы релаксации.</p>
+      <span class="info-card__more">Читать советы <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/vospitanie/normativnye-dokumenty/">
+      <span class="info-card__label">Документы</span>
+      <span class="info-card__title">Нормативные документы</span>
+      <p class="info-card__excerpt">Устав, правила внутреннего распорядка, требования к одежде и пользованию телефоном, студенческий совет и памятки безопасности.</p>
+      <span class="info-card__more">Открыть документы <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</section>
 
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">
-      📝 Контент раздела будет добавлен на <strong>Этапе 5.1</strong>
+<section class="about-section" aria-labelledby="vosp-community-title">
+  <h2 id="vosp-community-title" class="about-section__title">
+    <i class="bi bi-people" aria-hidden="true"></i> Общественная работа студентов
+  </h2>
+  <div class="about-prose">
+    <p>
+      Внеурочная деятельность раскрывает способности студентов и помогает им стать частью
+      общего дела. Ребята помогают ветеранам и пожилым людям, участвуют в памятных
+      мероприятиях, спортивно-казачьих играх, смотрах строя и песни, наводят порядок
+      у памятников и на территории техникума.
     </p>
   </div>
-</div>
+  <div class="gallery-grid">
+    {% for item in vospitanie_photos %}
+    <a class="gallery-item" href="{{ item.src }}" target="_blank" rel="noopener" aria-label="{{ item.caption }} — изображение {{ loop.index }} из {{ vospitanie_photos | length }}, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="{{ item.src }}" alt="{{ item.alt or item.caption }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">{{ item.caption }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

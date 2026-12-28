@@ -1,0 +1,68 @@
+---
+title: "Нормативные документы"
+description: "Документы ГБПОУ РО «СИТ»: устав, правила распорядка, требования к одежде, правила пользования телефоном, студсовет и памятки безопасности."
+layout: page.njk
+permalink: /vospitanie/normativnye-dokumenty/index.html
+date: 2026-10-09
+section: vospitanie
+order: 11
+eyebrow: "Воспитание • Нормативные документы"
+heroTitle: "Нормативные документы"
+heroDescription: "Документы, которые определяют правила и порядок в техникуме, и наглядные памятки по безопасности для студентов и родителей."
+breadcrumbs:
+  - title: "Главная"
+    url: "/"
+  - title: "Воспитание"
+    url: "/vospitanie/"
+  - title: "Нормативные документы"
+showLegacyContent: true
+templateEngineOverride: njk
+---
+
+<section class="about-section" aria-labelledby="normdocs-title">
+  <h2 id="normdocs-title" class="about-section__title">
+    <i class="bi bi-folder2-open" aria-hidden="true"></i> Документы техникума
+  </h2>
+  <p class="about-section__lead">
+    Устав, правила внутреннего распорядка и локальные положения ГБПОУ РО «СИТ».
+    Файлы открываются в новой вкладке.
+  </p>
+  <div class="doc-grid">
+    {% for doc in vospitanie_normdocs %}
+    <a class="doc-card" href="{{ doc.url }}" target="_blank" rel="noopener">
+      <span class="doc-card__tag">{{ doc.tag }}</span>
+      <span class="doc-card__title">{{ doc.title }}</span>
+      <span class="doc-card__meta">{{ doc.meta }}</span>
+      <span class="doc-card__external" aria-hidden="true"><i class="bi bi-box-arrow-up-right"></i></span>
+      <span class="sr-only">(откроется в новой вкладке)</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="pamphlets-title">
+  <h2 id="pamphlets-title" class="about-section__title">
+    <i class="bi bi-images" aria-hidden="true"></i> Памятки по безопасности
+  </h2>
+  <p class="about-section__lead">
+    Наглядные материалы по антитеррористической и пожарной безопасности, гражданской обороне
+    и правилам поведения на железной дороге. Нажмите на изображение, чтобы открыть его
+    в полном размере в новой вкладке.
+  </p>
+  <div class="gallery-grid">
+    {% for item in vospitanie_pamphlets %}
+    <a class="gallery-item" href="{{ item.src }}" target="_blank" rel="noopener" aria-label="{{ item.caption }} — изображение {{ loop.index }} из {{ vospitanie_pamphlets | length }}, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="{{ item.src }}" alt="{{ item.alt or item.caption }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">{{ item.caption }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<p class="about-note">
+  <i class="bi bi-info-circle" aria-hidden="true"></i>
+  Не открывается файл или нужна актуальная редакция документа — напишите через
+  <a href="/obo-mne/kontakty/">раздел «Контакты»</a>.
+</p>

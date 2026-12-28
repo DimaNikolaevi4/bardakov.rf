@@ -1,0 +1,75 @@
+---
+title: "Разговоры о важном"
+description: "Разговоры о важном: 32 сценария занятий по месяцам — от Дня знаний до Дня труда. PDF-материалы для классных часов."
+layout: page.njk
+permalink: /vospitanie/razgovory-o-vazhnom/index.html
+date: 2026-10-09
+section: vospitanie
+order: 9
+eyebrow: "Воспитание • Разговоры о важном"
+heroTitle: "Разговоры о важном"
+heroDescription: "Цикл внеурочных занятий о ценностях, истории и культуре России. Сценарии собраны по месяцам учебного года — от сентября до мая."
+breadcrumbs:
+  - title: "Главная"
+    url: "/"
+  - title: "Воспитание"
+    url: "/vospitanie/"
+  - title: "Разговоры о важном"
+showLegacyContent: true
+templateEngineOverride: njk
+---
+
+<section class="about-section" aria-labelledby="razg-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="razg-intro-title">О чём говорим на занятиях</h2>
+      <p class="lead">
+        «Разговоры о важном» — внеурочные занятия, на которых со студентами говорим
+        о ценностях, истории и культуре нашей страны, о достижениях в науке, спорте,
+        искусстве и о людях, которыми гордимся.
+      </p>
+      <p>
+        Обсуждение примеров успеха помогает ребятам развивать чувство гордости за свою
+        страну и стремление к высоким результатам. Но не меньшее значение имеет сама
+        атмосфера разговора: он должен быть открытым и конструктивным, опираться
+        на доверительные отношения и создавать безопасное пространство для сложных вопросов.
+      </p>
+      <p>
+        Ниже — сценарии занятий по месяцам учебного года. Каждый материал открывается
+        в PDF в новой вкладке. Если ссылка не работает, напишите мне через
+        <a href="/obo-mne/kontakty/">раздел «Контакты»</a>.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/vospitanie/class.jpg", "Студенты смотрят учебный фильм на занятии «Разговоры о важном»", "(min-width: 960px) 320px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Занятие «Разговоры о важном»</figcaption>
+    </figure>
+  </div>
+
+  <blockquote class="about-quote">
+    <p>Задачей воспитателя и преподавателя остаётся приобщить всякого ребёнка к общечеловеческому развитию и сделать из него человека раньше, чем им овладеют гражданские отношения.</p>
+    <cite>Адольф Дистервег</cite>
+  </blockquote>
+</section>
+
+{% for month in vospitanie_razgovory %}
+<section class="about-docs" aria-labelledby="razg-{{ loop.index }}">
+  {% set n = month.items | length %}
+  {% set word = "сценарий" if n == 1 else ("сценария" if n < 5 else "сценариев") %}
+  <div class="about-docs__head">
+    <h2 id="razg-{{ loop.index }}">{{ month.month }}</h2>
+    <span class="about-docs__badge"><i class="bi bi-journal-text" aria-hidden="true"></i> {{ n }} {{ word }}</span>
+  </div>
+  <div class="doc-grid">
+    {% for item in month.items %}
+    <a class="doc-card" href="{{ item.url }}" target="_blank" rel="noopener">
+      <span class="doc-card__tag">Сценарий занятия</span>
+      <span class="doc-card__title">{{ item.title }}</span>
+      <span class="doc-card__meta">PDF · {{ item.size }}</span>
+      <span class="doc-card__external" aria-hidden="true"><i class="bi bi-box-arrow-up-right"></i></span>
+      <span class="sr-only">(откроется в новой вкладке)</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

@@ -189,6 +189,16 @@
                       "why":  "Выполнено 28.12.2026: созданы страницы /obo-mne/ (хаб с портретом, фактами и 5 карточками), /obo-mne/biografiya/, /obo-mne/metodicheskaya-rabota/ (31 документ + папка 2024 г. по годам, 32 рабочие ссылки на Яндекс.Диск со старого живого сайта — в old/new-stack вместо них были «#»), /obo-mne/dostizheniya/ (галерея 35 изображений WebP ≤900 px, 3,1 МБ), /obo-mne/khobbi/ («Нейро Мульт Студия» + книга Roni Terram «Полудница»), главы книги 1 и 2 (полный текст со старого сайта), обновлены /obo-mne/kontakty/. Тексты переписаны на фактах без канцелярита. Изображения teacher-at-work/methodical/neuro-mult-studio добавлены в IMAGE_TARGETS; сабсет иконок расширен 29 → 38; в page.njk убраны пустые слоты-заглушки вокруг контента; sitemap дополнен. Проверено: html-validate 0 ошибок, headless Chrome desktop/mobile — 0 ошибок консоли, 0 битых ссылок/картинок, нет горизонтальной прокрутки. Отчёт: audit/current-site/obo-mne-2026-12-28.md.",
                       "link":  "audit/current-site/obo-mne-2026-12-28.md",
                       "source":  "owner"
+                  },
+                  {
+                      "id":  "vospitanie-section",
+                      "title":  "Наполнить раздел «Воспитание» (хаб, для родителей, разговоры о важном, советы студентам, нормативные документы)",
+                      "when":  null,
+                      "time":  null,
+                      "status":  "done",
+                      "why":  "Выполнено 28.12.2026 по сверке со старым сайтом бардаков.рф/vospitanie и архивом old/: создан хаб /vospitanie/ (вступление, цитата Макаренко, 4 карточки разделов, галерея «Общественная работа студентов» из 6 фото); /vospitanie/dlya-roditelej/ (вступление, 6 карточек статей) и 6 полных статей (16 правил, суицид, экзамены, алкоголь/наркотики, стресс, юридическая ответственность); /vospitanie/razgovory-o-vazhnom/ — 32 сценария по месяцам (сентябрь–май) со ссылками на PDF; /vospitanie/prakticheskie-sovety-studentam/ — статья о предэкзаменационном стрессе; /vospitanie/normativnye-dokumenty/ — 6 документов техникума и 7 памяток по безопасности (WebP-галерея). PDF (39 МБ «Разговоры о важном» + 5,8 МБ нормативные документы) загружены на хостинг в large-media/documents/{razgovor,vospitanie} с ASCII-именами и отдаются через /assets/documents/... (HTTP 200). Изображения class.jpg/parents.jpg добавлены в IMAGE_TARGETS, community-фото и памятки — WebP в src/assets/images/vospitanie/. Стили .info-cards/.article-text/.article-nav; sitemap дополнен 10 URL. Проверено: frontmatter 33/33, html-validate 0 ошибок, headless Chrome desktop/mobile — 0 ошибок консоли/битых ссылок/горизонтальной прокрутки. Отчёт: audit/current-site/vospitanie-2026-12-28.md.",
+                      "link":  "audit/current-site/vospitanie-2026-12-28.md",
+                      "source":  "owner"
                   }
               ]
 }

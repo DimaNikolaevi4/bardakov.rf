@@ -1,0 +1,44 @@
+[
+  {
+    "src": "/assets/images/vospitanie/community-veteran.webp",
+    "width": 900,
+    "height": 1196,
+    "caption": "Помощь ветерану Безниско Георгию Григорьевичу",
+    "alt": "Помощь ветерану Безниско Георгию Григорьевичу"
+  },
+  {
+    "src": "/assets/images/vospitanie/community-cossack-games.webp",
+    "width": 900,
+    "height": 1200,
+    "caption": "Участие в спортивно-казачьих играх",
+    "alt": "Участие в спортивно-казачьих играх"
+  },
+  {
+    "src": "/assets/images/vospitanie/community-parade.webp",
+    "width": 900,
+    "height": 600,
+    "caption": "Смотр строя и песни, посвящённый 79-й годовщине Победы",
+    "alt": "Смотр строя и песни, посвящённый 79-й годовщине Победы"
+  },
+  {
+    "src": "/assets/images/vospitanie/community-mobilized.webp",
+    "width": 900,
+    "height": 506,
+    "caption": "Помощь мобилизованным",
+    "alt": "Помощь мобилизованным"
+  },
+  {
+    "src": "/assets/images/vospitanie/community-elderly.webp",
+    "width": 900,
+    "height": 675,
+    "caption": "Помощь пожилым",
+    "alt": "Помощь пожилым"
+  },
+  {
+    "src": "/assets/images/vospitanie/community-cleanup.webp",
+    "width": 900,
+    "height": 1200,
+    "caption": "Уборка территории",
+    "alt": "Уборка территории"
+  }
+]
