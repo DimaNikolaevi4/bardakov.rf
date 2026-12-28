@@ -187,18 +187,27 @@
     });
   }
 
-  // Автозапуск видео в карточках: если браузер заблокировал play(),
-  // показываем нативные controls — иначе видео недоступно (как в роторе).
+  // Ленивая загрузка видео в карточках (perf-media, 28.12.2026):
+  // в разметке только data-src, пока карточка не попала во viewport.
+  // Когда попала — подставляем src, preload="auto" (чтобы файл буферизовался
+  // целиком и loop не зависал) и запускаем play(); если браузер заблокировал
+  // play(), показываем нативные controls — иначе видео недоступно.
   // Атрибут autoplay в разметке не ставим (lint no-autoplay) — запуск здесь.
-  // Лениво: play() только когда карточка во viewport, вне — пауза.
-  // Иначе students-competitions.mp4 (4,75 МБ) грузится при первой загрузке
-  // страницы, хотя карточка далеко внизу (замечание Lighthouse 28.12.2026).
   function initCardVideoFallback() {
     if (!('HTMLVideoElement' in window)) return;
     var videos = document.querySelectorAll('.card video');
     if (!videos.length) return;
 
+    function ensureSource(video) {
+      var dataSrc = video.getAttribute('data-src');
+      if (dataSrc && !video.getAttribute('src')) {
+        video.preload = 'auto';
+        video.src = dataSrc;
+      }
+    }
+
     function tryPlay(video) {
+      ensureSource(video);
       video.muted = true;
       var playback = video.play();
       if (playback && typeof playback.then === 'function') {

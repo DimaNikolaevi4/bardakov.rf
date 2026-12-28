@@ -136,6 +136,15 @@
             return;
           }
 
+          // Ленивая загрузка (perf-media, 28.12.2026): src подставляем только
+          // центральной карточке — скрытые карточки видео не скачивают вообще.
+          // preload="auto" после подстановки src: файл буферизуется целиком,
+          // loop-перезапуск не зависает.
+          const dataSrc = video.getAttribute("data-src");
+          if (dataSrc && !video.getAttribute("src")) {
+            video.preload = "auto";
+            video.src = dataSrc;
+          }
           video.muted = true;
           const playback = video.play();
 

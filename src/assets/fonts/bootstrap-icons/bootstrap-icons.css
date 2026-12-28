@@ -10,7 +10,7 @@
 @font-face {
   font-display: swap;
   font-family: "bootstrap-icons";
-  src: url("./bootstrap-icons.woff2?v=a452c418") format("woff2");
+  src: url("/assets/fonts/bootstrap-icons/bootstrap-icons.woff2?v=a452c418") format("woff2");
 }
 
 .bi::before,
