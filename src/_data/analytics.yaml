@@ -10,16 +10,11 @@ yandex_metrika:
     trackLinks: true
     accurateTrackBounce: true
     webvisor: true
-  snippet: |
-    <!-- Yandex.Metrika -->
-    <script>
-      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];
-      k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})
-      (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
-      ym(98275481, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
-    </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/98275481" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  # С 28.12.2026 счётчик не выводится в HTML безусловно: он подключается
+  # только после согласия на cookie («Принять» в баннере).
+  # Разметка баннера — src/_includes/components/cookie-banner.njk,
+  # загрузка — src/assets/js/cookie-consent.js; id берётся из site.metrika_id.
+  consent_required: true
 
 yandex_webmaster:
   verification_file: "yandex_0ff2f2d3e1d3590d.html"

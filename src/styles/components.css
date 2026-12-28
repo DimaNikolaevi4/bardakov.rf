@@ -3439,3 +3439,206 @@ body.menu-open { overflow: hidden; }
   pointer-events: none;
 }
 
+/* ============================================================
+   Баннер cookie (создано 28.12.2026)
+   Повторяет уведомление старого сайта бардаков.рф: заголовок,
+   текст, кнопки «Принять»/«Отклонить» и ссылка на политику.
+   Оформление — в палитре нового сайта (светлая/тёмная/
+   высококонтрастная темы). Логика — cookie-consent.js.
+   ============================================================ */
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100; /* выше offcanvas (1040), модалок (1060) и tooltip (1070) */
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+[data-theme="dark"] .cookie-banner {
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="high-contrast"] .cookie-banner {
+  background: var(--bg-primary);
+  border-top: 2px solid var(--border-strong);
+  box-shadow: none;
+}
+
+.cookie-banner__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-5);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+.cookie-banner__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cookie-banner__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.cookie-banner__title .bi {
+  flex: 0 0 auto;
+  color: var(--highlight-hover);
+}
+
+.cookie-banner__desc {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.cookie-banner__link {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Ссылка-строка: высота ≥24px (Lighthouse target-size) */
+.cookie-banner__link a {
+  display: inline-block;
+  padding-block: 2px;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cookie-banner__btn {
+  min-width: 124px;
+}
+
+/* Кнопка «Наверх» не прячется под баннером: высоту баннера
+   выставляет cookie-consent.js в --cookie-banner-height */
+body.has-cookie-banner .scroll-top {
+  bottom: calc(var(--cookie-banner-height, 0px) + 16px);
+}
+
+@media (max-width: 760px) {
+  .cookie-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4);
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .cookie-banner__title {
+    font-size: var(--text-base);
+  }
+
+  .cookie-banner__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .cookie-banner__btn {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   Страница политики конфиденциальности (/privacy/)
+   Создано: 28.12.2026
+   ============================================================ */
+.privacy-policy h2 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+}
+
+.privacy-policy h2:first-child {
+  margin-top: 0;
+}
+
+.privacy-policy p {
+  margin: 0 0 var(--space-3);
+  overflow-wrap: break-word;
+}
+
+.privacy-policy ul {
+  margin: 0 0 var(--space-4);
+}
+
+.privacy-policy li {
+  margin-bottom: var(--space-2);
+  overflow-wrap: break-word;
+}
+
+.privacy-policy__table-wrap {
+  margin: 0 0 var(--space-5);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.privacy-policy__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.privacy-policy__table th,
+.privacy-policy__table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: break-word;
+}
+
+.privacy-policy__table tr:last-child th,
+.privacy-policy__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.privacy-policy__table th {
+  width: 32%;
+  min-width: 150px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  background: var(--bg-subtle);
+}
+
+.privacy-policy__table ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.privacy-policy__table li {
+  margin-bottom: var(--space-1);
+}
+
+.privacy-policy__table li:last-child {
+  margin-bottom: 0;
+}
+

@@ -1,0 +1,30 @@
+{# cookie-banner.njk — уведомление о файлах cookie (как на старом сайте бардаков.рф)
+   Текст, кнопки и ссылка на политику повторяют баннер прежнего сайта.
+   Показывается, пока посетитель не выбрал «Принять» или «Отклонить»
+   (выбор хранится год в localStorage, см. /assets/js/cookie-consent.js).
+   Яндекс.Метрика подключается только после «Принять». #}
+<section class="cookie-banner"
+         id="cookie-banner"
+         aria-labelledby="cookie-banner-title"
+         data-metrika-id="{{ site.metrika_id }}"
+         hidden>
+  <div class="cookie-banner__inner">
+    <div class="cookie-banner__text">
+      <p class="cookie-banner__title" id="cookie-banner-title">
+        <i class="bi bi-cookie" aria-hidden="true"></i>
+        <span>Мы используем файлы cookie</span>
+      </p>
+      <p class="cookie-banner__desc">
+        Мы используем файлы cookie для улучшения вашего взаимодействия на нашем веб-сайте.
+        Просматривая этот веб-сайт, вы соглашаетесь на использование нами файлов cookie.
+      </p>
+      <p class="cookie-banner__link">
+        <a href="/privacy/">Политика в отношении обработки персональных данных</a>
+      </p>
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn-primary cookie-banner__btn" data-cookie-accept>Принять</button>
+      <button type="button" class="btn btn-outline cookie-banner__btn" data-cookie-reject>Отклонить</button>
+    </div>
+  </div>
+</section>
