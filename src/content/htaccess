@@ -1,9 +1,4 @@
-# MIME-тип и кэш для AVIF.
-# Beget не знает расширение .avif: без этих директив файлы отдаются
-# без Content-Type и Cache-Control (Lighthouse cache-insight, 28.12.2026).
+# MIME-тип для AVIF. Beget не знает расширение .avif: без этой директивы
+# файлы отдаются без Content-Type (Lighthouse, 28.12.2026).
+# Cache-Control для ассетов задаётся в assets/*/.htaccess (см. htaccess-assets).
 AddType image/avif .avif
-<IfModule mod_headers.c>
-  <FilesMatch "\.avif$">
-    Header set Cache-Control "public, max-age=2592000"
-  </FilesMatch>
-</IfModule>

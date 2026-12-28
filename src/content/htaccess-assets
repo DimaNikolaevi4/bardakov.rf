@@ -1,0 +1,14 @@
+# Долгий кэш для ассетов сборки (perf-media, 28.12.2026).
+# Этот файл копируется сборкой в assets/css, assets/js, assets/vendor,
+# assets/fonts и assets/images. Все файлы в этих каталогах версионируются:
+#   - CSS/JS/шрифты — ?v=<хеш> в HTML/CSS;
+#   - AVIF/WebP/фонты bootstrap-icons — хэш в имени файла.
+# Поэтому браузеру можно отдавать их на год без перепроверки (immutable);
+# при изменении файла меняется URL, и старый кэш не мешает.
+# Тяжёлые медиа по symlink'ам (assets/video, assets/documents, assets/img-large)
+# этим файлом не затрагиваются — в их каталогах своего .htaccess нет.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|mjs|woff2|woff|avif|webp|svg|png|jpe?g|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

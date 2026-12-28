@@ -7,12 +7,31 @@ import path from "node:path";
 import crypto from "node:crypto";
 import Image from "@11ty/eleventy-img";
 import sharp from "sharp";
+import esbuild from "esbuild";
 
 // Хеши ассетов для сброса кеша: браузер держит JS/CSS до 7 дней,
 // поэтому после деплоя ссылки в HTML получают ?v=<хеш файла>.
 const assetHashes = new Map();
+// Хеши сгенерированных на лету файлов (собранный site.css) — в src/ их нет.
+const generatedHashes = new Map();
+
+// CSS-бандл (perf-media, 28.12.2026): 9 render-blocking <link> собираются
+// в один минифицированный /assets/css/site.css. Порядок = порядок подключения
+// в base.njk до объединения (каскад и @font-face не меняются).
+const CSS_BUNDLE_SOURCES = [
+  "src/styles/tokens.css",
+  "src/styles/typography.css",
+  "src/styles/layout.css",
+  "src/styles/a11y.css",
+  "src/assets/fonts/bootstrap-icons/bootstrap-icons.css",
+  "src/styles/components.css",
+  "src/styles/section-rotator.css",
+  "src/styles/idea-iceman.css",
+  "src/styles/idea-subq.css",
+];
 
 function assetVersion(urlPath) {
+  if (generatedHashes.has(urlPath)) return generatedHashes.get(urlPath);
   if (assetHashes.has(urlPath)) return assetHashes.get(urlPath);
 
   const source = urlPath
@@ -38,7 +57,8 @@ function assetVersion(urlPath) {
 export default function (eleventyConfig) {
   // === Passthrough copies (файлы копируются в public/ без обработки) ===
   eleventyConfig.addPassthroughCopy({ "src/assets/": "assets/" });
-  eleventyConfig.addPassthroughCopy({ "src/styles/": "assets/css/" });
+  // src/styles/ отдельно не копируется: CSS собирается в один site.css
+  // (см. eleventy.before ниже), исходники в public/ не попадают.
   eleventyConfig.addPassthroughCopy({ "src/content/robots.txt": "robots.txt" });
   // Favicon — SVG + PNG fallback в корень public/
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon.svg": "favicon.svg" });
@@ -47,7 +67,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon-48.png": "favicon-48.png" });
   eleventyConfig.addPassthroughCopy({ "src/assets/apple-touch-icon-180.png": "apple-touch-icon.png" });
   eleventyConfig.addPassthroughCopy({ "src/content/sitemap.xml": "sitemap.xml" });
-  // .htaccess: MIME-тип и кэш для AVIF (Beget не знает .avif по умолчанию)
+  // .htaccess: MIME-тип AVIF (Beget не знает .avif по умолчанию)
   eleventyConfig.addPassthroughCopy({ "src/content/htaccess": ".htaccess" });
   eleventyConfig.addPassthroughCopy({ "src/content/yandex_*.html": "./" });
 
@@ -154,6 +174,28 @@ export default function (eleventyConfig) {
 
   // Предгенерация AVIF/WebP до рендеринга шаблонов
   eleventyConfig.on("eleventy.before", async () => {
+    // === CSS-бандл: concat в порядке подключения + минификация esbuild ===
+    try {
+      const cssSources = CSS_BUNDLE_SOURCES.map((file) =>
+        fs.readFileSync(path.join(process.cwd(), file), "utf8"),
+      ).join("\n");
+      const bundle = await esbuild.transform(cssSources, {
+        loader: "css",
+        minify: true,
+        legalComments: "none",
+      });
+      const cssDir = path.join(process.cwd(), "public", "assets", "css");
+      fs.mkdirSync(cssDir, { recursive: true });
+      fs.writeFileSync(path.join(cssDir, "site.css"), bundle.code);
+      generatedHashes.set(
+        "/assets/css/site.css",
+        crypto.createHash("sha256").update(bundle.code).digest("hex").slice(0, 8),
+      );
+    } catch (err) {
+      console.error("[css] Ошибка сборки site.css:", err.message);
+      throw err;
+    }
+
     imageVariants.clear();
     imageDimensions.clear();
     for (const [src, widths] of Object.entries(IMAGE_TARGETS)) {
@@ -199,6 +241,39 @@ export default function (eleventyConfig) {
       } catch (err) {
         console.error("[image] Ошибка генерации:", src, "→", err.message);
       }
+    }
+  });
+
+  // Пост-обработка public/ после копирования passthrough:
+  // 1) .htaccess с долгим кэшем (immutable, 1 год) в каталоги ассетов.
+  //    Все файлы в них версионируются ?v=<хеш> (HTML/CSS) или имеют хэш
+  //    в имени (AVIF/WebP), поэтому кэш безопасен. Кладём отдельный файл
+  //    в каждый каталог, чтобы не задеть тяжёлые медиа по symlink'ам
+  //    (assets/video, assets/documents, assets/img-large).
+  // 2) Минификация пользовательских JS (vendor-файлы lunr уже минифицированы).
+  eleventyConfig.on("eleventy.after", async () => {
+    const publicDir = path.join(process.cwd(), "public");
+    const htaccessSource = path.join(process.cwd(), "src", "content", "htaccess-assets");
+    if (fs.existsSync(htaccessSource)) {
+      for (const assetDir of ["css", "js", "vendor", "fonts", "images"]) {
+        const dir = path.join(publicDir, "assets", assetDir);
+        if (!fs.existsSync(dir)) continue;
+        fs.copyFileSync(htaccessSource, path.join(dir, ".htaccess"));
+      }
+    }
+
+    const jsDir = path.join(publicDir, "assets", "js");
+    if (!fs.existsSync(jsDir)) return;
+    for (const name of fs.readdirSync(jsDir)) {
+      if (!name.endsWith(".js")) continue;
+      const file = path.join(jsDir, name);
+      const code = fs.readFileSync(file, "utf8");
+      const result = await esbuild.transform(code, {
+        loader: "js",
+        minify: true,
+        legalComments: "none",
+      });
+      fs.writeFileSync(file, result.code);
     }
   });
 

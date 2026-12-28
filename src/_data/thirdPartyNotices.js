@@ -27,6 +27,7 @@ const buildLibraries = [
   ["@11ty/eleventy-img", "Подготовка изображений для публикации."],
   ["ajv", "Валидация JSON Schema для frontmatter."],
   ["ajv-formats", "Форматы (date, uri, email) для валидатора ajv."],
+  ["esbuild", "Минификация CSS и JavaScript при сборке."],
   ["gray-matter", "Парсинг YAML frontmatter в Markdown-файлах."],
   ["html-validate", "Проверка HTML-разметки."],
   ["husky", "Запуск проверок при работе с Git."],

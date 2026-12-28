@@ -70,16 +70,9 @@
     })();
   </script>
 
-  {# === Стили (пока синхронно, Critical CSS добавим на Этапе F) === #}
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/typography.css">
-  <link rel="stylesheet" href="/assets/css/layout.css">
-  <link rel="stylesheet" href="/assets/css/a11y.css">
-  <link rel="stylesheet" href="/assets/fonts/bootstrap-icons/bootstrap-icons.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
-  <link rel="stylesheet" href="/assets/css/section-rotator.css">
-  <link rel="stylesheet" href="/assets/css/idea-iceman.css">
-  <link rel="stylesheet" href="/assets/css/idea-subq.css">
+  {# === Стили: один минифицированный бандл (esbuild, .eleventy.js) === #}
+  {# Было 9 render-blocking <link>; порядок исходников сохранён в CSS_BUNDLE_SOURCES. #}
+  <link rel="stylesheet" href="/assets/css/site.css">
 
   {% block head %}{% endblock %}
 </head>
