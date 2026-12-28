@@ -32,13 +32,17 @@ Speed Index 2,3 с. `errors-in-console` — 0, сторонних запросо
 
 | Файл | Было | Стало | Параметры |
 |---|---:|---:|---|
-| `students-competitions.mp4` | 4 742 851 Б | **217 707 Б** (−95 %) | 1920×1080 → 960×540, CRF 26, 3,0 с |
+| `students-competitions.mp4` | 4 742 851 Б | **632 537 Б** (−87 %) | 960×540, H.264 30 fps, 3,0 с; версия владельца без мерцания фона (`students-competitions-deflickered.mp4`, загружена как есть) |
 | `hobby-multfilm.mp4` | 1 234 180 Б | **399 005 Б** (−68 %) | 864×480 → 720×400, CRF 30, 5,04 с |
 | `prepodavatel.mp4` | 19 281 056 Б | **192 645 Б** (−99 %) | 1920×1080 (оригинал 1080×1920 + rotation=-90) → 960×540, CRF 26, 7,6 с |
 | `prepodavatel-goda-2025.mp4` | 85 543 989 Б | **19 012 502 Б** (−78 %) | 1280×720, CRF 28, AAC 96k, 3 мин |
 
 Ссылки в шаблонах получили `?v=20261228` (обновление кэша у посетителей, у видео на Beget
-`Cache-Control: max-age=2592000`).
+`Cache-Control: max-age=2592000`). 28.12.2026 `students-competitions.mp4` заменён версией
+владельца без мерцания фона (`students-competitions-deflickered.mp4`, 632 537 Б, 960×540, 30 fps,
+3,0 с) — загружена на хостинг как есть, без перекодирования, MD5 сверен; ссылка в `index.njk`
+обновлена на `?v=20261228b`. Предыдущая оптимизированная версия (217 707 Б) сохранена в
+`~/bardakov.rf-v2/large-media/video-backup-2026-12-28/students-competitions-optimized-217k.mp4`.
 
 Ленивая загрузка:
 - карточные видео (`card.njk`): в HTML только `data-src` + `preload="none"`; `main.js`
