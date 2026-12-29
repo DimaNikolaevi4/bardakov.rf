@@ -1,33 +1,168 @@
 ---
-title: "Электромонтёр"
-description: "Учебные материалы по профессии «Электромонтёр»: лекции, практические работы и методические рекомендации."
+title: "Электромонтёр: ремонт и обслуживание"
+description: "Профессия 13.01.10 «Электромонтёр по ремонту и обслуживанию электрооборудования»: модули, навыки, лаборатории и мастерские техникума."
 layout: page.njk
 permalink: /obuchenie/elektromonter/index.html
-date: 2026-10-09
+date: 2026-12-29
 section: obuchenie
 order: 1
+eyebrow: "Обучение • Электромонтёр"
+heroTitle: "Электромонтёр по ремонту и обслуживанию электрооборудования"
+heroDescription: "Профессия 13.01.10: сборка, монтаж, регулировка и ремонт электротехнических устройств, устройств освещения и источников питания."
 breadcrumbs:
   - title: "Главная"
     url: "/"
   - title: "Обучение"
     url: "/obuchenie/"
   - title: "Электромонтёр"
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Обучение", "url": "/obuchenie/" },
-    { "title": "Электромонтёр" }
-  ]) }}
-
-  <h1>Электромонтёр</h1>
-  <p class="lead">Учебные материалы по профессии «Электромонтёр».</p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">📝 Контент будет добавлен на Этапе 5.1</p>
+<section class="about-section" aria-labelledby="em-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="em-intro-title">Востребованная профессия на каждом предприятии</h2>
+      <p class="lead">
+        Профессия 13.01.10 «Электромонтёр по ремонту и обслуживанию
+        электрооборудования» — одна из самых востребованных на рынке труда.
+        Электромонтёры требуются практически на каждом промышленном предприятии,
+        в строительстве, энергетике, ЖКХ и сфере обслуживания.
+      </p>
+      <p>
+        Специалист данного профиля осуществляет сборку, монтаж, регулировку
+        и испытание электротехнических устройств, а также проводит техническое
+        обслуживание и ремонт электрического оборудования.
+      </p>
+      <p>
+        Срок обучения составляет 2 года 10 месяцев на базе основного общего
+        образования (9 классов). За время обучения студенты осваивают как
+        теоретические основы электротехники, так и практические навыки работы
+        с электрическими схемами, электроизмерительными приборами
+        и оборудованием.
+      </p>
+      <p>
+        Квалификация, получаемая по итогам обучения, — электромонтёр по ремонту
+        и обслуживанию электрооборудования. Выпускник готов к самостоятельной
+        работе на предприятиях различных форм собственности, способен выполнять
+        монтаж, наладку и эксплуатацию электрических сетей и оборудования.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/obuchenie/elektro-lab-1.webp", "Учебный стенд по электромонтажу в лаборатории техникума", "(min-width: 960px) 320px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Учебный стенд электромонтажа</figcaption>
+    </figure>
   </div>
-</div>
+
+  <ul class="about-facts" aria-label="Краткая информация о профессии">
+    <li class="about-fact">
+      <span class="about-fact__value">13.01.10</span>
+      <span class="about-fact__label">Код профессии</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">2 г 10 мес</span>
+      <span class="about-fact__label">Срок обучения на базе 9 классов</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">Профессия СПО</span>
+      <span class="about-fact__label">Уровень образования</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">Электромонтёр</span>
+      <span class="about-fact__label">Квалификация по итогам обучения</span>
+    </li>
+  </ul>
+</section>
+
+<section class="about-section" aria-labelledby="em-modules-title">
+  <h2 id="em-modules-title" class="about-section__title">
+    <i class="bi bi-list-nested" aria-hidden="true"></i> Профессиональные модули
+  </h2>
+  <div class="article-text">
+    <h3>ПМ 01. Сборка, монтаж, регулировка и ремонт устройств освещения и источников питания</h3>
+    <p>
+      В рамках данного модуля студенты изучают принципы работы источников питания,
+      устройств освещения, а также получают практические навыки по их сборке,
+      монтажу, регулировке и ремонту. Особое внимание уделяется соблюдению
+      требований охраны труда и электробезопасности.
+    </p>
+    <p>Методические указания: ПР ПМ 01 МДК 01.02 (13.01.10).</p>
+
+    <h3>ПМ 02. Сборка, монтаж, регулировка и ремонт электротехнических устройств</h3>
+    <p>
+      В данном модуле рассматриваются вопросы, связанные с обработкой деталей,
+      сборкой, монтажом, регулировкой и испытанием электротехнических устройств
+      различного назначения. Студенты получают навыки работы с чертежами,
+      электрическими схемами и контрольно-измерительными приборами.
+    </p>
+    <p>Методические указания: ПР ПМ 02 МДК 02.01 (13.01.10).</p>
+
+    <h3>ПМ 03. Устранение и предупреждение аварий и неполадок электрооборудования</h3>
+    <p>
+      Этот модуль посвящён диагностике неисправностей электрооборудования, методам
+      их устранения и мероприятиям по предупреждению аварийных ситуаций. Студенты
+      учатся анализировать причины отказов, проводить профилактические осмотры
+      и обеспечивать надёжную работу электрических установок.
+    </p>
+    <p>Методические указания: ПР ПМ 03 МДК 03.01 (13.01.10), ЛПР (13.01.10).</p>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="em-skills-title">
+  <h2 id="em-skills-title" class="about-section__title">
+    <i class="bi bi-award" aria-hidden="true"></i> Навыки и компетенции
+  </h2>
+  <div class="article-text">
+    <p>
+      Выпускник, освоивший программу подготовки по профессии 13.01.10, должен быть
+      готов к выполнению следующих видов деятельности:
+    </p>
+    <ul>
+      <li>Сборка, монтаж, регулировка и ремонт устройств освещения и источников питания</li>
+      <li>Сборка, монтаж, регулировка и ремонт электротехнических устройств</li>
+      <li>Устранение и предупреждение аварий и неполадок электрооборудования</li>
+      <li>Чтение и составление электрических схем</li>
+      <li>Использование электроизмерительных приборов и инструментов</li>
+      <li>Соблюдение норм электробезопасности и охраны труда</li>
+    </ul>
+    <p>
+      Все методические материалы регулярно обновляются в соответствии с изменениями
+      в рабочих программах и требованиями профессиональных стандартов.
+    </p>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="em-labs-title">
+  <h2 id="em-labs-title" class="about-section__title">
+    <i class="bi bi-images" aria-hidden="true"></i> Лаборатории и мастерские
+  </h2>
+  <p class="about-section__lead">
+    Практические занятия проходят в лабораториях и мастерских техникума.
+    Нажмите на фотографию, чтобы открыть её в полном размере.
+  </p>
+  <div class="gallery-grid">
+    <a class="gallery-item" href="/assets/images/obuchenie/elektro-lab-1.webp" target="_blank" rel="noopener" aria-label="Учебный стенд электромонтажа — изображение 1 из 3, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="/assets/images/obuchenie/elektro-lab-1.webp" alt="Учебный стенд электромонтажа" width="1024" height="768" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">Учебный стенд электромонтажа</span>
+    </a>
+    <a class="gallery-item" href="/assets/images/obuchenie/elektro-lab-2.webp" target="_blank" rel="noopener" aria-label="Стенд по электробезопасности — изображение 2 из 3, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="/assets/images/obuchenie/elektro-lab-2.webp" alt="Стенд по электробезопасности" width="1024" height="768" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">Стенд по электробезопасности</span>
+    </a>
+    <a class="gallery-item" href="/assets/images/obuchenie/slesarnaya-masterskaya.webp" target="_blank" rel="noopener" aria-label="Слесарная мастерская — изображение 3 из 3, откроется в новой вкладке">
+      <span class="gallery-item__thumb">
+        <img src="/assets/images/obuchenie/slesarnaya-masterskaya.webp" alt="Слесарная мастерская" width="1024" height="768" loading="lazy" decoding="async">
+      </span>
+      <span class="gallery-item__caption">Слесарная мастерская</span>
+    </a>
+  </div>
+</section>
+
+<nav class="article-nav" aria-label="Навигация по разделу">
+  <a class="btn btn-outline" href="/obuchenie/">← Все направления обучения</a>
+  <a class="btn btn-outline" href="/abiturientu/professii/13-01-10-elektromonter/">Профессия «Электромонтёр» для абитуриентов</a>
+</nav>

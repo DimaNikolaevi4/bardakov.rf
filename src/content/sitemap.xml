@@ -62,55 +62,169 @@
   </url>
   <url>
     <loc>https://бардаков.рф/obuchenie/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/obuchenie/elektromonter/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/obuchenie/kip/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no1/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no2/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no3/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no4/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no5/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no6/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no7/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no8/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/kip/prakticheskie-kip/prakticheskaya-rabota-no9/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://бардаков.рф/obuchenie/ksk/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/obuchenie/pm02/lektsii/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/obuchenie/pm02/lektsii/razdel-1/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/abiturientu/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/abiturientu/professii/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/08-01-07-master-obshchestroitelnykh-rabot/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/13-01-10-elektromonter/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/15-01-05-svarshchik/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/15-01-31-master-kip/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/43-01-09-povar-konditer/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/professii/prodavets-kontroler-kassir/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://бардаков.рф/abiturientu/spetsialnosti/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://бардаков.рф/abiturientu/spetsialnosti/ekonomika-i-bukhgalterskij-uchet/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://бардаков.рф/abiturientu/spetsialnosti/kompyuternye-sistemy-i-kompleksy/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://бардаков.рф/abiturientu/dokumentatsiya/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

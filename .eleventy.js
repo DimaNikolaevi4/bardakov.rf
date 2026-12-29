@@ -142,6 +142,12 @@ export default function (eleventyConfig) {
     // Раздел «Воспитание» (28.12.2026): иллюстрации страниц
     "/assets/images/vospitanie/class.jpg": [320, 480, 720],
     "/assets/images/vospitanie/parents.jpg": [320, 480, 640],
+    // Разделы «Обучение» и «Абитуриенту» (29.12.2026): иллюстрации страниц
+    "/assets/images/obuchenie/kip-lab-1.webp": [320, 480, 600],
+    "/assets/images/obuchenie/kip-lab-2.webp": [320, 480, 600],
+    "/assets/images/obuchenie/elektro-lab-1.webp": [320, 480, 720],
+    "/assets/images/obuchenie/ksk-lab-1.webp": [320, 480, 720],
+    "/assets/images/abiturientu/hub-ksk.webp": [320, 480, 720],
   };
 
   // src → { avif: [{url,width}], webp: [...] }, заполняется в eleventy.before

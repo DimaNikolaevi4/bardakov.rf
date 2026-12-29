@@ -1,33 +1,155 @@
 ---
-title: "Документация"
-description: "Документы для абитуриентов: положения, правила приёма, устав."
+title: "Документация — абитуриенту"
+description: "Документы для поступления в ГБПОУ РО «СИТ»: паспорт, аттестат, фото, СНИЛС, ИНН, медсправка; сроки 21 июня — 16 августа, лицензия и аккредитация."
 layout: page.njk
 permalink: /abiturientu/dokumentatsiya/index.html
-date: 2026-10-09
+date: 2026-12-29
 section: abiturientu
-order: 3
+order: 4
+eyebrow: "Абитуриенту • Документация"
+heroTitle: "Документация"
+heroDescription: "Список документов для поступления, сроки приёмной кампании, контакты приёмной комиссии и реквизиты лицензии и аккредитации."
 breadcrumbs:
   - title: "Главная"
     url: "/"
   - title: "Абитуриенту"
     url: "/abiturientu/"
   - title: "Документация"
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
+<section class="about-section" aria-labelledby="docs-admission-title">
+  <h2 id="docs-admission-title" class="about-section__title">
+    <i class="bi bi-journal-text" aria-hidden="true"></i> Документы для поступления
+  </h2>
+  <div class="article-text">
+    <p class="lead">
+      Для поступления в ГБПОУ РО «Сальский индустриальный техникум» необходимо
+      предоставить следующие документы.
+    </p>
 
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Абитуриенту", "url": "/abiturientu/" },
-    { "title": "Документация" }
-  ]) }}
+    <h3>Основные документы</h3>
+    <ul>
+      <li><strong>Паспорт</strong> — оригинал и копия (основная страница и прописка).</li>
+      <li><strong>Документ об образовании</strong> — аттестат об основном общем образовании (9 классов), оригинал и копия.</li>
+      <li><strong>Фотографии</strong> — 4 штуки размером 3×4 см.</li>
+      <li><strong>Скоросшиватель</strong> — для формирования личного дела.</li>
+    </ul>
 
-  <h1>Документация</h1>
-  <p class="lead">Документы для абитуриентов: положения, правила приёма, устав.</p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">📝 Контент будет добавлен на Этапе 5.1</p>
+    <h3>Дополнительные документы</h3>
+    <ul>
+      <li><strong>СНИЛС</strong> — страховой номер индивидуального лицевого счёта, копия.</li>
+      <li><strong>ИНН</strong> — идентификационный номер налогоплательщика, копия.</li>
+      <li><strong>Медицинская справка</strong> — по форме 086/у (при необходимости для отдельных профессий).</li>
+      <li><strong>Заявление</strong> — заполняется на месте при подаче документов.</li>
+    </ul>
   </div>
-</div>
+</section>
+
+<section class="about-section" aria-labelledby="docs-dates-title">
+  <h2 id="docs-dates-title" class="about-section__title">
+    <i class="bi bi-calendar-event" aria-hidden="true"></i> Сроки приёмной кампании
+  </h2>
+  <div class="about-prose">
+    <p class="lead">
+      Приём заявлений от поступающих начинается 21 июня и продолжается
+      до 16 августа включительно.
+    </p>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="docs-contacts-title">
+  <h2 id="docs-contacts-title" class="about-section__title">
+    <i class="bi bi-person-badge-fill" aria-hidden="true"></i> Контакты приёмной комиссии
+  </h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3 class="contact-card__title">Приёмная комиссия</h3>
+      <dl class="contact-list">
+        <div class="contact-list__row">
+          <dt>Телефоны</dt>
+          <dd>5-05-71<br>5-00-52</dd>
+        </div>
+        <div class="contact-list__row">
+          <dt>Приём документов</dt>
+          <dd>21 июня — 16 августа</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="contact-card">
+      <h3 class="contact-card__title">Адрес</h3>
+      <dl class="contact-list">
+        <div class="contact-list__row">
+          <dt>Учреждение</dt>
+          <dd>ГБПОУ РО «СИТ»</dd>
+        </div>
+        <div class="contact-list__row">
+          <dt>Адрес</dt>
+          <dd>ул. Ленина, д. 27<br>г. Сальск, 347630<br>Ростовская область</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="docs-license-title">
+  <h2 id="docs-license-title" class="about-section__title">
+    <i class="bi bi-award" aria-hidden="true"></i> Лицензия и аккредитация
+  </h2>
+  <div class="article-text">
+    <h3>Аккредитация</h3>
+    <p>
+      Регистрационный номер: <strong>61А01 №0002543</strong>.
+      Государственная аккредитация подтверждает право техникума выдавать
+      документы государственного образца об образовании.
+    </p>
+
+    <h3>Лицензия</h3>
+    <p>
+      Регистрационный номер: <strong>61Л01 №0003565</strong>.
+      Лицензия на осуществление образовательной деятельности подтверждает право
+      техникума вести образовательную деятельность по заявленным программам.
+    </p>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="docs-org-title">
+  <h2 id="docs-org-title" class="about-section__title">
+    <i class="bi bi-info-circle" aria-hidden="true"></i> Сведения об организации
+  </h2>
+  <div class="contact-card">
+    <dl class="contact-list">
+      <div class="contact-list__row">
+        <dt>Полное наименование</dt>
+        <dd>Государственное бюджетное профессиональное образовательное учреждение Ростовской области «Сальский индустриальный техникум»</dd>
+      </div>
+      <div class="contact-list__row">
+        <dt>Сокращённое наименование</dt>
+        <dd>ГБПОУ РО «СИТ»</dd>
+      </div>
+      <div class="contact-list__row">
+        <dt>Юридический адрес</dt>
+        <dd>347630, Ростовская область, г. Сальск, ул. Ленина, д. 27</dd>
+      </div>
+      <div class="contact-list__row">
+        <dt>Форма собственности</dt>
+        <dd>Бюджетное учреждение</dd>
+      </div>
+      <div class="contact-list__row">
+        <dt>Учредитель</dt>
+        <dd>Министерство общего и профессионального образования Ростовской области</dd>
+      </div>
+      <div class="contact-list__row">
+        <dt>Год основания</dt>
+        <dd>1978</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<nav class="article-nav" aria-label="Навигация по разделу">
+  <a class="btn btn-outline" href="/abiturientu/">← Назад к разделу «Абитуриенту»</a>
+  <a class="btn btn-outline" href="/abiturientu/professii/">Профессии</a>
+  <a class="btn btn-outline" href="/abiturientu/spetsialnosti/">Специальности</a>
+</nav>

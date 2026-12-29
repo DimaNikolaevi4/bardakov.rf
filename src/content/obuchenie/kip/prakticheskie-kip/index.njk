@@ -1,0 +1,63 @@
+---
+title: "Практические работы КИП — МДК 01.05"
+description: "Девять практических работ по МДК 01.05 для профессии 15.01.31: защитное заземление, охрана труда, экологическая безопасность, прогноз взрывов."
+layout: page.njk
+permalink: /obuchenie/kip/prakticheskie-kip/index.html
+date: 2026-12-29
+section: obuchenie
+order: 3
+eyebrow: "Обучение • КИП • Практические работы"
+heroTitle: "Практические работы КИП — МДК 01.05"
+heroDescription: "Перечень практических работ по междисциплинарному курсу МДК 01.05 для студентов профессии 15.01.31 «Мастер контрольно-измерительных приборов и автоматики»."
+breadcrumbs:
+  - title: "Главная"
+    url: "/"
+  - title: "Обучение"
+    url: "/obuchenie/"
+  - title: "КИП и автоматика"
+    url: "/obuchenie/kip/"
+  - title: "Практические работы"
+showLegacyContent: true
+templateEngineOverride: njk
+---
+
+<section class="about-section" aria-labelledby="kip-prakt-intro-title">
+  <h2 id="kip-prakt-intro-title" class="about-section__title">
+    <i class="bi bi-journal-text" aria-hidden="true"></i> О практических работах
+  </h2>
+  <div class="about-prose">
+    <p class="lead">
+      На этой странице представлен перечень практических работ по междисциплинарному
+      курсу МДК 01.05 в рамках профессионального модуля для студентов, обучающихся
+      по профессии 15.01.31 «Мастер контрольно-измерительных приборов и автоматики».
+      Каждая практическая работа направлена на формирование конкретных
+      профессиональных компетенций и закрепление теоретических знаний, полученных
+      в ходе изучения дисциплины.
+    </p>
+    <p>
+      При выполнении практических работ студент должен продемонстрировать умение
+      применять расчётные методики, анализировать полученные результаты
+      и формулировать обоснованные выводы. Все работы выполняются в соответствии
+      с методическими указаниями и требованиями охраны труда.
+    </p>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="kip-prakt-list-title">
+  <h2 id="kip-prakt-list-title" class="about-section__title">Перечень работ</h2>
+  <div class="info-cards">
+    {% for work in obuchenie_kip_prakt %}
+    <a class="info-card" href="/obuchenie/kip/prakticheskie-kip/{{ work.slug }}/">
+      <span class="info-card__label">Практическая работа №{{ work.num }}</span>
+      <span class="info-card__title">{{ work.title }}</span>
+      <p class="info-card__excerpt">{{ work.excerpt }}</p>
+      <span class="info-card__more">Открыть работу <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<nav class="article-nav" aria-label="Навигация по разделу">
+  <a class="btn btn-outline" href="/obuchenie/kip/">← К разделу «КИП и автоматика»</a>
+  <a class="btn btn-outline" href="/obuchenie/">Все направления обучения</a>
+</nav>

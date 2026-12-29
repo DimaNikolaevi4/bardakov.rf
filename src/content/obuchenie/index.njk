@@ -1,31 +1,138 @@
 ---
 title: "Обучение"
-description: "Учебные материалы по дисциплинам: КИП, КСК, электромонтёр, ПМ.02. Лекции и практические работы."
+description: "Учебные материалы по профессиям и специальностям ГБПОУ РО «СИТ»: КИП, электромонтёр, КСК, лекции ПМ.02, практические работы и методические указания."
 layout: page.njk
 permalink: /obuchenie/index.html
-date: 2026-10-09
+date: 2026-12-29
 section: obuchenie
 order: 1
+eyebrow: "Обучение"
+heroTitle: "Обучение"
+heroDescription: "Учебные и методические материалы для студентов и коллег: направления подготовки, практические работы КИП, лекции ПМ.02 и методические указания."
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Обучение" }
-  ]) }}
-
-  <h1>Обучение</h1>
-  <p class="lead">
-    Учебные материалы, лекции и практические работы
-    для студентов технических специальностей.
-  </p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">
-      📝 Контент раздела будет добавлен на <strong>Этапе 5.1</strong>
-    </p>
+<section class="about-section" aria-labelledby="edu-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="edu-intro-title">Учебные материалы из практики преподавателя</h2>
+      <p class="lead">
+        С 2017 года преподаю технические дисциплины в ГБПОУ РО «Сальский индустриальный
+        техникум». За это время накопился значительный объём учебных и методических
+        материалов, которыми я делюсь со студентами и коллегами.
+      </p>
+      <p>
+        На этой странице собраны ссылки на разделы, посвящённые различным профессиям
+        и специальностям, а также методические указания для выполнения практических
+        и лабораторных работ.
+      </p>
+      <p>
+        Материалы постоянно обновляются и дополняются. Если вы обнаружили ошибку
+        или у вас есть предложения по улучшению содержания —
+        <a href="/obo-mne/kontakty/">свяжитесь со мной</a>.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/obuchenie/kip-lab-1.webp", "Студенты работают с контрольно-измерительными приборами в лаборатории", "(min-width: 960px) 340px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Лаборатория КИПиА: работа с приборами и стендами</figcaption>
+    </figure>
   </div>
-</div>
+
+  <blockquote class="about-quote">
+    <p>«Люди с психологией машинопоклонников, которые не понимают, что человек — это не машина, обречены на гибель, потому что они не знают, как управлять миром, который они же и создали.»</p>
+    <cite>Н. Винер</cite>
+  </blockquote>
+</section>
+
+<section class="about-section" aria-labelledby="edu-directions-title">
+  <h2 id="edu-directions-title" class="about-section__title">
+    <i class="bi bi-mortarboard" aria-hidden="true"></i> Направления подготовки
+  </h2>
+  <div class="info-cards">
+    <a class="info-card" href="/obuchenie/kip/">
+      <span class="info-card__label">Профессия • 15.01.31</span>
+      <span class="info-card__title">Мастер контрольно-измерительных приборов и автоматики</span>
+      <p class="info-card__excerpt">Обучение на слесаря КИПиА: монтаж, наладка и обслуживание приборов и систем автоматики. Практические работы по МДК 01.05.</p>
+      <span class="info-card__more">Открыть раздел <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/obuchenie/elektromonter/">
+      <span class="info-card__label">Профессия • 13.01.10</span>
+      <span class="info-card__title">Электромонтёр по ремонту и обслуживанию электрооборудования</span>
+      <p class="info-card__excerpt">Сборка, монтаж, регулировка и ремонт электротехнических устройств, устройств освещения и источников питания.</p>
+      <span class="info-card__more">Открыть раздел <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/obuchenie/ksk/">
+      <span class="info-card__label">Специальность • 09.02.01</span>
+      <span class="info-card__title">Компьютерные системы и комплексы</span>
+      <p class="info-card__excerpt">Подготовка техников по компьютерным системам: аппаратное обеспечение, сети, системное администрирование и программирование.</p>
+      <span class="info-card__more">Открыть раздел <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="info-card" href="/obuchenie/pm02/lektsii/">
+      <span class="info-card__label">Лекции • ПМ.02</span>
+      <span class="info-card__title">ПМ.02 Лекции</span>
+      <p class="info-card__excerpt">Материалы по монтажу, наладке и калибровке систем автоматизации, работе с микропроцессорными модулями ввода аналоговых сигналов.</p>
+      <span class="info-card__more">Перейти к лекциям <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="edu-why-title">
+  <h2 id="edu-why-title" class="about-section__title">
+    <i class="bi bi-book" aria-hidden="true"></i> Зачем учиться
+  </h2>
+  <div class="about-prose">
+    <p class="lead">
+      Этот вопрос задаёт себе каждый студент, переступая порог учебного заведения.
+      Кто-то приходит за профессией, кто-то — за дипломом, а кто-то — потому что так
+      решили родители. Но настоящая цель образования состоит не в том, чтобы просто
+      получить корочку об окончании.
+    </p>
+    <p>
+      Образование — это процесс формирования личности, развития критического мышления
+      и приобретения навыков, которые помогут адаптироваться к быстро меняющемуся миру.
+      Сегодня реформа образования в России направлена на сближение теоретической подготовки
+      с практическими потребностями рынка труда. Компетентностный подход в системе среднего
+      профессионального образования предполагает, что выпускник должен не только знать,
+      но и уметь применять свои знания на практике.
+    </p>
+    <p>
+      Мотивация студента — ключевой фактор успеха. Когда человек понимает, зачем ему нужны
+      знания, он учится с интересом и отдачей. Моя задача как преподавателя — не просто
+      передать информацию, а показать, как эти знания работают в реальной жизни,
+      на реальном производстве. Только тогда обучение перестаёт быть формальностью
+      и становится путём к мастерству.
+    </p>
+    <blockquote class="about-quote">
+      <p>«Считай несчастным тот день или тот час, в который ты не усвоил ничего нового и ничего не прибавил к своему образованию.»</p>
+      <cite>Я. А. Коменский</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="about-section" aria-labelledby="edu-docs-title">
+  <h2 id="edu-docs-title" class="about-section__title">
+    <i class="bi bi-folder2-open" aria-hidden="true"></i> Методические указания
+  </h2>
+  <p class="about-section__lead">
+    Методические указания для выполнения практических и лабораторных работ по различным
+    профессиям и специальностям. Документы разработаны в соответствии с рабочими
+    программами и предназначены для организации самостоятельной работы студентов.
+  </p>
+  <div class="doc-grid">
+    {% for doc in obuchenie_docs %}
+    <a class="doc-card" href="{{ doc.url }}" target="_blank" rel="noopener">
+      <span class="doc-card__tag">{{ doc.tag }}</span>
+      <span class="doc-card__title">{{ doc.title }}</span>
+      <span class="doc-card__meta">{{ doc.meta }}</span>
+      <span class="doc-card__external" aria-hidden="true"><i class="bi bi-box-arrow-up-right"></i></span>
+      <span class="sr-only">(откроется в новой вкладке)</span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="about-note">
+    <i class="bi bi-info-circle" aria-hidden="true"></i>
+    Документы открываются в новой вкладке. Если файл не открывается — напишите через
+    <a href="/obo-mne/kontakty/">раздел «Контакты»</a>.
+  </p>
+</section>

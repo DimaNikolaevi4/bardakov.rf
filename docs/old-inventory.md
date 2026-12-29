@@ -2,7 +2,7 @@
 
 > Сводка содержимого архивной папки `old/` в репозитории `bardakov.rf`.
 > Создано в рамках Этапа 1.1 чек-листа миграции.
-> Дата: 2026-10-08
+> Дата: 2026-10-08. Актуализировано: 2026-12-29 (отбор контента и статус миграции — в конце документа).
 
 ---
 
@@ -114,12 +114,69 @@ old/
 
 | Что | Откуда | Куда |
 |---|---|---|
-| Тексты страниц | `new-stack/site/**/*.html` | `src/content/**/*.md` (через `migration-source/`) |
-| Изображения | `new-stack/site/assets/images/` | `src/assets/images/` (с конвертацией в WebP) |
-| PDF/DOCX документы | `new-stack/site/assets/docs/` | `src/assets/docs/` |
-| Структура меню | `new-stack/site/assets/components/header.html` | `src/_data/navigation.json` |
-| Контакты | `new-stack/site/obo-mne/kontakty.html` | `src/_data/contacts.json` |
+| Тексты страниц | `new-stack/site/**/*.html` + старый живой сайт (Joomla) | `src/content/**/*.njk` (сверка — `migration-source/`) |
+| Изображения | `new-stack/site/assets/images/` | `src/assets/images/` (WebP через sharp; портреты — через `IMAGE_TARGETS`, галереи — готовые WebP) |
+| PDF/DOCX документы | `new-stack/site/assets/docs/`, `joomla/images/pdf/` | хостинг `~/bardakov.rf-v2/large-media/documents/` → `/assets/documents/...` (в git не коммитятся, см. `docs/large-files-strategy.md`) |
+| Структура меню | `new-stack/site/assets/components/header.html` | `src/_data/menu.yaml` |
+| Контакты | `new-stack/site/obo-mne/kontakty.html` | `src/_data/contacts.yaml` |
 | Дизайн-токены | `docs/DESIGN.md` | `src/styles/tokens.css` |
-| URL для редиректов | `joomla/sitemap.xml` | `src/_data/redirects.csv` |
-| Правила .htaccess | `joomla/.htaccess` | `public/.htaccess` (новый) |
+| URL для редиректов | `joomla/sitemap.xml` | `migration-source/redirects.csv` |
+| Правила .htaccess | `joomla/.htaccess` | `.htaccess` в `public/` на хостинге (кэш, редиректы; см. `audit/current-site/`) |
 | robots.txt | `joomla/robots.txt`, `new-stack/site/robots.txt` | `src/content/robots.txt` |
+
+---
+
+## Отбор контента и статус миграции на 29.12.2026
+
+Задача `old-inventory`: пройтись по инвентарю и решить, что из старого контента
+переносим в статику. Все содержательные разделы `new-stack/site/` перенесены
+в `src/content/`; архив `old/` остаётся неприкосновенным источником.
+
+| Раздел `old/new-stack/site/` | Страниц | Статус | Куда перенесено |
+|---|---:|---|---|
+| `index.html`, `404.html`, `search/index.html` | 3 | главная и служебные — сделаны ранее | `src/content/index.njk`, `404.njk`, `search.njk` |
+| `obo-mne/` | 5 + главы книги | перенесено 28.12.2026 | `/obo-mne/`, `/obo-mne/biografiya/`, `/obo-mne/metodicheskaya-rabota/`, `/obo-mne/dostizheniya/`, `/obo-mne/khobbi/`, главы 1–2, `/obo-mne/kontakty/` |
+| `vospitanie/` | 10 | перенесено 28.12.2026 | `/vospitanie/`, `/vospitanie/dlya-roditelej/` (6 статей), `/vospitanie/razgovory-o-vazhnom/`, `/vospitanie/prakticheskie-sovety-studentam/`, `/vospitanie/normativnye-dokumenty/` |
+| `obuchenie/` | 16 | перенесено 29.12.2026 | `/obuchenie/`, `/obuchenie/kip/`, `/obuchenie/kip/prakticheskie-kip/` + 9 работ, `/obuchenie/elektromonter/`, `/obuchenie/ksk/`, `/obuchenie/pm02/lektsii/` + новый `/obuchenie/pm02/lektsii/razdel-1/` |
+| `abiturientu/` | 12 | перенесено 29.12.2026 | `/abiturientu/`, `/abiturientu/professii/` + 6 профессий, `/abiturientu/spetsialnosti/` + 2 специальности, `/abiturientu/dokumentatsiya/` |
+
+### Тексты и факты
+
+- Тексты `obo-mne`, `vospitanie`, `obuchenie`, `abiturientu` сверены со старым живым
+  сайтом и архивом; вступления хабов и программа-страницы переписаны живым языком
+  на фактах источников, без канцелярита.
+- Из практических работ КИП (`old/new-stack/.../kip/prakticheskie-kip/`) убрана
+  служебная заглушка «Содержание практической работы будет добавлено позднее»,
+  оставлены реальные вводные тексты.
+- В `new-stack` у 8 страниц программ подписи к фото не совпадали с изображениями —
+  подписи заменены на соответствующие реальным снимкам (см.
+  `audit/current-site/obuchenie-abiturientu-2026-12-29.md`).
+- Старые ссылки на Joomla-документы заменены на файлы, загруженные на хостинг
+  и доступные по `/assets/documents/...` (проверено HTTP 200).
+
+### Документы на хостинге
+
+| Файл в `large-media/documents/` | Откуда | Размер |
+|---|---|---:|
+| `obuchenie/materialovedenie-kurs-lektsiy.pdf` | `joomla/images/pdf/obychen/materialovedenie_kurs_lektsiy_.pdf` | 1,4 МБ |
+| `obuchenie/pr-mdk-03-02-kip-3-kurs.docx` | `new-stack/site/assets/docs/obuchenie/ПР МДК 03.02 КИП 3 КУРС.docx` | 8,9 МБ |
+| `obuchenie/pr-mdk-03-02-kip-4-kurs.docx` | `…/ПР МДК 03.02 КИП 4 КУРС.docx` | 14,6 МБ |
+| `obuchenie/kompyuternye-seti.pdf` | `joomla/dok24/компьютерные сети.pdf` | 438 КБ |
+| `obuchenie/praktikum-kompyuternoe-modelirovanie.doc` | `joomla/dok24/практосы комп модель1.doc` | 553 КБ |
+| `razgovor/*.pdf` (32 файла) | `joomla/images/pdf/razgovor/` | 39 МБ |
+| `vospitanie/*` (6 файлов) | `joomla/images/pdf/vospitanie/` | 5,8 МБ |
+
+### Что остаётся в архиве `old/` и не переносится
+
+- `joomla/` (шаблон `rt_elixir`, дубликаты изображений, конфигурация, старые `.htaccess`
+  и `sitemap.xml`) — исторический архив, переносится в ветку `archive-joomla` (Этап 6).
+- `homepage/` (альтернативная главная на jQuery/Flipster) и `attached_assets/` — устарели,
+  в production не нужны.
+- `joomla/images/Animation/Бардаков_самопризентация.mp4`, `2-1-2400.mp4` — большие видео,
+  на сайте используются перекодированные версии с хостинга (`large-media/video/`).
+- Методические указания «Электромонтёр» (ПР ПМ 01 МДК 01.02, ПР ПМ 02 МДК 02.01,
+  ПР ПМ 03 МДК 03.01, ЛПР) — файлов в архиве нет, на странице оставлены только
+  названия без ссылок.
+- Учебные материалы по другим предметам и специальностям, которых нет в `new-stack`
+  (в т.ч. старый контент Joomla вне `new-stack/site/`), не переносятся: в новом сайте
+  их заменяют актуальные разделы.

@@ -1,31 +1,130 @@
 ---
 title: "Абитуриенту"
-description: "Профессии и специальности ГБПОУ РО «СИТ». Документация для поступления."
+description: "Абитуриентам ГБПОУ РО «Сальский индустриальный техникум»: 6 профессий и 2 специальности, сроки обучения, документы для поступления, приёмная комиссия."
 layout: page.njk
 permalink: /abiturientu/index.html
-date: 2026-10-09
+date: 2026-12-29
 section: abiturientu
 order: 1
+eyebrow: "Абитуриенту"
+heroTitle: "Абитуриенту"
+heroDescription: "ГБПОУ РО «Сальский индустриальный техникум»: профессии и специальности на базе 9 классов, документы для поступления и контакты приёмной комиссии."
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Абитуриенту" }
-  ]) }}
-
-  <h1>Абитуриенту</h1>
-  <p class="lead">
-    Профессии и специальности, документация для поступления
-    в ГБПОУ РО «СИТ».
-  </p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">
-      📝 Контент раздела будет добавлен на <strong>Этапе 5.1</strong>
-    </p>
+<section class="about-section" aria-labelledby="abitur-intro-title">
+  <div class="about-intro">
+    <div class="about-intro__copy">
+      <h2 id="abitur-intro-title">Сальский индустриальный техникум</h2>
+      <p class="lead">
+        ГБПОУ РО «Сальский индустриальный техникум» — одно из ведущих учебных
+        заведений Сальского района, которое в 2023 году отметило своё 45-летие.
+        Более 50% преподавателей техникума имеют высшую квалификационную
+        категорию, что обеспечивает высокий уровень подготовки специалистов.
+      </p>
+      <p>
+        Техникум ведёт свою историю с момента основания при легендарном Сальском
+        заводе КПО (кухонных посудохозяйственных изделий). С тех пор учебное
+        заведение прошло долгий путь развития: от подготовки кадров для завода
+        до современного многопрофильного техникума, выпускающего специалистов
+        в сфере строительства, энергетики, сварочного производства, автоматики,
+        пищевой промышленности, торговли и информационных технологий.
+      </p>
+      <p>
+        Сегодня СИТ предлагает абитуриентам широкий выбор профессий
+        и специальностей, востребованных на рынке труда Ростовской области
+        и всей России. Обучение ведётся на базе 9 классов с применением
+        современного оборудования и передовых образовательных технологий.
+      </p>
+    </div>
+    <figure class="about-portrait">
+      {% image "/assets/images/abiturientu/hub-ksk.webp", "Студент собирает системный блок в лаборатории техникума", "(min-width: 960px) 320px, (min-width: 640px) 45vw, 88vw", { class: "about-portrait__img", loading: "lazy" } %}
+      <figcaption>Сборка и обслуживание компьютерной техники</figcaption>
+    </figure>
   </div>
-</div>
+
+  <ul class="about-facts" aria-label="Техникум в цифрах">
+    <li class="about-fact">
+      <span class="about-fact__value">1978</span>
+      <span class="about-fact__label">Год основания</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">6</span>
+      <span class="about-fact__label">Профессий</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">2</span>
+      <span class="about-fact__label">Специальности</span>
+    </li>
+    <li class="about-fact">
+      <span class="about-fact__value">9 классов</span>
+      <span class="about-fact__label">База обучения</span>
+    </li>
+  </ul>
+</section>
+
+<section class="about-section" aria-labelledby="abitur-prof-title">
+  <h2 id="abitur-prof-title" class="about-section__title">
+    <i class="bi bi-mortarboard" aria-hidden="true"></i> Профессии
+  </h2>
+  <div class="info-cards">
+    {% for item in abiturientu_professii %}
+    <a class="info-card" href="/abiturientu/professii/{{ item.slug }}/">
+      <span class="info-card__label">Профессия • {{ item.code }}</span>
+      <span class="info-card__title">{{ item.title }}</span>
+      <p class="info-card__excerpt">{{ item.excerpt }}</p>
+      <p class="info-card__meta">Срок обучения: {{ item.term }}<br>Квалификация: {{ item.qualification }}</p>
+      <span class="info-card__more">Подробнее <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="about-section__lead" style="margin-top: var(--space-5); margin-bottom: 0;">
+    <a class="btn btn-outline" href="/abiturientu/professii/">Все профессии <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </p>
+</section>
+
+<section class="about-section" aria-labelledby="abitur-spec-title">
+  <h2 id="abitur-spec-title" class="about-section__title">
+    <i class="bi bi-laptop" aria-hidden="true"></i> Специальности
+  </h2>
+  <div class="info-cards">
+    {% for item in abiturientu_spetsialnosti %}
+    <a class="info-card" href="/abiturientu/spetsialnosti/{{ item.slug }}/">
+      <span class="info-card__label">Специальность • {{ item.code }}</span>
+      <span class="info-card__title">{{ item.title }}</span>
+      <p class="info-card__excerpt">{{ item.excerpt }}</p>
+      <p class="info-card__meta">Срок обучения: {{ item.term }}<br>Квалификация: {{ item.qualification }}</p>
+      <span class="info-card__more">Подробнее <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="about-section__lead" style="margin-top: var(--space-5); margin-bottom: 0;">
+    <a class="btn btn-outline" href="/abiturientu/spetsialnosti/">Все специальности <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </p>
+</section>
+
+<section class="about-section" aria-labelledby="abitur-info-title">
+  <h2 id="abitur-info-title" class="about-section__title">
+    <i class="bi bi-info-circle" aria-hidden="true"></i> Полезная информация
+  </h2>
+  <div class="info-cards">
+    <a class="info-card" href="/abiturientu/dokumentatsiya/">
+      <span class="info-card__label">Поступление</span>
+      <span class="info-card__title">Документация</span>
+      <p class="info-card__excerpt">
+        Список документов для поступления, сроки приёмной кампании, контактная
+        информация и реквизиты лицензии.
+      </p>
+      <span class="info-card__more">Подробнее <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <div class="info-card">
+      <span class="info-card__label">Приёмная комиссия</span>
+      <span class="info-card__title">Телефоны: 5-05-71, 5-00-52</span>
+      <p class="info-card__excerpt">
+        Адрес: ул. Ленина, д. 27, г. Сальск, 347630, Ростовская область.
+      </p>
+      <span class="info-card__more">Приём документов: 21 июня — 16 августа</span>
+    </div>
+  </div>
+</section>

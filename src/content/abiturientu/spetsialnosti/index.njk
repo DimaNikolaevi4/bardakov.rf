@@ -1,33 +1,45 @@
 ---
 title: "Специальности"
-description: "Специальности, по которым ведётся обучение в ГБПОУ РО «СИТ»."
+description: "Специальности ГБПОУ РО «СИТ» на базе 9 классов: компьютерные системы и комплексы, экономика и бухгалтерский учёт. Сроки и квалификации."
 layout: page.njk
 permalink: /abiturientu/spetsialnosti/index.html
-date: 2026-10-09
+date: 2026-12-29
 section: abiturientu
-order: 2
+order: 3
+eyebrow: "Абитуриенту • Специальности"
+heroTitle: "Специальности"
+heroDescription: "Программы подготовки специалистов среднего звена на базе 9 классов."
 breadcrumbs:
   - title: "Главная"
     url: "/"
   - title: "Абитуриенту"
     url: "/abiturientu/"
   - title: "Специальности"
+showLegacyContent: true
 templateEngineOverride: njk
 ---
 
-{% from "components/breadcrumb.njk" import breadcrumb %}
-
-<div class="container">
-  {{ breadcrumb([
-    { "title": "Главная", "url": "/" },
-    { "title": "Абитуриенту", "url": "/abiturientu/" },
-    { "title": "Специальности" }
-  ]) }}
-
-  <h1>Специальности</h1>
-  <p class="lead">Специальности, по которым ведётся обучение в ГБПОУ РО «СИТ».</p>
-
-  <div class="content-placeholder" style="background: var(--color-surface-alt); padding: var(--space-8); border-radius: var(--radius-lg); border: 2px dashed var(--color-border);">
-    <p style="margin: 0; text-align: center; color: var(--color-text-muted);">📝 Контент будет добавлен на Этапе 5.1</p>
+<section class="about-section" aria-labelledby="spec-list-title">
+  <h2 id="spec-list-title" class="sr-only">Список специальностей</h2>
+  <p class="about-section__lead">
+    Программы подготовки специалистов среднего звена на базе 9 классов.
+    Выберите специальность, чтобы узнать срок обучения, квалификацию, учебные
+    предметы, базу практики и оборудование лабораторий.
+  </p>
+  <div class="info-cards">
+    {% for item in abiturientu_spetsialnosti %}
+    <a class="info-card" href="/abiturientu/spetsialnosti/{{ item.slug }}/">
+      <span class="info-card__label">Специальность • {{ item.code }}</span>
+      <span class="info-card__title">{{ item.title }}</span>
+      <p class="info-card__excerpt">{{ item.excerpt }}</p>
+      <p class="info-card__meta">Срок обучения: {{ item.term }}<br>Квалификация: {{ item.qualification }}</p>
+      <span class="info-card__more">Подробнее <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    {% endfor %}
   </div>
-</div>
+</section>
+
+<nav class="article-nav" aria-label="Навигация по разделу">
+  <a class="btn btn-outline" href="/abiturientu/">← Назад к разделу «Абитуриенту»</a>
+  <a class="btn btn-outline" href="/abiturientu/professii/">Профессии</a>
+</nav>
