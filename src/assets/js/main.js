@@ -77,10 +77,18 @@
   // 5. Подсветка активного пункта меню (включая подменю 2-3 уровня)
   function initActiveNav() {
     const currentPath = window.location.pathname;
+    // aria-current="page" ставим только на точное совпадение с текущей страницей;
+    // разделы-предки (например, «Обучение» на странице «КИП») только подсвечиваем
+    // классом is-active, иначе в меню оказывалось бы несколько aria-current="page".
     document.querySelectorAll('.main-nav-link').forEach((link) => {
       const href = link.getAttribute('href');
-      if (href && href !== '/' && currentPath.startsWith(href)) {
+      if (!href || href === '/') return;
+      const item = link.closest('.main-nav-item');
+      if (currentPath === href) {
         link.setAttribute('aria-current', 'page');
+        if (item) item.classList.add('is-active');
+      } else if (currentPath.startsWith(href)) {
+        if (item) item.classList.add('is-active');
       }
     });
     document.querySelectorAll('.main-nav-sublink').forEach((link) => {
