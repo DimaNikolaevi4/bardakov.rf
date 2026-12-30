@@ -80,6 +80,7 @@
                 </button>
               </div>
               <ul class="main-nav-submenu" id="{{ submenuId }}">
+                <li class="main-nav-submenu__label" aria-hidden="true">{{ child.title }}</li>
                 {% for grandchild in child.children %}
                 {% set grandchildActive = page.url == grandchild.url %}
                 <li class="main-nav-dropdown-item{% if grandchildActive %} is-active{% endif %}">

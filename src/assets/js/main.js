@@ -153,6 +153,35 @@
       return row ? row.querySelector('.main-nav-toggle') : null;
     }
 
+    function clearFlyoutOffset(li) {
+      li.classList.remove('is-flipped');
+      const menu = getMenu(li);
+      if (menu && menu.classList.contains('main-nav-submenu')) menu.style.marginTop = '';
+    }
+
+    // Боковая панель 3-го уровня: удерживаем её в пределах экрана —
+    // при нехватке места справа разворачиваем влево, по высоте сдвигаем вверх.
+    function positionFlyout(li) {
+      if (!li.classList.contains('main-nav-dropdown-item')) return;
+      const menu = getMenu(li);
+      if (!menu || !menu.classList.contains('main-nav-submenu')) return;
+      li.classList.remove('is-flipped');
+      menu.style.marginTop = '';
+      const pad = 8;
+      let rect = menu.getBoundingClientRect();
+      if (rect.right > window.innerWidth - pad) {
+        li.classList.add('is-flipped');
+        rect = menu.getBoundingClientRect();
+      }
+      let dy = 0;
+      if (rect.bottom > window.innerHeight - pad) {
+        dy = Math.min(rect.bottom - (window.innerHeight - pad), Math.max(0, rect.top - pad));
+      } else if (rect.top < pad) {
+        dy = rect.top - pad;
+      }
+      if (dy) menu.style.marginTop = -dy + 'px';
+    }
+
     function setOpen(li, open) {
       if (!li || !li.classList.contains('has-children')) return;
       const isOpen = li.classList.contains('is-open');
@@ -169,9 +198,13 @@
       }
       if (isOpen === open) return;
       li.classList.toggle('is-open', open);
-      if (!open) li._focusOpened = false;
+      if (!open) {
+        li._focusOpened = false;
+        clearFlyoutOffset(li);
+      }
       const toggle = getToggle(li);
       if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) positionFlyout(li);
       if (!open) {
         // Вложенные подсписки закрываются вместе с родительским
         Array.prototype.forEach.call(
@@ -220,6 +253,13 @@
     // Флаг для программного возврата фокуса на стрелку после закрытия
     // (Escape / ArrowLeft): focusin не должен заново раскрывать меню.
     let suppressFocusOpen = false;
+    // Последнее действие пользователя: клавиатура или мышь. Нужно, чтобы
+    // после клика мышью меню закрывалось при уводе курсора (фокус на кнопке
+    // не должен его «придерживать»), а при работе с клавиатуры — оставалось.
+    let keyboardNav = false;
+    document.addEventListener('keydown', () => { keyboardNav = true; }, true);
+    document.addEventListener('mousedown', () => { keyboardNav = false; }, true);
+    document.addEventListener('mousemove', () => { keyboardNav = false; }, { capture: true, passive: true });
     function focusWithoutOpening(el) {
       if (!el) return;
       suppressFocusOpen = true;
@@ -413,7 +453,9 @@
     });
 
     // Наведение (только устройства с мышью): верхний уровень — 60 мс,
-    // вложенный — 120 мс; закрытие с задержкой, чтобы успеть перевести курсор.
+    // вложенный — 110 мс; закрытие с задержкой 180 мс, чтобы успеть перевести
+    // курсор. Если пользователь работает клавиатурой, а фокус остался внутри
+    // пункта, увод мыши меню не закрывает.
     if (pointerFine) {
       topItems.forEach((li) => {
         if (!li.classList.contains('has-children')) return;
@@ -426,7 +468,7 @@
         li.addEventListener('mouseleave', () => {
           clearTimeout(openTimer);
           closeTimer = setTimeout(() => {
-            if (li.contains(document.activeElement)) return;
+            if (keyboardNav && li.contains(document.activeElement)) return;
             setOpen(li, false);
           }, 180);
         });
@@ -439,12 +481,12 @@
           let closeTimer = null;
           li.addEventListener('mouseenter', () => {
             clearTimeout(closeTimer);
-            openTimer = setTimeout(() => setOpen(li, true), 120);
+            openTimer = setTimeout(() => setOpen(li, true), 110);
           });
           li.addEventListener('mouseleave', () => {
             clearTimeout(openTimer);
             closeTimer = setTimeout(() => {
-              if (li.contains(document.activeElement)) return;
+              if (keyboardNav && li.contains(document.activeElement)) return;
               setOpen(li, false);
             }, 180);
           });
@@ -459,6 +501,14 @@
     };
     if (mobileMq.addEventListener) mobileMq.addEventListener('change', onMobileChange);
     else if (mobileMq.addListener) mobileMq.addListener(onMobileChange);
+
+    // При изменении размера окна пересчитываем положение открытых боковых панелей
+    window.addEventListener('resize', () => {
+      Array.prototype.forEach.call(
+        nav.querySelectorAll('.main-nav-dropdown-item.is-open'),
+        (li) => positionFlyout(li),
+      );
+    });
   }
 
   // 6. Модальное окно поиска (открытие/закрытие/фокус-трап)
