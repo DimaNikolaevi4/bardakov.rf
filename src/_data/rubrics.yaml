@@ -90,10 +90,12 @@ main_rubrics:
       - code: "3.4"
         title: "ПМ.02 Лекции"
         slug: pm02
+        url: /obuchenie/pm02/lektsii/
         children:
           - code: "3.4.1"
             title: "Раздел 1"
-            slug: lektsii
+            slug: razdel-1
+            url: /obuchenie/pm02/lektsii/razdel-1/
 
   - code: "4"
     title: "Абитуриенту"
@@ -106,7 +108,7 @@ main_rubrics:
         slug: professii
         children:
           - code: "4.1.1"
-            title: "15.01.31 Мастер КИП и автоматики"
+            title: "15.01.31 Мастер КИПиА"
             slug: 15-01-31-master-kip
           - code: "4.1.2"
             title: "15.01.05 Сварщик"
@@ -121,7 +123,7 @@ main_rubrics:
             title: "08.01.07 Мастер общестроительных работ"
             slug: 08-01-07-master-obshchestroitelnykh-rabot
           - code: "4.1.6"
-            title: "Продавец, контролёр-кассир"
+            title: "38.01.02 Продавец, контролёр-кассир"
             slug: prodavets-kontroler-kassir
       - code: "4.2"
         title: "Специальности"

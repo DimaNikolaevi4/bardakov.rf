@@ -1,8 +1,10 @@
-# Главное меню сайта bardakov.rf — 4 основных раздела
+# Главное меню сайта bardakov.rf — 4 основных раздела, 3 уровня
 # Источник: design-reference/cit-calck-reference/menu.yaml (адаптировано)
 # Обновлено: 2026-10-11 — убран «Поиск» (доступ через иконку в шапке)
+# Обновлено: 2026-12-30 — многоуровневое меню (разделы → подразделы → страницы)
 #
 # Используется в header.njk для десктоп-навигации (≥992px)
+# Синхронизировано с src/_data/rubrics.yaml (offcanvas и поиск)
 
 main:
   - title: Обо мне
@@ -26,6 +28,19 @@ main:
     children:
       - title: Для родителей
         url: /vospitanie/dlya-roditelej/
+        children:
+          - title: Нужно ли обсуждать с ребёнком тему алкоголя и наркотиков
+            url: /vospitanie/dlya-roditelej/nuzhno-li-obsuzhdat-s-rebenkom-temu-alkogolya-i-narkotikov/
+          - title: Юридическая ответственность
+            url: /vospitanie/dlya-roditelej/yuridicheskaya-otvetstvennost/
+          - title: 16 важных правил «про это»
+            url: /vospitanie/dlya-roditelej/16-vazhnykh-pravil-pro-eto/
+          - title: Как помочь подростку справляться со стрессом
+            url: /vospitanie/dlya-roditelej/kak-pomoch-podrostku-spravlyatsya-so-stressom/
+          - title: Советы родителям во время экзамена
+            url: /vospitanie/dlya-roditelej/prakticheskie-sovety-roditelyam-vo-vremya-ekzamena/
+          - title: Как не допустить суицид у подростка
+            url: /vospitanie/dlya-roditelej/kak-ne-dopustit-suitsid-u-podrostka/
       - title: Разговоры о важном
         url: /vospitanie/razgovory-o-vazhnom/
       - title: Советы студентам
@@ -39,14 +54,18 @@ main:
     children:
       - title: КИП (контрольно-измерительные приборы)
         url: /obuchenie/kip/
-      - title: Практические работы КИП
-        url: /obuchenie/kip/prakticheskie-kip/
+        children:
+          - title: Практические работы
+            url: /obuchenie/kip/prakticheskie-kip/
       - title: КСК (компьютерные системы и комплексы)
         url: /obuchenie/ksk/
       - title: Электромонтёр
         url: /obuchenie/elektromonter/
       - title: ПМ.02 Лекции
         url: /obuchenie/pm02/lektsii/
+        children:
+          - title: Раздел 1
+            url: /obuchenie/pm02/lektsii/razdel-1/
 
   - title: Абитуриенту
     url: /abiturientu/
@@ -54,7 +73,25 @@ main:
     children:
       - title: Профессии
         url: /abiturientu/professii/
+        children:
+          - title: 15.01.31 Мастер КИПиА
+            url: /abiturientu/professii/15-01-31-master-kip/
+          - title: 15.01.05 Сварщик
+            url: /abiturientu/professii/15-01-05-svarshchik/
+          - title: 13.01.10 Электромонтёр
+            url: /abiturientu/professii/13-01-10-elektromonter/
+          - title: 43.01.09 Повар, кондитер
+            url: /abiturientu/professii/43-01-09-povar-konditer/
+          - title: 08.01.07 Мастер общестроительных работ
+            url: /abiturientu/professii/08-01-07-master-obshchestroitelnykh-rabot/
+          - title: 38.01.02 Продавец, контролёр-кассир
+            url: /abiturientu/professii/prodavets-kontroler-kassir/
       - title: Специальности
         url: /abiturientu/spetsialnosti/
+        children:
+          - title: 09.02.01 Компьютерные системы и комплексы
+            url: /abiturientu/spetsialnosti/kompyuternye-sistemy-i-kompleksy/
+          - title: 38.02.01 Экономика и бухгалтерский учёт
+            url: /abiturientu/spetsialnosti/ekonomika-i-bukhgalterskij-uchet/
       - title: Документация
         url: /abiturientu/dokumentatsiya/

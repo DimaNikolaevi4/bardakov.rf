@@ -4644,3 +4644,274 @@ a.contact-link:focus-visible {
   line-height: 1.55;
 }
 
+/* ============================================================
+   МНОГОУРОВНЕВОЕ ДЕСКТОП-МЕНЮ (30.12.2026)
+   3 уровня: раздел → подраздел → страница.
+   Без JS работает через :hover / :focus-within; с JS (main.js)
+   открытие идёт через .is-open + aria-expanded, клавиатура —
+   стрелки / Escape / Tab. Мобильные ширины (<992px) — offcanvas.
+   ============================================================ */
+
+.main-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+}
+
+.main-nav-row {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.main-nav-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 26px;
+  min-width: 26px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    transform var(--t-fast),
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.main-nav-toggle i {
+  font-size: 0.68rem;
+  line-height: 1;
+  transition: transform var(--t-fast);
+}
+
+.main-nav-toggle:hover,
+.main-nav-item.is-open > .main-nav-row > .main-nav-toggle,
+.main-nav-dropdown-item.is-open > .main-nav-row > .main-nav-toggle--sub {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.main-nav-toggle:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.main-nav-toggle:active {
+  transform: translateY(0);
+}
+
+.main-nav-item.is-open > .main-nav-row > .main-nav-toggle i {
+  transform: rotate(180deg);
+}
+
+.main-nav-dropdown-item.is-open > .main-nav-row > .main-nav-toggle--sub i {
+  transform: rotate(90deg);
+}
+
+/* Активный раздел, когда открыта вложенная страница */
+.main-nav-item.is-active > .main-nav-row > a.main-nav-link::after {
+  transform: scaleX(1);
+}
+
+.main-nav-item.is-active > .main-nav-row > a.main-nav-link:not([aria-current="page"]) {
+  color: var(--accent);
+}
+
+/* Выпадающая панель 2-го уровня */
+.main-nav ul.main-nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 300px;
+  max-width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  margin: 0;
+  padding: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--menu-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  /* visibility не анимируем: при открытии она должна стать visible сразу,
+     иначе программный фокус (стрелки/Tab) не попадёт в скрытый ещё пункт. */
+  transition:
+    opacity var(--t-fast),
+    transform var(--t-fast);
+}
+
+.main-nav-item:last-child > .main-nav-dropdown {
+  right: 0;
+  left: auto;
+}
+
+.main-nav-item.is-open > .main-nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Без JS меню раскрывается наведением и фокусом */
+html:not(.has-js) .main-nav-item.has-children:hover > .main-nav-dropdown,
+html:not(.has-js) .main-nav-item.has-children:focus-within > .main-nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.main-nav-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.main-nav-row--sub {
+  width: 100%;
+  gap: 2px;
+}
+
+.main-nav a.main-nav-sublink {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm-md);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
+}
+
+.main-nav a.main-nav-sublink:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.main-nav a.main-nav-sublink:focus-visible {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.main-nav a.main-nav-sublink.is-active,
+.main-nav a.main-nav-sublink[aria-current="page"] {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.main-nav a.main-nav-sublink.is-active:hover,
+.main-nav a.main-nav-sublink[aria-current="page"]:hover {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.main-nav-toggle--sub {
+  width: 40px;
+  min-width: 40px;
+  height: 44px;
+  margin-left: 0;
+  border-radius: 8px;
+}
+
+.main-nav-toggle--sub i {
+  font-size: 0.72rem;
+}
+
+/* Вложенный подсписок 3-го уровня — раскрывается внутри панели */
+.main-nav ul.main-nav-submenu {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin: 0 0 4px 10px;
+  padding: 2px 0 2px 8px;
+  list-style: none;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.main-nav-dropdown-item.is-open > .main-nav-submenu {
+  display: flex;
+}
+
+html:not(.has-js) .main-nav-dropdown-item.has-children:hover > .main-nav-submenu,
+html:not(.has-js) .main-nav-dropdown-item.has-children:focus-within > .main-nav-submenu {
+  display: flex;
+}
+
+[data-theme="high-contrast"] .main-nav ul.main-nav-dropdown {
+  background: #000;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+
+[data-theme="high-contrast"] .main-nav a.main-nav-sublink,
+[data-theme="high-contrast"] .main-nav-toggle {
+  color: #fff;
+}
+
+[data-theme="high-contrast"] .main-nav a.main-nav-sublink:hover,
+[data-theme="high-contrast"] .main-nav a.main-nav-sublink.is-active,
+[data-theme="high-contrast"] .main-nav a.main-nav-sublink[aria-current="page"] {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
+}
+
+[data-theme="high-contrast"] .main-nav ul.main-nav-submenu {
+  border-left-color: var(--highlight);
+}
+
+@media (max-width: 1199px) and (min-width: 992px) {
+  .main-nav-toggle {
+    width: 22px;
+    min-width: 22px;
+    margin-left: 0;
+  }
+  .main-nav-toggle--sub {
+    width: 36px;
+    min-width: 36px;
+    margin-left: 0;
+  }
+  .main-nav ul.main-nav-dropdown {
+    min-width: 280px;
+  }
+  .main-nav a.main-nav-sublink {
+    font-size: var(--text-sm);
+  }
+}
+

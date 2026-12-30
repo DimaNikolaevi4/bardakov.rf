@@ -74,7 +74,7 @@
     });
   }
 
-  // 5. Подсветка активного пункта меню
+  // 5. Подсветка активного пункта меню (включая подменю 2-3 уровня)
   function initActiveNav() {
     const currentPath = window.location.pathname;
     document.querySelectorAll('.main-nav-link').forEach((link) => {
@@ -83,6 +83,368 @@
         link.setAttribute('aria-current', 'page');
       }
     });
+    document.querySelectorAll('.main-nav-sublink').forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '/') return;
+      const item = link.closest('.main-nav-dropdown-item');
+      if (currentPath === href) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.add('is-active');
+        if (item) item.classList.add('is-active');
+      } else if (currentPath.startsWith(href)) {
+        link.classList.add('is-active');
+        if (item) item.classList.add('is-active');
+      }
+    });
+    document.querySelectorAll('.main-nav-item').forEach((item) => {
+      if (item.querySelector('.main-nav-sublink.is-active, .main-nav-sublink[aria-current="page"]')) {
+        item.classList.add('is-active');
+      }
+    });
+  }
+
+  // 5.1. Многоуровневое десктоп-меню (3 уровня, 30.12.2026)
+  // Разметка в header.njk (.main-nav-list → .main-nav-dropdown → .main-nav-submenu).
+  // Без JS меню работает на CSS :hover/:focus-within; с JS .has-js на <html>
+  // переключает видимость на .is-open и управляет aria-expanded / фокусом.
+  function initMultiLevelNav() {
+    const nav = document.querySelector('.main-nav');
+    if (!nav) return;
+
+    document.documentElement.classList.add('has-js');
+
+    const topItems = Array.prototype.slice.call(
+      nav.querySelectorAll('.main-nav-list > .main-nav-item'),
+    );
+    const pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function directChild(parent, selector) {
+      for (let i = 0; i < parent.children.length; i += 1) {
+        const child = parent.children[i];
+        if (child.matches && child.matches(selector)) return child;
+      }
+      return null;
+    }
+
+    function getRow(li) {
+      return directChild(li, '.main-nav-row');
+    }
+
+    function getMenu(li) {
+      return directChild(li, '.main-nav-dropdown, .main-nav-submenu');
+    }
+
+    function getToggle(li) {
+      const row = getRow(li);
+      return row ? row.querySelector('.main-nav-toggle') : null;
+    }
+
+    function setOpen(li, open) {
+      if (!li || !li.classList.contains('has-children')) return;
+      const isOpen = li.classList.contains('is-open');
+      if (open) {
+        // Закрываем соседей на том же уровне (другие разделы / подразделы)
+        const parentList = li.parentElement;
+        if (parentList) {
+          Array.prototype.forEach.call(parentList.children, (sib) => {
+            if (sib !== li && sib.classList && sib.classList.contains('is-open')) {
+              setOpen(sib, false);
+            }
+          });
+        }
+      }
+      if (isOpen === open) return;
+      li.classList.toggle('is-open', open);
+      if (!open) li._focusOpened = false;
+      const toggle = getToggle(li);
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) {
+        // Вложенные подсписки закрываются вместе с родительским
+        Array.prototype.forEach.call(
+          li.querySelectorAll('.main-nav-dropdown-item.is-open'),
+          (sub) => setOpen(sub, false),
+        );
+      }
+    }
+
+    function closeAll() {
+      Array.prototype.forEach.call(
+        nav.querySelectorAll('.has-children.is-open'),
+        (li) => setOpen(li, false),
+      );
+    }
+
+    function isVisibleInMenu(el, topItem) {
+      let menu = el.closest('.main-nav-dropdown, .main-nav-submenu');
+      while (menu && topItem.contains(menu)) {
+        const owner = menu.parentElement;
+        if (!owner || !owner.classList.contains('is-open')) return false;
+        menu = owner.parentElement
+          ? owner.parentElement.closest('.main-nav-dropdown, .main-nav-submenu')
+          : null;
+      }
+      return true;
+    }
+
+    function getVisibleItems(topItem) {
+      return Array.prototype.slice
+        .call(topItem.querySelectorAll('a.main-nav-sublink, button.main-nav-toggle--sub'))
+        .filter((el) => isVisibleInMenu(el, topItem));
+    }
+
+    function focusSiblingTop(current, dir) {
+      const index = topItems.indexOf(current);
+      if (index === -1 || !topItems.length) return;
+      const next = (index + dir + topItems.length) % topItems.length;
+      const link = topItems[next].querySelector('.main-nav-link');
+      if (link) link.focus();
+    }
+
+    // Флаг «фокус пришёл от мыши»: чтобы клик по кнопке-стрелке не открывал
+    // и тут же не закрывал меню (focusin + click).
+    let pointerDown = false;
+    // Флаг для программного возврата фокуса на стрелку после закрытия
+    // (Escape / ArrowLeft): focusin не должен заново раскрывать меню.
+    let suppressFocusOpen = false;
+    function focusWithoutOpening(el) {
+      if (!el) return;
+      suppressFocusOpen = true;
+      el.focus();
+      suppressFocusOpen = false;
+    }
+    nav.addEventListener(
+      'mousedown',
+      () => {
+        pointerDown = true;
+        setTimeout(() => { pointerDown = false; }, 0);
+      },
+      true,
+    );
+
+    // Клик по стрелке — открыть/закрыть; по ссылке — закрыть меню перед переходом
+    nav.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      const toggle = target.closest('.main-nav-toggle');
+      if (toggle && nav.contains(toggle)) {
+        const li = toggle.closest('.has-children');
+        if (!li) return;
+        e.preventDefault();
+        // Меню уже раскрылось при получении фокуса на кнопке (Tab):
+        // первое нажатие Enter/Space подтверждает открытие, а не закрывает его.
+        if (e.detail === 0 && li._focusOpened && li.classList.contains('is-open')) {
+          li._focusOpened = false;
+          return;
+        }
+        li._focusOpened = false;
+        setOpen(li, !li.classList.contains('is-open'));
+        return;
+      }
+      const link = target.closest('a');
+      if (link && nav.contains(link)) closeAll();
+    });
+
+    // Клик вне меню — закрыть всё
+    document.addEventListener('click', (e) => {
+      if (!e.target || !e.target.closest || !e.target.closest('.main-nav')) closeAll();
+    });
+
+    // Фокус с клавиатуры: меню раскрывается, когда фокус встал на кнопку-стрелку
+    // или уже находится внутри самого меню (Tab / стрелки). Просто фокус на
+    // ссылке раздела меню не раскрывает — иначе оно открывалось бы при каждом Tab.
+    nav.addEventListener('focusin', (e) => {
+      const target = e.target;
+      if (!target || !target.closest) return;
+      if (pointerDown || suppressFocusOpen) return;
+      const chain = [];
+      let node = target.closest('.has-children');
+      while (node && nav.contains(node)) {
+        const toggle = getToggle(node);
+        const menu = getMenu(node);
+        if (target === toggle || (menu && menu.contains(target))) {
+          chain.unshift(node);
+        }
+        node = node.parentElement
+          ? node.parentElement.closest('.has-children')
+          : null;
+      }
+      chain.forEach((item) => {
+        const wasOpen = item.classList.contains('is-open');
+        setOpen(item, true);
+        if (!wasOpen && target === getToggle(item)) item._focusOpened = true;
+      });
+    });
+
+    // Уход фокуса: закрываем то, что фокус больше не содержит
+    nav.addEventListener('focusout', (e) => {
+      const related = e.relatedTarget;
+      if (related && nav.contains(related)) {
+        Array.prototype.forEach.call(
+          nav.querySelectorAll('.has-children.is-open'),
+          (li) => {
+            if (!li.contains(related)) setOpen(li, false);
+          },
+        );
+        return;
+      }
+      closeAll();
+    });
+
+    // Клавиатура: Escape, стрелки, Home/End
+    nav.addEventListener('keydown', (e) => {
+      const target = e.target;
+      if (!target || !target.closest || !nav.contains(target)) return;
+      const key = e.key;
+
+      if (key === 'Escape') {
+        const nestedOpen = target.closest('.main-nav-dropdown-item.is-open');
+        if (nestedOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          const nestedToggle = getToggle(nestedOpen);
+          setOpen(nestedOpen, false);
+          focusWithoutOpening(nestedToggle);
+          return;
+        }
+        const topOpen = target.closest('.main-nav-item.is-open');
+        if (topOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          const topToggle = getToggle(topOpen);
+          setOpen(topOpen, false);
+          focusWithoutOpening(topToggle);
+        }
+        return;
+      }
+
+      const topItem = target.closest('.main-nav-item');
+      const row = target.closest('.main-nav-row');
+      const isTopRow = !!(row && row.parentElement && row.parentElement.classList.contains('main-nav-item'));
+      const menu = target.closest('.main-nav-dropdown, .main-nav-submenu');
+
+      if (key === 'ArrowDown' || key === 'ArrowUp') {
+        if (isTopRow && topItem) {
+          if (!topItem.classList.contains('has-children')) return;
+          e.preventDefault();
+          setOpen(topItem, true);
+          const items = getVisibleItems(topItem);
+          if (!items.length) return;
+          (key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
+          return;
+        }
+        if (menu && topItem) {
+          const list = getVisibleItems(topItem);
+          const index = list.indexOf(target);
+          if (index === -1) return;
+          const next = key === 'ArrowDown' ? index + 1 : index - 1;
+          if (next < 0 || next >= list.length) return;
+          e.preventDefault();
+          list[next].focus();
+        }
+        return;
+      }
+
+      if (key === 'Home' || key === 'End') {
+        if (menu && topItem) {
+          const list = getVisibleItems(topItem);
+          if (!list.length) return;
+          e.preventDefault();
+          (key === 'Home' ? list[0] : list[list.length - 1]).focus();
+        }
+        return;
+      }
+
+      if (key === 'ArrowRight') {
+        if (isTopRow && topItem) {
+          e.preventDefault();
+          focusSiblingTop(topItem, 1);
+          return;
+        }
+        if (target.classList.contains('main-nav-toggle--sub')) {
+          const li = target.closest('.main-nav-dropdown-item.has-children');
+          if (!li) return;
+          e.preventDefault();
+          setOpen(li, true);
+          const submenu = getMenu(li);
+          const first = submenu ? submenu.querySelector('a.main-nav-sublink') : null;
+          if (first) first.focus();
+        }
+        return;
+      }
+
+      if (key === 'ArrowLeft') {
+        const submenu = target.closest('.main-nav-submenu');
+        if (submenu) {
+          e.preventDefault();
+          const parentLi = submenu.parentElement;
+          const parentToggle = getToggle(parentLi);
+          setOpen(parentLi, false);
+          focusWithoutOpening(parentToggle);
+          return;
+        }
+        if (isTopRow && topItem) {
+          e.preventDefault();
+          focusSiblingTop(topItem, -1);
+          return;
+        }
+        if (target.classList.contains('main-nav-toggle--sub')) {
+          const li = target.closest('.main-nav-dropdown-item.has-children');
+          const link = li ? getRow(li) && getRow(li).querySelector('a.main-nav-sublink') : null;
+          if (link) {
+            e.preventDefault();
+            link.focus();
+          }
+        }
+      }
+    });
+
+    // Наведение (только устройства с мышью): верхний уровень — 60 мс,
+    // вложенный — 120 мс; закрытие с задержкой, чтобы успеть перевести курсор.
+    if (pointerFine) {
+      topItems.forEach((li) => {
+        if (!li.classList.contains('has-children')) return;
+        let openTimer = null;
+        let closeTimer = null;
+        li.addEventListener('mouseenter', () => {
+          clearTimeout(closeTimer);
+          openTimer = setTimeout(() => setOpen(li, true), 60);
+        });
+        li.addEventListener('mouseleave', () => {
+          clearTimeout(openTimer);
+          closeTimer = setTimeout(() => {
+            if (li.contains(document.activeElement)) return;
+            setOpen(li, false);
+          }, 180);
+        });
+      });
+
+      Array.prototype.forEach.call(
+        nav.querySelectorAll('.main-nav-dropdown-item.has-children'),
+        (li) => {
+          let openTimer = null;
+          let closeTimer = null;
+          li.addEventListener('mouseenter', () => {
+            clearTimeout(closeTimer);
+            openTimer = setTimeout(() => setOpen(li, true), 120);
+          });
+          li.addEventListener('mouseleave', () => {
+            clearTimeout(openTimer);
+            closeTimer = setTimeout(() => {
+              if (li.contains(document.activeElement)) return;
+              setOpen(li, false);
+            }, 180);
+          });
+        },
+      );
+    }
+
+    // При переходе на мобильную ширину десктоп-меню скрывается — сбрасываем состояние
+    const mobileMq = window.matchMedia('(max-width: 991px)');
+    const onMobileChange = () => {
+      if (mobileMq.matches) closeAll();
+    };
+    if (mobileMq.addEventListener) mobileMq.addEventListener('change', onMobileChange);
+    else if (mobileMq.addListener) mobileMq.addListener(onMobileChange);
   }
 
   // 6. Модальное окно поиска (открытие/закрытие/фокус-трап)
@@ -242,6 +604,7 @@
     initCardGlow();
     initScrollTop();
     initActiveNav();
+    initMultiLevelNav();
     initSearchModal();
     initCardVideoFallback();
   }
