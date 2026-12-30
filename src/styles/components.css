@@ -5054,3 +5054,92 @@ html:not(.has-js) .main-nav-dropdown-item.has-children:focus-within > .main-nav-
   }
 }
 
+/* ============================================================
+   OFFCANVAS / БУРГЕР: строка «ссылка + стрелка» — одна общая плашка (30.12.2026)
+   Как и в десктопном меню, у раздела/подраздела с вложенными
+   пунктами подсвечивается вся строка целиком. Раньше фон и рамку
+   получали одновременно и строка (.oc-split-row), и ссылка внутри
+   неё (.oc-split-row__link), и при наведении/открытии подменю
+   рядом появлялись два выделения. Ссылки без стрелки
+   (.oc-split-row__link--leaf вне .oc-split-row) сохраняют свою подсветку.
+   ============================================================ */
+
+.oc-split-row:hover,
+.oc-split-row:focus-within,
+.oc-split-row.is-active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.oc-split-row > a.oc-split-row__link,
+.oc-split-row > a.oc-split-row__link:hover,
+.oc-split-row > a.oc-split-row__link.active,
+.oc-split-row > a.oc-split-row__link[aria-current="page"],
+.oc-split-row > a.oc-split-row__link:focus-visible {
+  background-color: transparent;
+  border-color: transparent;
+  transform: none;
+}
+
+.oc-split-row:hover > a.oc-split-row__link,
+.oc-split-row:focus-within > a.oc-split-row__link,
+.oc-split-row.is-active > a.oc-split-row__link {
+  color: var(--accent);
+}
+
+/* Стрелка — только шеврон, без отдельной рамки, фона и разделителя;
+   у открытого подменю поворачивается вниз. */
+.oc-split-row > .oc-split-row__toggle,
+.oc-split-row > .oc-split-row__toggle:hover,
+.oc-split-row > .oc-split-row__toggle[aria-expanded="true"],
+.oc-split-row:hover > .oc-split-row__toggle,
+.oc-split-row:focus-within > .oc-split-row__toggle,
+.oc-split-row.is-active > .oc-split-row__toggle {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.oc-split-row > .oc-split-row__toggle {
+  color: var(--text-muted);
+}
+
+.oc-split-row:hover > .oc-split-row__toggle,
+.oc-split-row:focus-within > .oc-split-row__toggle,
+.oc-split-row.is-active > .oc-split-row__toggle,
+.oc-split-row > .oc-split-row__toggle:hover,
+.oc-split-row > .oc-split-row__toggle[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+.oc-split-row > .oc-split-row__toggle svg {
+  transition: transform var(--t-fast);
+}
+
+.oc-split-row > .oc-split-row__toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+[data-theme="high-contrast"] .oc-split-row:hover,
+[data-theme="high-contrast"] .oc-split-row:focus-within,
+[data-theme="high-contrast"] .oc-split-row.is-active {
+  background: #000;
+  border-color: #fff;
+}
+
+[data-theme="high-contrast"] .oc-split-row > a.oc-split-row__link,
+[data-theme="high-contrast"] .oc-split-row > a.oc-split-row__link:hover,
+[data-theme="high-contrast"] .oc-split-row > a.oc-split-row__link.active,
+[data-theme="high-contrast"] .oc-split-row > a.oc-split-row__link[aria-current="page"] {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+
+[data-theme="high-contrast"] .oc-split-row > .oc-split-row__toggle,
+[data-theme="high-contrast"] .oc-split-row > .oc-split-row__toggle:hover,
+[data-theme="high-contrast"] .oc-split-row > .oc-split-row__toggle[aria-expanded="true"] {
+  color: #fff;
+  background: transparent;
+  border-color: transparent;
+}
+
