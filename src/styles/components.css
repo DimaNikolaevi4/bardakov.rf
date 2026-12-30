@@ -4665,6 +4665,37 @@ a.contact-link:focus-visible {
   height: 100%;
 }
 
+/* Верхний уровень: ссылка и стрелка — одна общая плашка.
+   Раньше при наведении/открытии подсвечивались два отдельных прямоугольника
+   (ссылка и кнопка-стрелка), из-за чего рядом с пунктом появлялся «пустой» бокс. */
+.main-nav-list > .main-nav-item > .main-nav-row {
+  height: 44px;
+  align-self: center;
+  padding-right: 2px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast);
+}
+
+.main-nav-list > .main-nav-item > .main-nav-row:hover,
+.main-nav-list > .main-nav-item.is-open > .main-nav-row,
+.main-nav-list > .main-nav-item.is-current > .main-nav-row {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* Ссылка внутри общей плашки не рисует собственную рамку/фон и не «подпрыгивает»:
+   подсветка теперь у всей строки целиком. */
+.main-nav-list > .main-nav-item > .main-nav-row > a.main-nav-link,
+.main-nav-list > .main-nav-item > .main-nav-row > a.main-nav-link:hover,
+.main-nav-list > .main-nav-item > .main-nav-row > a.main-nav-link[aria-current="page"] {
+  background-color: transparent;
+  border-color: transparent;
+  transform: none;
+}
+
 .main-nav-toggle {
   display: inline-grid;
   place-items: center;
@@ -4688,17 +4719,27 @@ a.contact-link:focus-visible {
 }
 
 .main-nav-toggle i {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   line-height: 1;
   transition: transform var(--t-fast);
 }
 
+/* В подмножестве шрифта Bootstrap Icons есть только chevron-right,
+   поэтому стрелку «вниз» у разделов верхнего уровня получаем поворотом на 90°. */
+.main-nav-list > .main-nav-item > .main-nav-row > .main-nav-toggle i {
+  transform: rotate(90deg);
+}
+
+/* Стрелка — только шеврон без собственной рамки и заливки:
+   при наведении/открытии она лишь окрашивается в акцент и поворачивается. */
 .main-nav-toggle:hover,
 .main-nav-item.is-open > .main-nav-row > .main-nav-toggle,
-.main-nav-dropdown-item.is-open > .main-nav-row > .main-nav-toggle--sub {
+.main-nav-item.is-current > .main-nav-row > .main-nav-toggle,
+.main-nav-dropdown-item.is-open > .main-nav-row > .main-nav-toggle--sub,
+.main-nav-dropdown-item.is-current > .main-nav-row > .main-nav-toggle--sub {
   color: var(--accent);
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
+  background-color: transparent;
+  border-color: transparent;
 }
 
 .main-nav-toggle:focus-visible {
@@ -4709,8 +4750,8 @@ a.contact-link:focus-visible {
   transform: translateY(0);
 }
 
-.main-nav-item.is-open > .main-nav-row > .main-nav-toggle i {
-  transform: rotate(180deg);
+.main-nav-list > .main-nav-item.is-open > .main-nav-row > .main-nav-toggle i {
+  transform: rotate(-90deg);
 }
 
 .main-nav-dropdown-item.is-open > .main-nav-row > .main-nav-toggle--sub i {
@@ -4790,7 +4831,31 @@ html:not(.has-js) .main-nav-item.has-children:focus-within > .main-nav-dropdown 
 
 .main-nav-row--sub {
   width: 100%;
-  gap: 2px;
+  gap: 0;
+  padding-right: 2px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast);
+}
+
+/* Подраздел со вложенным списком: ссылка и стрелка — тоже одна плашка */
+.main-nav-dropdown-item > .main-nav-row--sub:hover,
+.main-nav-dropdown-item.is-open > .main-nav-row--sub,
+.main-nav-dropdown-item.is-current > .main-nav-row--sub {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.main-nav-row--sub > a.main-nav-sublink,
+.main-nav-row--sub > a.main-nav-sublink:hover,
+.main-nav-row--sub > a.main-nav-sublink.is-active,
+.main-nav-row--sub > a.main-nav-sublink.is-active:hover,
+.main-nav-row--sub > a.main-nav-sublink[aria-current="page"],
+.main-nav-row--sub > a.main-nav-sublink[aria-current="page"]:hover {
+  background-color: transparent;
+  border-color: transparent;
 }
 
 .main-nav a.main-nav-sublink {
@@ -4896,7 +4961,29 @@ html:not(.has-js) .main-nav-dropdown-item.has-children:focus-within > .main-nav-
   border-left-color: var(--highlight);
 }
 
+[data-theme="high-contrast"] .main-nav-list > .main-nav-item > .main-nav-row:hover,
+[data-theme="high-contrast"] .main-nav-list > .main-nav-item.is-open > .main-nav-row,
+[data-theme="high-contrast"] .main-nav-list > .main-nav-item.is-current > .main-nav-row,
+[data-theme="high-contrast"] .main-nav-dropdown-item > .main-nav-row--sub:hover,
+[data-theme="high-contrast"] .main-nav-dropdown-item.is-open > .main-nav-row--sub,
+[data-theme="high-contrast"] .main-nav-dropdown-item.is-current > .main-nav-row--sub {
+  background: #000;
+  border-color: #fff;
+}
+
+[data-theme="high-contrast"] .main-nav-row--sub > a.main-nav-sublink,
+[data-theme="high-contrast"] .main-nav-row--sub > a.main-nav-sublink:hover,
+[data-theme="high-contrast"] .main-nav-row--sub > a.main-nav-sublink.is-active,
+[data-theme="high-contrast"] .main-nav-row--sub > a.main-nav-sublink[aria-current="page"] {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+
 @media (max-width: 1199px) and (min-width: 992px) {
+  .main-nav-list > .main-nav-item > .main-nav-row {
+    padding-right: 0;
+  }
   .main-nav-toggle {
     width: 22px;
     min-width: 22px;
@@ -4912,6 +4999,18 @@ html:not(.has-js) .main-nav-dropdown-item.has-children:focus-within > .main-nav-
   }
   .main-nav a.main-nav-sublink {
     font-size: var(--text-sm);
+  }
+}
+
+/* На самых узких десктоп-ширинах (992–1060px) дополнительно ужимаем отступы,
+   чтобы 4 пункта с общими плашками ссылка+стрелка гарантированно помещались. */
+@media (max-width: 1060px) and (min-width: 992px) {
+  .main-nav a.main-nav-link {
+    padding-inline: 5px;
+  }
+  .main-nav-toggle {
+    width: 20px;
+    min-width: 20px;
   }
 }
 

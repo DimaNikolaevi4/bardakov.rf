@@ -36,7 +36,7 @@
         {% set outerIndex = loop.index %}
         {% set itemActive = item.url and item.url in page.url %}
         {% set hasChildren = item.children and item.children.length %}
-        <li class="main-nav-item{% if hasChildren %} has-children{% endif %}{% if itemActive %} is-active{% endif %}">
+        <li class="main-nav-item{% if hasChildren %} has-children{% endif %}{% if itemActive %} is-active{% endif %}{% if page.url == item.url %} is-current{% endif %}">
           {% if hasChildren %}
           {% set menuId = 'mainNavMenu-' ~ outerIndex %}
           <div class="main-nav-row">
@@ -53,14 +53,14 @@
                     aria-controls="{{ menuId }}"
                     aria-label="Подразделы: {{ item.title }}"
                     title="Подразделы: {{ item.title }}">
-              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
           </div>
           <ul class="main-nav-dropdown" id="{{ menuId }}">
             {% for child in item.children %}
             {% set childActive = child.url and child.url in page.url %}
             {% set hasGrandchildren = child.children and child.children.length %}
-            <li class="main-nav-dropdown-item{% if hasGrandchildren %} has-children{% endif %}{% if childActive %} is-active{% endif %}">
+            <li class="main-nav-dropdown-item{% if hasGrandchildren %} has-children{% endif %}{% if childActive %} is-active{% endif %}{% if page.url == child.url %} is-current{% endif %}">
               {% if hasGrandchildren %}
               {% set submenuId = 'mainNavSub-' ~ outerIndex ~ '-' ~ loop.index %}
               <div class="main-nav-row main-nav-row--sub">

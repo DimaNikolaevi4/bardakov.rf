@@ -86,7 +86,10 @@
       const item = link.closest('.main-nav-item');
       if (currentPath === href) {
         link.setAttribute('aria-current', 'page');
-        if (item) item.classList.add('is-active');
+        if (item) {
+          item.classList.add('is-active');
+          item.classList.add('is-current');
+        }
       } else if (currentPath.startsWith(href)) {
         if (item) item.classList.add('is-active');
       }
@@ -98,7 +101,10 @@
       if (currentPath === href) {
         link.setAttribute('aria-current', 'page');
         link.classList.add('is-active');
-        if (item) item.classList.add('is-active');
+        if (item) {
+          item.classList.add('is-active');
+          item.classList.add('is-current');
+        }
       } else if (currentPath.startsWith(href)) {
         link.classList.add('is-active');
         if (item) item.classList.add('is-active');
