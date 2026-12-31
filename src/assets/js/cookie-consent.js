@@ -1,17 +1,12 @@
 /* ============================================================
- * cookie-consent.js — баннер cookie и согласие на Яндекс.Метрику
- * Создано: 2026-12-28
+ * cookie-consent.js — уведомление о файлах cookie
+ * Создано: 2026-12-28; обновлено: 2026-12-31
  *
- * Логика (как на старом сайте бардаков.рф, но без блокировки
- * document.cookie):
- *   - пока выбора нет — показываем баннер, Метрику НЕ грузим;
- *   - «Принять» — сохраняем согласие на год и подключаем Метрику;
- *   - «Отклонить» — сохраняем отказ на год, Метрика не грузится.
- *
- * Выбор хранится в localStorage 'bardakov-cookie-consent':
+ * Яндекс.Метрика и другие сторонние счётчики на сайте отключены,
+ * поэтому скрипт только показывает уведомление и запоминает выбор
+ * Пользователя в localStorage 'bardakov-cookie-consent':
  *   { choice: 'accepted' | 'rejected', ts: <ms>, expires: <ms> }
- * Свои служебные данные сайта (тема, настройки доступности)
- * не затрагиваются — они нужны для работы сайта.
+ * Срок хранения выбора — 1 год. Внешние запросы не выполняются.
  * ============================================================ */
 
 (function () {
@@ -19,15 +14,12 @@
 
   const STORAGE_KEY = "bardakov-cookie-consent";
   const TTL_MS = 365 * 24 * 60 * 60 * 1000; // 1 год
-  const METRIKA_SRC = "https://mc.yandex.ru/metrika/tag.js";
 
   const banner = document.getElementById("cookie-banner");
   if (!banner) return;
 
   const acceptBtn = banner.querySelector("[data-cookie-accept]");
   const rejectBtn = banner.querySelector("[data-cookie-reject]");
-  const metrikaId = banner.dataset.metrikaId || "";
-  let metrikaLoaded = false;
 
   function readConsent() {
     try {
@@ -56,32 +48,6 @@
       // localStorage недоступен (приватный режим и т.п.) — выбор
       // действует до конца текущей страницы, баннер покажется снова.
     }
-  }
-
-  // Загрузка Яндекс.Метрики — только после явного согласия.
-  function loadMetrika() {
-    if (metrikaLoaded || !metrikaId) return;
-    metrikaLoaded = true;
-
-    (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
-      m[i].l = 1 * new Date();
-      for (let j = 0; j < document.scripts.length; j++) {
-        if (document.scripts[j].src === r) return;
-      }
-      k = e.createElement(t);
-      a = e.getElementsByTagName(t)[0];
-      k.async = 1;
-      k.src = r;
-      a.parentNode.insertBefore(k, a);
-    })(window, document, "script", METRIKA_SRC, "ym");
-
-    window.ym(Number(metrikaId) || metrikaId, "init", {
-      clickmap: true,
-      trackLinks: true,
-      accurateTrackBounce: true,
-      webvisor: true,
-    });
   }
 
   // Баннер фиксирован внизу: сдвигаем кнопку «Наверх», чтобы она
@@ -120,7 +86,6 @@
   function onChoice(choice) {
     saveConsent(choice);
     hideBanner();
-    if (choice === "accepted") loadMetrika();
   }
 
   if (acceptBtn) acceptBtn.addEventListener("click", function () { onChoice("accepted"); });
@@ -129,7 +94,6 @@
   const consent = readConsent();
   if (consent) {
     hideBanner();
-    if (consent.choice === "accepted") loadMetrika();
   } else {
     showBanner();
   }

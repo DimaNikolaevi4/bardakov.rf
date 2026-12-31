@@ -1,20 +1,7 @@
 # Аналитика и веб-мониторинг сайта bardakov.rf
-# Источник: src/_data/analytics.json (адаптировано в YAML)
-# Создано: 2026-10-10 (Этап A интеграции)
-
-yandex_metrika:
-  id: 98275481
-  tag_url: "https://mc.yandex.ru/metrika/tag.js"
-  init_options:
-    clickmap: true
-    trackLinks: true
-    accurateTrackBounce: true
-    webvisor: true
-  # С 28.12.2026 счётчик не выводится в HTML безусловно: он подключается
-  # только после согласия на cookie («Принять» в баннере).
-  # Разметка баннера — src/_includes/components/cookie-banner.njk,
-  # загрузка — src/assets/js/cookie-consent.js; id берётся из site.metrika_id.
-  consent_required: true
+# Создано: 2026-10-10; обновлено: 2026-12-31
+# Яндекс.Метрика (счётчик 98275481) отключена по решению владельца:
+# сторонних счётчиков и внешней аналитики на сайте нет.
 
 yandex_webmaster:
   verification_file: "yandex_0ff2f2d3e1d3590d.html"
