@@ -3577,6 +3577,24 @@ body.has-cookie-banner .scroll-top {
    Страница политики конфиденциальности (/privacy/)
    Создано: 28.12.2026
    ============================================================ */
+.privacy-policy__edition {
+  margin: 0 0 var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.privacy-policy__edition + h2 {
+  margin-top: var(--space-4);
+}
+.privacy-policy h3 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+.privacy-policy code {
+  overflow-wrap: anywhere;
+}
+
 .privacy-policy h2 {
   margin-top: var(--space-8);
   margin-bottom: var(--space-3);
