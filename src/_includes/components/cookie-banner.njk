@@ -1,7 +1,7 @@
-{# cookie-banner.njk — уведомление о файлах cookie
-   Показывается, пока посетитель не выбрал «Принять» или «Отклонить»
-   (выбор хранится год в localStorage, см. /assets/js/cookie-consent.js).
-   Сторонних счётчиков и рекламных сервисов на сайте нет. #}
+{# cookie-banner.njk — информационное уведомление о локальном хранилище
+   Показывается один раз; факт показа хранится год в localStorage
+   (см. /assets/js/cookie-consent.js). Ссылка на политику — относительная /privacy/.
+   Сторонних счётчиков и рекламных сервисов на сайте нет, cookie не устанавливаются. #}
 <section class="cookie-banner"
          id="cookie-banner"
          aria-labelledby="cookie-banner-title"
@@ -10,20 +10,20 @@
     <div class="cookie-banner__text">
       <p class="cookie-banner__title" id="cookie-banner-title">
         <i class="bi bi-cookie" aria-hidden="true"></i>
-        <span>Мы используем файлы cookie</span>
+        <span>О файлах cookie и локальном хранилище</span>
       </p>
       <p class="cookie-banner__desc">
-        Мы используем технические файлы cookie и локальное хранилище браузера,
-        чтобы сайт работал корректно и запоминал выбранные настройки.
-        Сторонние счётчики и рекламные сервисы не используются.
+        Сайт использует локальное хранилище браузера (localStorage), чтобы сохранять ваши настройки:
+        тему оформления, параметры доступности и факт показа этого уведомления. Файлы cookie
+        не устанавливаются, данные не передаются третьим лицам и не используются для рекламы
+        или аналитики.
       </p>
       <p class="cookie-banner__link">
-        <a href="/privacy/">Политика в отношении обработки персональных данных</a>
+        Подробнее — в <a href="/privacy/">Политике в отношении обработки персональных данных</a>.
       </p>
     </div>
     <div class="cookie-banner__actions">
-      <button type="button" class="btn btn-primary cookie-banner__btn" data-cookie-accept>Принять</button>
-      <button type="button" class="btn btn-outline cookie-banner__btn" data-cookie-reject>Отклонить</button>
+      <button type="button" class="btn btn-primary cookie-banner__btn" data-cookie-ack>Понятно</button>
     </div>
   </div>
 </section>
